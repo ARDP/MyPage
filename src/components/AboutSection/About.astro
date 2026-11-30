@@ -6,12 +6,13 @@ import { useI18n } from "../../i18n"
 const { t } = useI18n(Astro)
 ---
 
-<div class="md:col-span-3 flex flex-col">
+<div class="md:col-span-2 flex flex-col">
   <SectionHeading
     sticker={t("about.sticker")}
     lead={t("about.headingA")}
     highlight={t("about.headingB")}
     hint={[t("about.hintA"), t("about.hintB")]}
+    tone="yellow"
   />
   <div class="newspaper-card paper-light h-full p-6 border-2 border-black flex flex-col justify-center">
     <ProjectDoodle index={0} />

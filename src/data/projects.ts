@@ -34,7 +34,7 @@ export const projects: Project[] = [
     slug: "daka",
     title: "Daka",
     description:
-      "Leading a refactor of the Medusa.js core to standardize API consumption, re-engineering the location hierarchy to parish-level granularity through custom ETL pipelines, and resolving 2,300+ linter and architectural issues across Next.js and NestJS codebases.",
+      "2,300+ architectural issues cleared from a live Medusa.js storefront, and delivery zones rebuilt to parish level.",
     cta: "View Case",
     accent: "#c81e1e",
     bgColor: "#fdeaea",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     slug: "hellofund",
     title: "HelloFund",
     description:
-      "Led migration to React/Next.js, integrating Salesforce and Stripe. Built a high-security donation pipeline, optimized transaction workflows, reduced platform downtime, and mentored junior developers to improve front-end quality.",
+      "Rebuilt a codebase that was capping growth into a full event-fundraising suite — auctions, raffles, mobile bidding and ticketing — and mentored the front-end team through it.",
     href: "https://www.capicua.com/work/hellofund",
     cta: "View Case",
     accent: "#0f766e",
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     slug: "power-pickleball",
     title: "Power Pickleball",
     description:
-      "Architected tournament management tools and community profiles. Improved scheduling, engagement, and streamlined league operations.",
+      "Purpose-built league platform for players, organizers and clubs: invite-only leagues, fees and dual-approved results.",
     href: "https://www.capicua.com/work/power-pickleball",
     cta: "View Case",
     accent: "#008080",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     slug: "stacksource",
     title: "StackSource",
     description:
-      "Modernized real estate SaaS with TypeScript and modular React. Migrated to Google Cloud, improving performance and maintainability.",
+      "Broker-only tool moved to TypeScript and Google Cloud, opening the path from internal app to multi-tenant SaaS.",
     href: "https://www.capicua.com/work/stacksource",
     cta: "View Case",
     accent: "#0069d1",
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     slug: "wurrlyedu",
     title: "WurrlyEdu",
     description:
-      "Integrated an LMS for music education and scaled architecture for a surge in active students. Optimized backend processes, reduced latency, improved UX, and enhanced front-end React/TypeScript interfaces.",
+      "COPPA-compliant music LMS adopted by K-12 districts, built for six-year-olds and audition prep alike.",
     href: "https://www.capicua.com/work/wurrlyedu",
     cta: "View Case",
     accent: "#a16207",
@@ -207,7 +207,7 @@ export const projects: Project[] = [
   {
     title: "MetaReport",
     description:
-      "Delivered real-time dashboards with Next.js, GraphQL, and Recharts. Supervised a junior developer and enabled actionable insights.",
+      "Real-time dashboards that turn reporting data into decisions.",
     href: "https://metareport.io",
     cta: "View Project",
     accent: "#111111",
@@ -219,7 +219,7 @@ export const projects: Project[] = [
   {
     title: "Tipxy",
     description:
-      "Built the Flavor Finder front end with React/TypeScript and AWS Lambda for serverless data handling, improving performance and scalability.",
+      "React/TypeScript Flavor Finder front end on AWS Lambda, keeping product search fast and serverless.",
     href: "https://tipxy.com/pages/flavor-finder",
     cta: "View Project",
     accent: "#c2410c",
@@ -231,7 +231,7 @@ export const projects: Project[] = [
   {
     title: "Swell",
     description:
-      "Integrated HubSpot, Algolia, ShipStation, and Yotpo into the e-commerce platform. Streamlined workflows and improved customer experience.",
+      "HubSpot, Algolia, ShipStation and Yotpo wired into one commerce workflow.",
     href: "https://swell.is",
     cta: "View Project",
     accent: "#4f46e5",

@@ -27,13 +27,19 @@
   --rule-faint: rgba(0, 0, 0, 0.1);
   --shadow-ink: #000000;
   --shadow-soft: #999999;
-  --note-bg: #fff9d6;
-  --contact-accent: #0f766e;
-  --selection-bg: #ffee00;
-  --selection-ink: #000000;
-  /* Color of the active option in the chrome switches: sun yellow on the day
-     edition, moon blue on the night edition. */
-  --select-mark: #ffc400;
+  /* One brand accent for CTAs, active states, and key highlights. Everything
+     else is paper, ink, or a soft tint of the accent. */
+  --accent: #c8321f;
+  --accent-ink: #fffdf5;
+  --accent-soft: #f6ddd7;
+  --texture-dot: rgba(17, 17, 17, 0.08);
+  --note-bg: var(--accent-soft);
+  --contact-accent: var(--accent);
+  --selection-bg: var(--accent);
+  --selection-ink: var(--accent-ink);
+  /* Color of the active option in the chrome switches: a warm tint that reads
+     against the inverted ink block. */
+  --select-mark: #ffb6a8;
 }
 
 html.dark {
@@ -51,11 +57,15 @@ html.dark {
   --rule-faint: rgba(217, 209, 190, 0.16);
   --shadow-ink: #5d5546;
   --shadow-soft: #37322a;
-  --note-bg: #37301c;
-  --contact-accent: #5eead4;
-  --selection-bg: #f5d90a;
-  --selection-ink: #14120f;
-  --select-mark: #3b5bff;
+  --accent: #ff715b;
+  --accent-ink: #17100d;
+  --accent-soft: #3a231e;
+  --texture-dot: rgba(233, 227, 213, 0.07);
+  --note-bg: var(--accent-soft);
+  --contact-accent: var(--accent);
+  --selection-bg: var(--accent);
+  --selection-ink: var(--accent-ink);
+  --select-mark: #a82a17;
 }
 
 @layer base {
@@ -137,9 +147,38 @@ html.dark {
     background: var(--surface-deep);
   }
 
-  /* Percentage blended brand accents stay legible on a dark page. */
   .accent-text {
-    color: var(--accent, var(--ink-strong));
+    color: var(--accent);
+  }
+
+  /* Per-project accents are dark brand hues; lift them on the night paper. */
+  html.dark .accent-text {
+    color: color-mix(in srgb, var(--accent) 45%, #ffffff);
+  }
+
+  /* Faint halftone field in the outer margins. The paper sits above it, so the
+     texture frames the broadsheet without competing with the content. */
+  .page-texture {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+      var(--texture-dot) 1px,
+      transparent 1.2px
+    );
+    background-size: 18px 18px;
+    background-position: center;
+  }
+
+  .page-shell {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Anchor targets should stop just below the viewport edge. */
+  [data-nav-section] {
+    scroll-margin-top: 1rem;
   }
 
   /* Language + theme switches, right-aligned above the paper. */
@@ -154,10 +193,6 @@ html.dark {
   .utility-bar .theme-bar {
     margin-bottom: 0;
   }
-}
-
-html.dark .accent-text {
-  color: color-mix(in srgb, var(--accent, var(--ink-strong)) 40%, #ffffff);
 }
 
 /* Photos ship on white; frame them like clipped prints in the night edition. */

@@ -3,13 +3,64 @@ import "./HeroSection.css"
 import HireNote from "./HireNote.astro"
 import StickNote from "./StickNote.astro"
 import Header from "./Header.astro"
+import { useI18n } from "../../i18n"
+
+const { t } = useI18n(Astro)
 ---
 
 <section
-  class="relative mb-8 border-b-4 border-black pb-4 flex flex-col lg:flex-row lg:justify-between items-center lg:items-end gap-6"
+  class="hero-banner relative mb-8 border-b-4 border-black pb-4 flex flex-col justify-between gap-6"
+  id="hero"
   data-analytics-section="hero"
+  data-nav-section
+  data-nav-label={t("nav.hero")}
 >
-  <Header />
-  <HireNote />
-  <StickNote />
+  <p class="hero-dateline" aria-hidden="true">
+    <span>{t("footer.location")}</span>
+    <span>{t("footer.volume")}</span>
+    <span>{t("footer.page")}</span>
+  </p>
+
+  <div class="hero-cover">
+    <div class="hero-cover__main">
+      <Header />
+
+      <nav class="hero-contents" aria-label={t("hero.contents")}>
+        <p class="hero-contents__title">{t("hero.contents")}</p>
+        <ol class="hero-contents__list">
+          <li>
+            <a href="#about">{t("nav.about")}</a>
+          </li>
+          <li>
+            <a href="#projects">{t("nav.projects")}</a>
+          </li>
+          <li>
+            <a href="#footer">{t("nav.contact")}</a>
+          </li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="hero-cover__aside">
+      <HireNote />
+      <StickNote />
+    </div>
+  </div>
+
+  <p class="hero-scroll" aria-hidden="true">
+    <span>{t("hero.scroll")}</span>
+    <svg
+      class="hero-scroll__arrow"
+      viewBox="0 0 24 30"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      focusable="false"
+    >
+      <path d="M12 2c-3 4 3 7 0 11s2 6 0 8" />
+      <path d="M6 20l6 6 6-6" />
+    </svg>
+  </p>
 </section>

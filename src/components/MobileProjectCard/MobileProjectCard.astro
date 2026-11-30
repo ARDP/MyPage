@@ -1,6 +1,7 @@
 ---
 import type { Project } from "../../data/projects"
 import { getTagColor } from "../../data/tagColors"
+import { panelClip, panelColor, panelShape } from "../../data/panelShapes"
 import { useI18n } from "../../i18n"
 import ProjectDoodle from "../ProjectSection/ProjectDoodle.astro"
 import ProjectScribble from "../ProjectSection/ProjectScribble.astro"
@@ -16,17 +17,19 @@ const {
   description,
   href,
   cta,
-  accent,
-  bgColor,
   variant,
   tags = [],
   slug,
   caseStudy,
+  accent,
   index = 0,
 } = Astro.props
 
 const hasCase = Boolean(slug && caseStudy)
 const Tag = hasCase ? "button" : "a"
+const shape = panelShape(index)
+const clip = panelClip(shape)
+const panel = panelColor(index)
 const ctaLabel = hasCase
   ? variant === "compact" || variant === "tall"
     ? t("projects.readCase")
@@ -52,20 +55,26 @@ const attrs = hasCase
       "data-track": "project_open",
       "data-track-project": title,
     }
-
-const tagStyle = (tag: string) => {
-  const color = getTagColor(tag)
-  return `--tag-bg: ${color.bg}; --tag-fg: ${color.fg};`
-}
 ---
 
 <div
-  style={`--card-bg: ${bgColor}; --accent: ${accent};`}
+  style={`--accent:${accent};--panel-bg:${panel};--panel-clip:${clip}`}
   class:list={[
-    "project-card mobile-project-card relative border-2 border-black p-5 flex flex-col justify-between gap-4",
+    "project-card mobile-project-card relative p-5 flex flex-col justify-between gap-4",
     `project-card--${variant}`,
   ]}
 >
+  <svg
+    class="project-panel"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <polygon points={shape}></polygon>
+  </svg>
+  <span class="project-panel-dots" aria-hidden="true"></span>
+  <span class="project-panel-rays" aria-hidden="true"></span>
   <ProjectDoodle index={index} />
 
   <div>
@@ -75,11 +84,14 @@ const tagStyle = (tag: string) => {
     <ProjectScribble />
     <p class="font-newspaper-text text-sm leading-snug mt-2">{description}</p>
     <ul class="project-tags">
-      {tags.map((tag) => (
-        <li class="project-tag" style={tagStyle(tag)}>
-          <span>{tag}</span>
-        </li>
-      ))}
+      {tags.map((tag) => {
+        const { bg, fg } = getTagColor(tag)
+        return (
+          <li class="project-tag" style={`--tag-bg:${bg};--tag-fg:${fg}`}>
+            <span>{tag}</span>
+          </li>
+        )
+      })}
     </ul>
   </div>
 

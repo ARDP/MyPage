@@ -16,7 +16,7 @@ export interface ProjectTranslation {
 export const projectTranslationsEs: Record<string, ProjectTranslation> = {
   Daka: {
     description:
-      "Lidero la refactorización del núcleo de Medusa.js para estandarizar el consumo de APIs, rediseñé la jerarquía de ubicaciones hasta nivel de parroquia mediante pipelines ETL personalizados y resolví más de 2.300 incidencias de lint y arquitectura en los repositorios de Next.js y NestJS.",
+      "Más de 2.300 incidencias de arquitectura resueltas en una tienda Medusa.js en producción, y zonas de entrega reconstruidas a nivel de parroquia.",
     cta: "Ver Caso",
     caseStudy: {
       industry: "E-commerce",
@@ -44,7 +44,7 @@ export const projectTranslationsEs: Record<string, ProjectTranslation> = {
 
   HelloFund: {
     description:
-      "Lideré la migración a React/Next.js, integrando Salesforce y Stripe. Construí un pipeline de donaciones de alta seguridad, optimicé los flujos de transacción, reduje el tiempo de inactividad de la plataforma y mentoré a desarrolladores junior para elevar la calidad del front-end.",
+      "Reconstruí un código que frenaba el crecimiento y lo convertí en una suite completa de recaudación — subastas, rifas, pujas móviles y entradas — mentorando al equipo de front-end.",
     cta: "Ver Caso",
     caseStudy: {
       industry: "Finanzas",
@@ -68,7 +68,7 @@ export const projectTranslationsEs: Record<string, ProjectTranslation> = {
 
   "Power Pickleball": {
     description:
-      "Arquitecté herramientas de gestión de torneos y perfiles de comunidad. Mejoré la programación y la participación, y agilicé las operaciones de las ligas.",
+      "Plataforma de ligas hecha a la medida para jugadores, organizadores y clubes: ligas privadas, cuotas y resultados con doble aprobación.",
     cta: "Ver Caso",
     caseStudy: {
       industry: "Deportes",
@@ -93,7 +93,7 @@ export const projectTranslationsEs: Record<string, ProjectTranslation> = {
 
   StackSource: {
     description:
-      "Modernicé un SaaS inmobiliario con TypeScript y React modular. Migré a Google Cloud, mejorando el rendimiento y el mantenimiento.",
+      "Una herramienta interna para corredores movida a TypeScript y Google Cloud, abriendo el camino de app interna a SaaS multiinquilino.",
     cta: "Ver Caso",
     caseStudy: {
       industry: "Inmobiliaria",
@@ -117,7 +117,7 @@ export const projectTranslationsEs: Record<string, ProjectTranslation> = {
 
   WurrlyEdu: {
     description:
-      "Integré un LMS para educación musical y escalé la arquitectura ante un aumento de estudiantes activos. Optimicé procesos del backend, reduje la latencia y mejoré la experiencia de usuario y las interfaces en React/TypeScript.",
+      "LMS musical conforme a COPPA, adoptado por distritos K-12 y pensado para niños de seis años y para audiciones por igual.",
     cta: "Ver Caso",
     caseStudy: {
       industry: "Educación",
@@ -143,19 +143,19 @@ export const projectTranslationsEs: Record<string, ProjectTranslation> = {
 
   MetaReport: {
     description:
-      "Entregué dashboards en tiempo real con Next.js, GraphQL y Recharts. Supervisé a un desarrollador junior y habilité información accionable.",
+      "Dashboards en tiempo real que convierten los datos de reporting en decisiones.",
     cta: "Ver Proyecto",
   },
 
   Tipxy: {
     description:
-      "Construí el front-end de Flavor Finder con React/TypeScript y AWS Lambda para el manejo de datos serverless, mejorando el rendimiento y la escalabilidad.",
+      "Front-end de Flavor Finder en React/TypeScript sobre AWS Lambda: búsqueda de productos rápida y serverless.",
     cta: "Ver Proyecto",
   },
 
   Swell: {
     description:
-      "Integré HubSpot, Algolia, ShipStation y Yotpo en la plataforma de e-commerce. Agilicé los flujos de trabajo y mejoré la experiencia del cliente.",
+      "HubSpot, Algolia, ShipStation y Yotpo integrados en un único flujo de comercio.",
     cta: "Ver Proyecto",
   },
 }

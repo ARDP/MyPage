@@ -3,7 +3,7 @@ const { index = 0 } = Astro.props
 const shape = index % 3
 ---
 
-<span class="project-doodle" aria-hidden="true">
+<span class={`project-doodle project-doodle--s${shape}`} aria-hidden="true">
   <svg viewBox="0 0 64 64" role="presentation" focusable="false">
     {shape === 0 && (
       <path

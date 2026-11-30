@@ -1,23 +1,27 @@
 ---
 import { useI18n } from "../../i18n"
+import ProjectScribble from "../ProjectSection/ProjectScribble.astro"
 
 const { t } = useI18n(Astro)
 ---
 
-<div class="flex-1 flex flex-col p-0 order-1 w-full">
+<div class="flex w-full flex-col p-0">
   <h1 class="name-block font-newspaper-title leading-[0.95] m-0 text-center lg:text-left">
-    <span class="block text-4xl sm:text-5xl md:text-6xl tracking-tight whitespace-nowrap">
+    <span class="block text-4xl sm:text-5xl md:text-6xl xl:text-7xl tracking-tight whitespace-nowrap">
       Alexandrei
     </span>
-    <span class="block text-4xl sm:text-5xl md:text-6xl tracking-wide whitespace-nowrap">
+    <span class="block text-4xl sm:text-5xl md:text-6xl xl:text-7xl tracking-wide whitespace-nowrap">
       Delgadillo
     </span>
   </h1>
 
+  <ProjectScribble class="hero-scribble" />
+
   <p class="role-bar mt-3 text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center lg:justify-evenly px-3 py-1.5 rounded gap-0.5 sm:gap-2 m-0 w-full">
     <span>{t("hero.role")}</span>
     <span class="hidden sm:inline" aria-hidden="true">
-      |
+      {" "}
+      |{" "}
     </span>
     <span>{t("hero.stack")}</span>
   </p>

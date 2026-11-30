@@ -1,0 +1,140 @@
+---
+import "./NextSection.css"
+import { useI18n } from "../../i18n"
+
+const { t } = useI18n(Astro)
+---
+
+<button
+  type="button"
+  class="next-section"
+  data-next-section
+  data-label-next={t("nav.next")}
+  data-label-top={t("nav.top")}
+  data-aria-next={t("nav.nextAria")}
+  data-aria-top={t("nav.topAria")}
+  aria-label={t("nav.nextAria", { section: t("nav.about") })}
+  title={t("nav.nextAria", { section: t("nav.about") })}
+  hidden
+>
+  <span class="next-section__label" data-next-label>
+    {t("nav.next")}
+  </span>
+  <span class="next-section__arrow-box" aria-hidden="true">
+    <svg
+      class="next-section__arrow"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      focusable="false"
+    >
+      <path d="M12 4v15" />
+      <path d="M5 12l7 7 7-7" />
+    </svg>
+  </span>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(
+    "[data-next-section]",
+  )
+  const sections = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-nav-section]"),
+  )
+
+  if (button && sections.length > 0) {
+    const label = button.querySelector<HTMLElement>("[data-next-label]")
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+
+    const nextLabel = button.dataset.labelNext ?? "Next"
+    const topLabel = button.dataset.labelTop ?? "Top"
+    const ariaNext =
+      button.dataset.ariaNext ?? "Go to the next section: {section}"
+    const ariaTop = button.dataset.ariaTop ?? "Back to top"
+
+    let current = 0
+    let frame = 0
+
+    const sectionName = (section: HTMLElement) =>
+      section.dataset.navLabel?.trim() || section.id || "section"
+
+    const isAtBottom = () =>
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 4
+
+    /** The last section whose top has crossed the reading line is in focus. */
+    const measure = () => {
+      frame = 0
+
+      const line = window.innerHeight * 0.35
+      let best = 0
+
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= line) best = index
+      })
+
+      if (window.scrollY <= 4) best = 0
+      if (isAtBottom()) best = sections.length - 1
+
+      render(best)
+    }
+
+    const render = (index: number) => {
+      current = index
+      const atEnd = index >= sections.length - 1
+      const target = sections[index + 1] ?? sections[0]
+
+      button.classList.toggle("is-top", atEnd)
+      if (label) label.textContent = atEnd ? topLabel : nextLabel
+
+      const description = atEnd
+        ? ariaTop
+        : ariaNext.replace("{section}", sectionName(target))
+
+      button.setAttribute("aria-label", description)
+      button.title = description
+    }
+
+    const schedule = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(measure)
+    }
+
+    // One observer tick per section boundary keeps the label in sync while the
+    // scroll listener covers long sections and the very end of the page.
+    const observer = new IntersectionObserver(schedule, {
+      threshold: [0, 0.25, 0.5, 0.75, 1],
+      rootMargin: "-25% 0px -25% 0px",
+    })
+
+    sections.forEach((section) => observer.observe(section))
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+
+    button.addEventListener("click", () => {
+      const atEnd = current >= sections.length - 1
+
+      if (atEnd) {
+        window.scrollTo({
+          top: 0,
+          behavior: reducedMotion.matches ? "auto" : "smooth",
+        })
+        return
+      }
+
+      const target = sections[current + 1]
+      const top = target.getBoundingClientRect().top + window.scrollY - 16
+
+      window.scrollTo({
+        top,
+        behavior: reducedMotion.matches ? "auto" : "smooth",
+      })
+    })
+
+    button.hidden = false
+    measure()
+  }
+</script>

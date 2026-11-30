@@ -4,9 +4,9 @@ export interface TagColor {
 }
 
 /**
- * Color tokens shared with the Skills badges.
- * Keep the first block in sync with Skills.astro so matching technologies
- * read as the same badges wherever they appear on the page.
+ * Brand colors for technology metadata.
+ * The page renders quiet paper tags so one accent carries the hierarchy; this
+ * map stays as the canonical palette for exports and contrast checks.
  */
 export const TAG_COLORS: Record<string, TagColor> = {
   // Skills palette

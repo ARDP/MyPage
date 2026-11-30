@@ -29,7 +29,19 @@ const en = {
   "chrome.night": "Night theme",
 
   "hero.role": "Full Stack Developer",
+  "hero.scroll": "Keep scrolling",
+  "hero.contents": "In this issue",
   "hero.stack": "React · Node · .NET",
+
+  "nav.next": "Next",
+  "nav.top": "Top",
+  "nav.nextAria": "Go to the next section: {section}",
+  "nav.topAria": "Back to top",
+  "nav.hero": "Cover",
+  "nav.about": "About & Skills",
+  "nav.experience": "Work Experience",
+  "nav.projects": "Projects",
+  "nav.contact": "Contact",
 
   "hire.title": "AVAILABLE FOR HIRE",
   "hire.cta": "Contact Me ↗",
@@ -85,6 +97,8 @@ const en = {
   "modal.tech": "Tech & Scope",
   "modal.original": "Open original case study ↗",
   "modal.back": "Back to projects",
+  "modal.loading": "Opening the case file…",
+  "modal.error": "That case file could not be loaded. Try again.",
 
   "contact.heading": "Contact",
   "contact.direct": "// Direct Line",
@@ -113,6 +127,8 @@ const en = {
   "coupon.limited": "Limited time",
   "coupon.title": "TECH CONSULT",
   "coupon.session": "30 MIN SESSION",
+  "coupon.pet": "Pet the dachshund",
+  "coupon.petHint": "Pet me ✦",
 
   "footer.location": "Valencia, VE",
   "footer.volume": "Vol. 1 · 11-Year Edition",
@@ -144,7 +160,19 @@ const es: Dictionary = {
   "chrome.night": "Tema de noche",
 
   "hero.role": "Desarrollador Full Stack",
+  "hero.scroll": "Sigue bajando",
+  "hero.contents": "En esta edición",
   "hero.stack": "React · Node · .NET",
+
+  "nav.next": "Siguiente",
+  "nav.top": "Arriba",
+  "nav.nextAria": "Ir a la siguiente sección: {section}",
+  "nav.topAria": "Volver arriba",
+  "nav.hero": "Portada",
+  "nav.about": "Sobre mí y habilidades",
+  "nav.experience": "Experiencia laboral",
+  "nav.projects": "Proyectos",
+  "nav.contact": "Contacto",
 
   "hire.title": "DISPONIBLE PARA CONTRATAR",
   "hire.cta": "Contáctame ↗",
@@ -200,6 +228,8 @@ const es: Dictionary = {
   "modal.tech": "Tecnología y Alcance",
   "modal.original": "Abrir el caso original ↗",
   "modal.back": "Volver a los proyectos",
+  "modal.loading": "Abriendo el expediente…",
+  "modal.error": "No se pudo cargar el expediente. Inténtalo de nuevo.",
 
   "contact.heading": "Contacto",
   "contact.direct": "// Línea Directa",
@@ -227,6 +257,8 @@ const es: Dictionary = {
   "coupon.limited": "Tiempo limitado",
   "coupon.title": "CONSULTA TECH",
   "coupon.session": "SESIÓN DE 30 MIN",
+  "coupon.pet": "Acaricia al perro salchicha",
+  "coupon.petHint": "Acaríciame ✦",
 
   "footer.location": "Valencia, VE",
   "footer.volume": "Vol. 1 · Edición 11 Años",

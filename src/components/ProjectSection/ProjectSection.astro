@@ -3,32 +3,27 @@ import "./ProjectSection.css"
 import DesktopProjectCard from "./DesktopProjectCard.astro"
 import MobileProjectCard from "../MobileProjectCard/MobileProjectCard.astro"
 import SectionHeading from "../SectionHeading/SectionHeading.astro"
-import type { CaseStudy, Project } from "../../data/projects"
 import { getProjects } from "../../data/localizedProjects"
-import { getTagColor } from "../../data/tagColors"
 import { useI18n } from "../../i18n"
 
 const { lang, t } = useI18n(Astro)
 const projects = getProjects(lang)
-
-const caseProjects = projects.filter(
-  (project): project is Project & { slug: string; caseStudy: CaseStudy } =>
-    Boolean(project.slug && project.caseStudy),
-)
-
-const tagStyle = (tag: string) => {
-  const color = getTagColor(tag)
-  return `--tag-bg: ${color.bg}; --tag-fg: ${color.fg};`
-}
 ---
 
-<section class="project-section mb-10" data-analytics-section="projects">
+<section
+  id="projects"
+  class="project-section mb-10"
+  data-analytics-section="projects"
+  data-nav-section
+  data-nav-label={t("nav.projects")}
+>
   <SectionHeading
     sticker={t("projects.sticker")}
     lead={t("projects.headingA")}
     accent={t("projects.amp")}
     highlight={t("projects.headingB")}
     hint={[t("projects.hintA"), t("projects.hintB")]}
+    tone="pink"
   />
 
   <!-- Mobile cards -->
@@ -38,21 +33,24 @@ const tagStyle = (tag: string) => {
     ))}
   </div>
 
-  <!-- Desktop cards -->
-  <div class="project-grid hidden md:grid md:grid-cols-4 gap-6">
+  <!-- Desktop cards: an uneven six-column magazine wall. -->
+  <div class="project-grid hidden md:grid md:grid-cols-2 lg:grid-cols-6 gap-6">
     {projects.map((project, index) => (
-      <DesktopProjectCard {...project} index={index} />
+      <DesktopProjectCard {...project} index={index} wide={index === 0} />
     ))}
   </div>
 
-  <!-- Case study modal -->
+  <!-- Case study modal. Panels are filled from /case-studies/{lang}.json the
+       first time a card is opened, so no case text ships with the page. -->
   <div
     id="case-modal"
     class="case-modal"
     hidden
     aria-hidden="true"
+    data-case-src={`/case-studies/${lang}.json`}
     data-case-aria={t("modal.dialogFor")}
     data-case-fallback={t("modal.projectFallback")}
+    data-case-error={t("modal.error")}
   >
     <div class="case-modal__backdrop" data-case-close></div>
     <div
@@ -75,104 +73,120 @@ const tagStyle = (tag: string) => {
       </div>
 
       <div class="case-modal__scroll">
-        {caseProjects.map((project) => (
-          <article
-            class="case-panel"
-            data-case-panel={project.slug}
-            aria-labelledby={`case-title-${project.slug}`}
-            hidden
-          >
-            <p class="case-panel__eyebrow">
-              {t("modal.eyebrow", { industry: project.caseStudy.industry })}
-            </p>
-            <h2
-              id={`case-title-${project.slug}`}
-              class="case-panel__title accent-text"
-              style={`--accent: ${project.accent}`}
-            >
-              {project.title}
-            </h2>
-            <p class="case-panel__tagline">{project.caseStudy.tagline}</p>
-
-            {project.caseStudy.stat && (
-              <div class="case-panel__stat">
-                <strong>{project.caseStudy.stat.value}</strong>
-                <span>{project.caseStudy.stat.label}</span>
-              </div>
-            )}
-
-            <section class="case-section">
-              <h3>{t("modal.challenge")}</h3>
-              <p>{project.caseStudy.challenge}</p>
-            </section>
-
-            <section class="case-section">
-              <h3>{t("modal.built")}</h3>
-              <ul class="case-list">
-                {project.caseStudy.solution.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </section>
-
-            <section class="case-section">
-              <h3>{t("modal.outcome")}</h3>
-              <ul class="case-list">
-                {project.caseStudy.outcome.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </section>
-
-            <section class="case-section">
-              <h3>{t("modal.tech")}</h3>
-              <ul class="project-tags project-tags--modal">
-                {project.tags.map((tag) => (
-                  <li class="project-tag" style={tagStyle(tag)}>
-                    <span>{tag}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <div class="case-panel__footer">
-              {project.href && (
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="case-panel__link"
-                  data-track="project_open"
-                  data-track-project={project.title}
-                >
-                  {t("modal.original")}
-                </a>
-              )}
-              <button type="button" class="case-panel__back" data-case-close>
-                {t("modal.back")}
-              </button>
-            </div>
-          </article>
-        ))}
+        <p class="case-modal__status" data-case-status>
+          {t("modal.loading")}
+        </p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- Skeleton only: the text is written in by the script below. -->
+<template id="case-panel-template">
+  <article class="case-panel" hidden>
+    <p class="case-panel__eyebrow" data-slot="eyebrow"></p>
+    <h2 class="case-panel__title accent-text" data-slot="title"></h2>
+    <p class="case-panel__tagline" data-slot="tagline"></p>
+
+    <div class="case-panel__stat" data-slot="stat" hidden>
+      <strong data-slot="stat-value"></strong>
+      <span data-slot="stat-label"></span>
+    </div>
+
+    <figure class="case-panel__media" data-slot="media" hidden>
+      <img data-slot="image" alt="" loading="lazy" decoding="async" />
+    </figure>
+
+    <section class="case-section">
+      <h3 data-slot="challenge-heading"></h3>
+      <p data-slot="challenge"></p>
+    </section>
+
+    <section class="case-section">
+      <h3 data-slot="built-heading"></h3>
+      <ul class="case-list" data-slot="solution"></ul>
+    </section>
+
+    <section class="case-section">
+      <h3 data-slot="outcome-heading"></h3>
+      <ul class="case-list" data-slot="outcome"></ul>
+    </section>
+
+    <section class="case-section">
+      <h3 data-slot="tech-heading"></h3>
+      <ul class="project-tags project-tags--modal" data-slot="tags"></ul>
+    </section>
+
+    <div class="case-panel__footer">
+      <a
+        class="case-panel__link"
+        data-slot="link"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="project_open"
+        hidden
+      ></a>
+      <button
+        type="button"
+        class="case-panel__back"
+        data-case-close
+        data-slot="back"
+      ></button>
+    </div>
+  </article>
+</template>
+
 <script>
   import { trackEvent } from "../../scripts/analytics"
+  import { getTagColor } from "../../data/tagColors"
+
+  interface CaseFile {
+    slug: string
+    title: string
+    accent: string
+    href: string | null
+    tags: string[]
+    industry: string
+    tagline: string
+    challenge: string
+    solution: string[]
+    outcome: string[]
+    stat: { value: string; label: string } | null
+    image: string | null
+  }
+
+  interface CaseLabels {
+    eyebrow: string
+    challenge: string
+    built: string
+    outcome: string
+    tech: string
+    original: string
+    back: string
+  }
+
+  interface CasePayload {
+    labels: CaseLabels
+    cases: CaseFile[]
+  }
 
   const modal = document.getElementById("case-modal")
   const dialog = modal?.querySelector<HTMLElement>('[role="dialog"]') ?? null
   const scroller =
     modal?.querySelector<HTMLElement>(".case-modal__scroll") ?? null
-  const panels = Array.from(
-    modal?.querySelectorAll<HTMLElement>("[data-case-panel]") ?? [],
-  )
+  const status = modal?.querySelector<HTMLElement>("[data-case-status]") ?? null
+  const template = document.getElementById(
+    "case-panel-template",
+  ) as HTMLTemplateElement | null
 
+  const source = modal?.dataset.caseSrc ?? ""
   // Localized "{title} case study" pattern, rendered into the markup per edition.
   const ariaTemplate = modal?.dataset.caseAria || "{title} case study"
   const fallbackTitle = modal?.dataset.caseFallback || "Project"
+  const errorText =
+    modal?.dataset.caseError || "That case file could not be loaded."
+  // The server renders the localized "opening…" line; keep it for retries.
+  const loadingText = status?.textContent ?? ""
 
   let lastTrigger: HTMLElement | null = null
   let closeTimer: number | undefined
@@ -181,6 +195,125 @@ const tagStyle = (tag: string) => {
     openedAt: number
     readComplete: boolean
   } | null = null
+
+  let request: Promise<CasePayload> | null = null
+  const panels = new Map<string, HTMLElement>()
+
+  function loadCases(): Promise<CasePayload> {
+    if (!request) {
+      request = fetch(source, { headers: { Accept: "application/json" } })
+        .then((response) => {
+          if (!response.ok) throw new Error(String(response.status))
+          return response.json() as Promise<CasePayload>
+        })
+        // Let the next click retry instead of caching the failure.
+        .catch((error: unknown) => {
+          request = null
+          throw error
+        })
+    }
+
+    return request
+  }
+
+  function slot(panel: HTMLElement, name: string): HTMLElement {
+    const element = panel.querySelector<HTMLElement>(`[data-slot="${name}"]`)
+    if (!element) throw new Error(`case panel is missing slot "${name}"`)
+    return element
+  }
+
+  function fillList(list: HTMLElement, items: string[]) {
+    list.replaceChildren(
+      ...items.map((item) => {
+        const li = document.createElement("li")
+        li.textContent = item
+        return li
+      }),
+    )
+  }
+
+  function buildPanel(data: CaseFile, labels: CaseLabels): HTMLElement {
+    if (!template) throw new Error("case panel template is missing")
+
+    const panel = template.content.firstElementChild?.cloneNode(
+      true,
+    ) as HTMLElement | null
+    if (!panel) throw new Error("case panel template is empty")
+
+    panel.style.setProperty("--accent", data.accent)
+
+    const title = slot(panel, "title")
+    title.textContent = data.title
+    title.id = `case-title-${data.slug}`
+    panel.setAttribute("aria-labelledby", title.id)
+
+    slot(panel, "eyebrow").textContent = labels.eyebrow.replace(
+      "{industry}",
+      data.industry,
+    )
+    slot(panel, "tagline").textContent = data.tagline
+
+    const stat = slot(panel, "stat")
+    if (data.stat) {
+      stat.hidden = false
+      slot(panel, "stat-value").textContent = data.stat.value
+      slot(panel, "stat-label").textContent = data.stat.label
+    } else {
+      stat.hidden = true
+    }
+
+    const media = slot(panel, "media")
+    const image = slot(panel, "image") as HTMLImageElement
+    if (data.image) {
+      image.src = data.image
+      media.hidden = false
+    } else {
+      media.hidden = true
+    }
+
+    slot(panel, "challenge-heading").textContent = labels.challenge
+    slot(panel, "challenge").textContent = data.challenge
+    slot(panel, "built-heading").textContent = labels.built
+    fillList(slot(panel, "solution"), data.solution)
+    slot(panel, "outcome-heading").textContent = labels.outcome
+    fillList(slot(panel, "outcome"), data.outcome)
+    slot(panel, "tech-heading").textContent = labels.tech
+
+    const tags = slot(panel, "tags")
+    tags.replaceChildren(
+      ...data.tags.map((tag) => {
+        const li = document.createElement("li")
+        li.className = "project-tag"
+        const color = getTagColor(tag)
+        li.style.setProperty("--tag-bg", color.bg)
+        li.style.setProperty("--tag-fg", color.fg)
+        const span = document.createElement("span")
+        span.textContent = tag
+        li.append(span)
+        return li
+      }),
+    )
+
+    const link = slot(panel, "link") as HTMLAnchorElement
+    if (data.href) {
+      link.hidden = false
+      link.href = data.href
+      link.textContent = labels.original
+      link.dataset.trackProject = data.title
+    } else {
+      link.hidden = true
+    }
+
+    slot(panel, "back").textContent = labels.back
+
+    return panel
+  }
+
+  function showPanel(panel: HTMLElement) {
+    for (const item of panels.values()) item.hidden = item !== panel
+    panel.hidden = false
+    if (status) status.hidden = true
+  }
 
   // "Read complete" means the visitor reached the end of the case file.
   scroller?.addEventListener(
@@ -207,26 +340,19 @@ const tagStyle = (tag: string) => {
     ).filter((element) => element.offsetParent !== null)
 
   function openCase(slug: string | undefined, trigger: HTMLElement) {
-    if (!modal || !dialog || !scroller) return
-
-    const panel = panels.find((item) => item.dataset.casePanel === slug)
-    if (!panel) return
-
-    const caseSlug = slug ?? panel.dataset.casePanel ?? "unknown"
+    if (!modal || !dialog || !scroller || !slug) return
 
     window.clearTimeout(closeTimer)
     modal.classList.remove("is-closing")
-    panels.forEach((item) => {
-      item.hidden = item !== panel
-    })
 
     lastTrigger = trigger
     activeCase = {
-      slug: caseSlug,
+      slug,
       openedAt: performance.now(),
       readComplete: false,
     }
-    trackEvent("modal_open", { project: caseSlug })
+    trackEvent("modal_open", { project: slug })
+
     modal.hidden = false
     modal.setAttribute("aria-hidden", "false")
     document.body.classList.add("case-modal-open")
@@ -239,6 +365,38 @@ const tagStyle = (tag: string) => {
     )
     scroller.scrollTop = 0
     dialog.focus()
+
+    // A case that was opened before is already in the DOM: show it at once.
+    const cached = panels.get(slug)
+    if (cached) {
+      showPanel(cached)
+      return
+    }
+
+    for (const item of panels.values()) item.hidden = true
+    if (status) {
+      status.textContent = loadingText
+      status.hidden = false
+    }
+
+    void loadCases()
+      .then(({ cases, labels }) => {
+        for (const data of cases) {
+          if (panels.has(data.slug)) continue
+          const panel = buildPanel(data, labels)
+          panels.set(data.slug, panel)
+          scroller.append(panel)
+        }
+
+        const panel = panels.get(slug)
+        if (panel) showPanel(panel)
+      })
+      .catch(() => {
+        if (status) {
+          status.textContent = errorText
+          status.hidden = false
+        }
+      })
   }
 
   function closeCase() {

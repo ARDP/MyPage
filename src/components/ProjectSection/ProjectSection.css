@@ -1,106 +1,128 @@
-/* Mobile project card keeps its per-project tint, muted for the night edition. */
+/* Mobile cards use the same comic panel as the desktop wall. */
 .mobile-project-card {
-  background-color: var(--card-bg, var(--surface));
-}
-
-html.dark .mobile-project-card {
-  background-color: color-mix(
-    in srgb,
-    var(--card-bg, var(--surface)) 14%,
-    var(--surface)
-  );
+  background: transparent;
 }
 
 /* ---------------------------------------------------------------------------
-   Zine / animated project grid
+   Editorial project wall
+   Uneven comic panels, halftone fields, and pasted-in stickers.
 --------------------------------------------------------------------------- */
-.project-section {
-  --pop-pink: #ff4fa3;
-  --pop-lime: #c8ff3d;
-  --pop-blue: #3b5bff;
-  --pop-yellow: #ffd84d;
-  --pop-purple: #8b5cf6;
-  --pop-orange: #ff8a3d;
-  --pop-teal: #2ee6c8;
-}
-
-/* Cards */
 .project-card {
-  --tilt: 0deg;
-  --tape: var(--pop-pink);
-  --pop: var(--pop-pink);
+  /* Comic ink is always black inside the colored panel, in both editions. */
+  --ink: #111111;
+  --ink-strong: #111111;
+  --rule: #111111;
+  --rule-soft: rgba(0, 0, 0, 0.25);
+  --shadow-ink: #111111;
+  --tape: #9beeff;
   --tape-rot: -7deg;
-  transform: rotate(var(--tilt));
-  box-shadow: 5px 5px 0 var(--shadow-ink);
+  color: #111111;
+  background: transparent;
+  transform: translateY(0);
   transition:
-    transform 0.38s cubic-bezier(0.18, 1.45, 0.32, 1),
-    box-shadow 0.3s ease,
+    transform 0.32s cubic-bezier(0.18, 1.35, 0.32, 1),
+    box-shadow 0.28s ease,
     border-color 0.25s ease;
 }
 
-.project-card:nth-child(1) {
-  --tilt: -0.8deg;
-  --tape: var(--pop-pink);
-  --pop: var(--pop-pink);
+/* Colored tape, one swatch per card, like a scrapbook page. */
+.project-card:nth-child(6n + 1) {
+  --tape: #9beeff;
 }
 
-.project-card:nth-child(2) {
-  --tilt: 0.9deg;
-  --tape: var(--pop-lime);
-  --pop: var(--pop-lime);
+.project-card:nth-child(6n + 2) {
+  --tape: #ffb3d1;
 }
 
-.project-card:nth-child(3) {
-  --tilt: -0.6deg;
-  --tape: var(--pop-blue);
-  --pop: var(--pop-blue);
+.project-card:nth-child(6n + 3) {
+  --tape: #d8ff5c;
 }
 
-.project-card:nth-child(4) {
-  --tilt: 0.5deg;
-  --tape: var(--pop-yellow);
-  --pop: var(--pop-yellow);
+.project-card:nth-child(6n + 4) {
+  --tape: #ffe86b;
 }
 
-.project-card:nth-child(5) {
-  --tilt: -0.35deg;
-  --tape: var(--pop-purple);
-  --pop: var(--pop-purple);
+.project-card:nth-child(6n + 5) {
+  --tape: #cdbbff;
 }
 
-.project-card:nth-child(6) {
-  --tilt: 0.7deg;
-  --tape: var(--pop-orange);
-  --pop: var(--pop-orange);
-}
-
-.project-card:nth-child(7) {
-  --tilt: -0.9deg;
-  --tape: var(--pop-teal);
-  --pop: var(--pop-teal);
-}
-
-.project-card:nth-child(8) {
-  --tilt: -0.45deg;
-  --tape: var(--pop-blue);
-  --pop: var(--pop-blue);
+.project-card:nth-child(6n + 6) {
+  --tape: #ffb27a;
 }
 
 .project-card:hover,
 .project-card:focus-visible {
   z-index: 4;
-  transform: rotate(0deg) translate(-2px, -5px) scale(1.012);
-  box-shadow:
-    8px 8px 0 var(--shadow-ink),
-    0 0 0 3px var(--pop);
+  transform: translate(-2px, -5px) scale(1.008);
+}
+
+/* The panel is an SVG silhouette so the tape and doodles can overhang it. */
+.project-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(6px 6px 0 #111111);
+  transition: filter 0.28s ease;
+}
+
+.project-panel polygon {
+  fill: var(--panel-bg, #ffffff);
+  stroke: #111111;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.project-panel-dots,
+.project-panel-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  clip-path: var(--panel-clip);
+}
+
+.project-panel-dots {
+  background-image: radial-gradient(#111111 1.1px, transparent 1.3px);
+  background-size: 8px 8px;
+  opacity: 0.16;
+}
+
+.project-panel-rays {
+  background: repeating-conic-gradient(
+    from -24deg at 100% 0%,
+    transparent 0 8deg,
+    rgba(17, 17, 17, 0.06) 8deg 9.5deg
+  );
+  opacity: 0.75;
+}
+
+.project-card:hover .project-panel,
+.project-card:focus-visible .project-panel {
+  filter: drop-shadow(9px 9px 0 #111111);
+}
+
+.project-card:hover .project-panel polygon,
+.project-card:focus-visible .project-panel polygon {
+  stroke: var(--accent);
+}
+
+.project-card .project-card__title {
+  color: #111111;
 }
 
 .project-card:focus-visible {
-  outline: 3px solid var(--pop);
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
-.project-card > :not(.project-doodle):not(.project-card__index) {
+.project-card
+  > :not(.project-doodle):not(.project-card__index):not(.project-panel):not(
+    .project-panel-dots
+  ):not(.project-panel-rays) {
   position: relative;
   z-index: 1;
 }
@@ -131,26 +153,6 @@ html.dark .mobile-project-card {
   --tape-rot: 6deg;
 }
 
-.project-card::after {
-  content: "";
-  position: absolute;
-  left: -8px;
-  bottom: -8px;
-  z-index: 0;
-  width: 92px;
-  height: 92px;
-  background-image: radial-gradient(var(--pop) 1.2px, transparent 1.3px);
-  background-size: 7px 7px;
-  opacity: 0.32;
-  -webkit-mask-image: radial-gradient(
-    circle at 0% 100%,
-    #000 10%,
-    transparent 70%
-  );
-  mask-image: radial-gradient(circle at 0% 100%, #000 10%, transparent 70%);
-  pointer-events: none;
-}
-
 /* Big case number in the empty corner */
 .project-card__index {
   position: absolute;
@@ -158,8 +160,8 @@ html.dark .mobile-project-card {
   bottom: 0;
   z-index: 0;
   color: transparent;
-  -webkit-text-stroke: 2px var(--pop);
-  opacity: 0.3;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--rule) 38%, transparent);
+  opacity: 0.6;
   font-family: "Roboto Slab", serif;
   font-size: 5.4rem;
   font-weight: 900;
@@ -210,9 +212,21 @@ html.dark .mobile-project-card {
 }
 
 .project-doodle__shape {
-  fill: var(--pop);
-  stroke: var(--rule);
+  stroke: #111111;
   stroke-width: 2.5;
+}
+
+/* Sticker colors: acid-lime star, hot-pink bolt, cyan splat. */
+.project-doodle--s0 .project-doodle__shape {
+  fill: #ffe500;
+}
+
+.project-doodle--s1 .project-doodle__shape {
+  fill: #ff8fcf;
+}
+
+.project-doodle--s2 .project-doodle__shape {
+  fill: #9beeff;
 }
 
 /* The small cards are already busy; keep the doodles for the big stories. */
@@ -228,7 +242,7 @@ html.dark .mobile-project-card {
   width: min(70%, 190px);
   height: 9px;
   margin-top: 1px;
-  color: var(--accent, var(--ink-strong));
+  color: var(--accent);
   overflow: visible;
 }
 
@@ -241,23 +255,20 @@ html.dark .mobile-project-card {
   animation: scribble-wiggle 0.5s ease;
 }
 
-html.dark .project-title-scribble {
-  color: color-mix(in srgb, var(--accent, var(--ink-strong)) 40%, #ffffff);
-}
-
-/* Call to action */
+/* Call to action: the loudest sticker on the page. */
 .project-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  color: #ffffff;
-  background: var(--accent, #111111);
-  border: 2px solid var(--rule);
-  box-shadow: 3px 3px 0 var(--pop);
+  color: #111111;
+  background: #d8ff5c;
+  border: 3px solid var(--ink-strong);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  transform: rotate(-0.8deg);
   transition:
     transform 0.28s cubic-bezier(0.18, 1.5, 0.3, 1),
     box-shadow 0.28s ease,
@@ -274,67 +285,22 @@ html.dark .project-title-scribble {
 .project-card:hover .project-cta,
 .project-cta:hover {
   gap: 0.65rem;
-  transform: translate(-1px, -2px) rotate(-0.5deg);
-  box-shadow: 5px 5px 0 var(--pop);
+  transform: translate(-2px, -3px) rotate(-1.6deg) scale(1.02);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
 }
 
 .project-card:hover .project-cta__arrow {
-  transform: translateX(3px) rotate(-8deg);
+  transform: translateX(3px);
 }
 
 .project-cta:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--pop);
+  transform: translate(2px, 2px) rotate(-0.4deg);
+  box-shadow: 1px 1px 0 var(--shadow-ink);
 }
 
 .project-cta:focus-visible {
-  outline: 3px solid var(--pop);
+  outline: 3px solid var(--ink-strong);
   outline-offset: 3px;
-}
-
-/* Tags behave like little stickers */
-.project-tag:nth-child(3n + 1) {
-  --tag-rot: -1.4deg;
-}
-
-.project-tag:nth-child(3n + 2) {
-  --tag-rot: 1deg;
-}
-
-.project-tag:nth-child(3n) {
-  --tag-rot: -0.5deg;
-}
-
-.project-card:hover .project-tag {
-  animation: tag-boing 0.55s cubic-bezier(0.2, 1.6, 0.3, 1);
-}
-
-.project-card:hover .project-tag:nth-child(2) {
-  animation-delay: 0.04s;
-}
-
-.project-card:hover .project-tag:nth-child(3) {
-  animation-delay: 0.08s;
-}
-
-.project-card:hover .project-tag:nth-child(4) {
-  animation-delay: 0.12s;
-}
-
-.project-card:hover .project-tag:nth-child(5) {
-  animation-delay: 0.16s;
-}
-
-.project-card:hover .project-tag:nth-child(6) {
-  animation-delay: 0.2s;
-}
-
-.project-card:hover .project-tag:nth-child(7) {
-  animation-delay: 0.24s;
-}
-
-.project-card:hover .project-tag:nth-child(8) {
-  animation-delay: 0.28s;
 }
 
 @keyframes doodle-bob {
@@ -360,16 +326,6 @@ html.dark .project-title-scribble {
   }
 }
 
-@keyframes tag-boing {
-  0%,
-  100% {
-    transform: rotate(var(--tag-rot, 0deg)) translateY(0);
-  }
-  45% {
-    transform: rotate(calc(var(--tag-rot, 0deg) + 3deg)) translateY(-3px);
-  }
-}
-
 @media (max-width: 640px) {
   .project-doodle {
     width: 44px;
@@ -381,6 +337,119 @@ html.dark .project-title-scribble {
   .project-card::before {
     left: 14px;
     width: 64px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Magazine wall (desktop)
+   Uneven spans + a hand-pasted tilt. Cards overlap their neighbours only at
+   the corners, and the sticker/tape overhang carries across the gutter.
+--------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(1) {
+    grid-column: span 4;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(2) {
+    grid-column: span 2;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(3) {
+    grid-column: span 3;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(4) {
+    grid-column: span 3;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(6) {
+    grid-column: span 4;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(7) {
+    grid-column: span 3;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(8) {
+    grid-column: span 3;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card {
+    --tilt: -0.5deg;
+    --lift: -6px;
+    --nudge: 0px;
+    z-index: 1;
+    transform: translate(var(--nudge), var(--lift)) rotate(var(--tilt));
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(2) {
+    --tilt: 0.7deg;
+    --lift: 8px;
+    --nudge: 6px;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(3) {
+    --tilt: -0.7deg;
+    --lift: -44px;
+    --nudge: -6px;
+    z-index: 3;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(4) {
+    --tilt: 0.5deg;
+    --lift: 6px;
+    --nudge: 4px;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(5) {
+    --tilt: 0.9deg;
+    --lift: 10px;
+    --nudge: -4px;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(6) {
+    --tilt: -0.4deg;
+    --lift: -8px;
+    --nudge: 0px;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(7) {
+    --tilt: 0.6deg;
+    --lift: -22px;
+    --nudge: 6px;
+    z-index: 3;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(8) {
+    --tilt: -0.7deg;
+    --lift: -6px;
+    --nudge: -6px;
+  }
+
+  .project-grid:not(.project-grid--mobile) > .project-card:hover,
+  .project-grid:not(.project-grid--mobile) > .project-card:focus-visible {
+    z-index: 6;
+    transform: translate(calc(var(--nudge) - 2px), calc(var(--lift) - 6px))
+      rotate(var(--tilt)) scale(1.008);
+  }
+
+  /* Bigger stickers so they cross into the gutter on every side. */
+  .project-grid:not(.project-grid--mobile) .project-doodle {
+    width: 64px;
+    height: 64px;
+    top: -26px;
+    right: -24px;
+  }
+
+  .project-grid:not(.project-grid--mobile) .project-card::before {
+    top: -14px;
+    left: 18px;
+    width: 82px;
+    height: 22px;
   }
 }
 
@@ -396,7 +465,7 @@ html.dark .project-title-scribble {
 
   .project-card:hover,
   .project-card:focus-visible {
-    transform: rotate(var(--tilt));
+    transform: none;
   }
 
   .project-card:hover::before {
@@ -425,24 +494,24 @@ html.dark .project-title-scribble {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 3px 6px;
-  background: var(--tag-bg, var(--surface));
+  background: var(--tag-bg, var(--surface-mid));
   color: var(--tag-fg, var(--ink-strong));
   border: 1.5px solid var(--rule);
   box-shadow: 1.5px 1.5px 0 var(--shadow-ink);
   white-space: nowrap;
-  overflow: hidden;
-  transform: rotate(var(--tag-rot, 0deg));
-  transition: transform 0.25s ease;
+  transform: rotate(-1deg);
+  transition:
+    transform 0.18s cubic-bezier(0.18, 1.5, 0.32, 1),
+    box-shadow 0.18s ease;
 }
 
-.project-tag::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(currentColor 0.8px, transparent 0.8px);
-  background-size: 3px 3px;
-  opacity: 0.22;
-  pointer-events: none;
+.project-tag:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+.project-tag:hover {
+  transform: translate(-1px, -2px) rotate(0deg);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
 }
 
 .project-tag > span {
@@ -513,7 +582,7 @@ body.case-modal-open {
   z-index: 6;
   width: 96px;
   height: 22px;
-  background: var(--pop-pink, #ff4fa3);
+  background: var(--accent-soft);
   border: 2px solid var(--rule);
   box-shadow: 3px 3px 0 var(--shadow-ink);
   transform: rotate(-4deg);
@@ -579,6 +648,22 @@ body.case-modal-open {
   display: none;
 }
 
+.case-modal__status {
+  margin: 0;
+  padding: 2rem 0;
+  font-family: "Roboto Slab", serif;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.case-modal__status[hidden] {
+  display: none;
+}
+
 .case-panel__eyebrow {
   display: inline-block;
   padding: 5px 8px;
@@ -616,6 +701,31 @@ body.case-modal-open {
   background: var(--surface-mid);
   border: 2px solid var(--rule);
   box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+
+.case-panel__stat[hidden] {
+  display: none;
+}
+
+/* Comic print pasted into the case file. */
+.case-panel__media {
+  margin: 1.25rem 0 0;
+  overflow: hidden;
+  border: 3px solid var(--rule);
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
+  transform: rotate(-0.8deg);
+}
+
+.case-panel__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.6 / 1;
+  object-fit: cover;
+}
+
+.case-panel__media[hidden] {
+  display: none;
 }
 
 .case-panel__stat strong {
@@ -704,8 +814,8 @@ body.case-modal-open {
 }
 
 .case-panel__link {
-  background: #000;
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .case-panel__back {

@@ -9,6 +9,7 @@ import slab700Url from "@fontsource/roboto-slab/files/roboto-slab-latin-700-norm
 import "../styles/global.css"
 import ThemeToggle from "../components/ThemeToggle/ThemeToggle.astro"
 import LanguageToggle from "../components/LanguageToggle/LanguageToggle.astro"
+import NextSection from "../components/NextSection/NextSection.astro"
 import { LOCALES, useI18n, type Lang } from "../i18n"
 
 interface Props {
@@ -250,7 +251,9 @@ const personSchema = {
       {t("base.skipLink")}
     </a>
 
-    <div class="max-w-4xl mx-auto px-3 py-6 sm:px-4 lg:py-12">
+    <div class="page-texture" aria-hidden="true"></div>
+
+    <div class="page-shell max-w-6xl mx-auto px-3 py-6 sm:px-4 lg:py-10">
       <div class="utility-bar">
         <LanguageToggle />
         <ThemeToggle />
@@ -259,6 +262,8 @@ const personSchema = {
         <slot />
       </div>
     </div>
+
+    <NextSection />
 
     <script>
       import { initAnalytics } from "../scripts/analytics"

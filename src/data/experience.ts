@@ -5,7 +5,7 @@ export interface Role {
   title: string
   period: string
   summary: string
-  /** Brand accent for the company name. */
+  /** Brand color kept in the data model for exports and parity checks. */
   accent: string
   tags: string[]
 }

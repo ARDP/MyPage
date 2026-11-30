@@ -43,7 +43,7 @@
     display: inline-block;
     width: fit-content;
     padding: 2px 8px;
-    color: #111111;
+    color: var(--ink-strong);
     font-size: 13px;
     font-weight: 900;
     letter-spacing: -0.01em;
@@ -56,7 +56,7 @@
     position: absolute;
     inset: -1px -4px;
     z-index: -1;
-    background: #ffee00;
+    background: var(--accent-soft);
     clip-path: polygon(1% 14%, 100% 3%, 98% 88%, 2% 97%);
     transform: rotate(-1.6deg);
   }
@@ -204,8 +204,8 @@
     margin-top: 2px;
     padding: 9px 16px;
     border: 2px solid var(--ink-strong);
-    background: #ffee00;
-    color: #111111;
+    background: var(--accent);
+    color: var(--accent-ink);
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 0.08em;
@@ -264,7 +264,7 @@
   }
 
   .contact-status[data-tone="ok"] {
-    color: #0f766e;
+    color: var(--accent);
   }
 
   .contact-status[data-tone="error"] {
@@ -328,7 +328,7 @@
     z-index: 6;
     width: 78px;
     height: 20px;
-    background: #ffd84d;
+    background: var(--accent-soft);
     border: 2px solid var(--rule);
     box-shadow: 2px 2px 0 var(--shadow-ink);
     transform: rotate(-5deg);

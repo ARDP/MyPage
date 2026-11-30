@@ -1,4 +1,224 @@
 @layer components {
+  /* The hero is the cover: it fills the first screen so the About section
+     starts below the fold. The offsets cover the page padding, utility bar,
+     and paper padding above the section. */
+  .hero-banner {
+    min-height: calc(100vh - 86px);
+    min-height: calc(100svh - 86px);
+  }
+
+  /* Newspaper dateline across the top of the cover. */
+  .hero-dateline {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+    width: 100%;
+    padding-bottom: 0.375rem;
+    border-bottom: 1px solid var(--rule-soft);
+    color: var(--ink-muted);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hero-dateline span:nth-child(2) {
+    text-align: center;
+  }
+
+  .hero-dateline span:last-child {
+    text-align: right;
+  }
+
+  /* Keep the dateline on one line on the smallest phones. */
+  @media (max-width: 420px) {
+    .hero-dateline {
+      grid-template-columns: 1fr auto;
+    }
+
+    .hero-dateline span:nth-child(2) {
+      display: none;
+    }
+  }
+
+  /* The name occupies the left of the cover; the hire note and dog stack in a
+     portrait column on the right. */
+  .hero-cover {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .hero-cover__main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero-cover__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  /* Front-page contents index. */
+  .hero-contents {
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+
+  .hero-contents__title {
+    margin: 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--rule-soft);
+    color: var(--ink-muted);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .hero-contents__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: heroContents;
+  }
+
+  .hero-contents__list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    counter-increment: heroContents;
+  }
+
+  .hero-contents__list li::before {
+    content: counter(heroContents, decimal-leading-zero);
+    color: var(--ink-muted);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-contents__list a {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.15rem;
+    border-bottom: 1px dotted var(--rule-soft);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .hero-contents__list a::after {
+    content: "→";
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .hero-contents__list a:hover {
+    color: var(--ink-strong);
+    border-color: var(--ink-strong);
+  }
+
+  .hero-contents__list a:focus-visible {
+    outline: 2px solid var(--ink-strong);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-cover {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .hero-cover__main {
+      flex: 1;
+    }
+
+    .hero-cover__aside {
+      flex: none;
+      padding-left: 2rem;
+      border-left: 1px solid var(--rule-soft);
+    }
+
+    .hero-contents {
+      margin-inline: 0;
+    }
+  }
+
+  .hero-scroll {
+    display: flex;
+    align-self: center;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-muted);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .hero-scroll__arrow {
+    width: 12px;
+    height: 15px;
+    animation: heroCueBob 1.8s ease-in-out infinite;
+  }
+
+  @media (min-width: 640px) {
+    .hero-banner {
+      min-height: calc(100vh - 102px);
+      min-height: calc(100svh - 102px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-banner {
+      min-height: calc(100vh - 126px);
+      min-height: calc(100svh - 126px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scroll__arrow {
+      animation: none;
+    }
+
+    .hero-dog {
+      transition: none;
+    }
+
+    .hero-dog:hover {
+      transform: none;
+    }
+  }
+
   .hire-stamp {
     position: absolute;
     bottom: -14px;
@@ -50,7 +270,16 @@
   /* The dachshund is black ink on a transparent cutout; on the night page it
      sits on white paper so the lines stay readable. */
   .hero-dog {
-    transition: background-color 0.25s ease;
+    transform-origin: bottom center;
+    transition:
+      background-color 0.25s ease,
+      transform 0.35s cubic-bezier(0.18, 1.35, 0.32, 1);
+  }
+
+  @media (hover: hover) {
+    .hero-dog:hover {
+      transform: translateY(-4px) rotate(-2deg);
+    }
   }
 }
 
@@ -59,29 +288,56 @@ html.dark .role-bar {
   color: #000000;
 }
 
-/* The hire CTA turns up the color at night instead of blending into the paper. */
+/* Scrapbook squiggle under the masthead. Extra class beats the project
+   scribble rules, which are unlayered. */
+.project-title-scribble.hero-scribble {
+  display: block;
+  width: min(72%, 320px);
+  height: 10px;
+  margin: 0.15rem auto 0;
+  color: #ff3d8b;
+  overflow: visible;
+}
+
+@media (min-width: 1024px) {
+  .project-title-scribble.hero-scribble {
+    margin-inline: 0;
+  }
+}
+
+/* The hire CTA is a hot-pink sticker in both editions. */
 .hire-cta {
-  background-color: #ffffff;
+  background-color: #ff8fcf;
   color: #111111;
+  border-color: var(--ink-strong);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  transform: rotate(-1deg);
 }
 
-html.dark .hire-cta {
-  background-color: var(--selection-bg);
-  color: var(--selection-ink);
-  border-color: var(--selection-ink);
-  box-shadow: 3px 3px 0 #b45309;
+.hire-cta:hover {
+  transform: translate(2px, 2px) rotate(0deg);
+  box-shadow: 1px 1px 0 var(--shadow-ink);
 }
 
-html.dark .hire-cta:hover {
-  box-shadow: none;
-}
-
-html.dark .hire-cta:focus-visible {
-  outline-color: var(--selection-bg);
+.hire-cta:focus-visible {
+  outline-color: var(--ink-strong);
 }
 
 html.dark .hero-dog {
   background-color: #ffffff;
+  border: 2px solid var(--rule);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+
+@keyframes heroCueBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
 }
 
 @keyframes pawPop {

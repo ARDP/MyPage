@@ -1,44 +1,40 @@
 ---
 import SectionHeading from "../SectionHeading/SectionHeading.astro"
+import { getTagColor } from "../../data/tagColors"
 import { useI18n } from "../../i18n"
 
 const { t } = useI18n(Astro)
+
+const skills = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "NestJS",
+  ".NET Core",
+  "GraphQL",
+  "Kotlin",
+  "PostgreSQL",
+  "AWS",
+]
 ---
 
 <div class="md:col-span-1 flex flex-col">
-  <SectionHeading sticker={t("skills.sticker")} lead={t("skills.heading")} />
+  <SectionHeading
+    sticker={t("skills.sticker")}
+    lead={t("skills.heading")}
+    tone="cyan"
+  />
   <div class="classifieds-column">
     <div class="skills-grid">
-      <span class="newspaper-badge bg-[#61DAFB] text-black">
-        <span>React</span>
-      </span>
-      <span class="newspaper-badge bg-[#000000] text-white">
-        <span>Next.js</span>
-      </span>
-      <span class="newspaper-badge bg-[#3178C6] text-white">
-        <span>TypeScript</span>
-      </span>
-      <span class="newspaper-badge bg-[#339933] text-black">
-        <span>Node.js</span>
-      </span>
-      <span class="newspaper-badge bg-[#E0234E] text-white">
-        <span>NestJS</span>
-      </span>
-      <span class="newspaper-badge bg-[#512BD4] text-white">
-        <span>.NET Core</span>
-      </span>
-      <span class="newspaper-badge bg-[#E10098] text-black">
-        <span>GraphQL</span>
-      </span>
-      <span class="newspaper-badge bg-[#7F52FF] text-white">
-        <span>Kotlin</span>
-      </span>
-      <span class="newspaper-badge bg-[#4169E1] text-white">
-        <span>PostgreSQL</span>
-      </span>
-      <span class="newspaper-badge bg-[#FF9900] text-black">
-        <span>AWS</span>
-      </span>
+      {skills.map((skill) => {
+        const { bg, fg } = getTagColor(skill)
+        return (
+          <span class="newspaper-badge" style={`--tag-bg:${bg};--tag-fg:${fg}`}>
+            <span>{skill}</span>
+          </span>
+        )
+      })}
     </div>
     <p class="mt-3 pt-3 border-t border-dashed border-black/20 text-[10px] leading-snug text-black/70">
       <span class="font-black uppercase tracking-widest">

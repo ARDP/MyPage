@@ -1,10 +1,9 @@
 @layer components {
   /* Cards */
+  /* About and career cards each get their own tape color. */
   .newspaper-card {
-    --card-tape: #ff4fa3;
-    --card-tilt: -0.25deg;
-    --card-pop: #ff4fa3;
-    --pop: var(--card-pop);
+    --card-tape: #d8ff5c;
+    --card-tilt: 0deg;
     background: var(--surface);
     border: 2px solid var(--rule);
     padding: 1.5rem;
@@ -14,9 +13,8 @@
   }
 
   .newspaper-card--career {
-    --card-tape: #3b5bff;
-    --card-pop: #3b5bff;
-    --card-tilt: 0.15deg;
+    --card-tape: #cdbbff;
+    --card-tilt: 0deg;
   }
 
   .newspaper-card::before {
@@ -42,9 +40,9 @@
     z-index: 0;
     width: 92px;
     height: 92px;
-    background-image: radial-gradient(var(--card-pop) 1.2px, transparent 1.3px);
+    background-image: radial-gradient(var(--rule) 1.2px, transparent 1.3px);
     background-size: 7px 7px;
-    opacity: 0.32;
+    opacity: 0.16;
     -webkit-mask-image: radial-gradient(
       circle at 0% 100%,
       #000 10%,
@@ -59,7 +57,7 @@
     z-index: 1;
   }
 
-  /* Badges */
+  /* Skills are color-coded stickers, each one slightly askew. */
   .newspaper-badge {
     position: relative;
     display: inline-flex;
@@ -67,23 +65,28 @@
     align-items: center;
     padding: 0.25rem 0.45rem;
     border: 2px solid var(--rule);
+    background: var(--tag-bg, var(--surface-mid));
+    color: var(--tag-fg, var(--ink-strong));
+    box-shadow: 2px 2px 0 var(--shadow-ink);
     font-family: "Roboto Slab", serif;
     font-weight: 900;
     font-size: 11px;
     text-transform: uppercase;
     text-align: center;
     max-width: 100%;
-    color: #fff;
-    transition: transform 0.2s;
+    transform: rotate(-1.2deg);
+    transition:
+      transform 0.2s cubic-bezier(0.18, 1.5, 0.32, 1),
+      box-shadow 0.2s ease;
   }
 
-  .newspaper-badge::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(currentColor 0.8px, transparent 0.8px);
-    background-size: 3px 3px;
-    opacity: 0.25;
+  .skills-grid .newspaper-badge:nth-child(even) {
+    transform: rotate(1deg);
+  }
+
+  .newspaper-badge:hover {
+    transform: translate(-1px, -2px) rotate(0deg);
+    box-shadow: 4px 4px 0 var(--shadow-ink);
   }
 
   .newspaper-badge > span {
@@ -106,13 +109,6 @@
     width: 100%;
   }
 
-  .skills-grid .newspaper-badge:nth-child(odd) {
-    transform: rotate(-2deg);
-  }
-  .skills-grid .newspaper-badge:nth-child(even) {
-    transform: rotate(2deg);
-  }
-
   .classifieds-column {
     border: 1.5px dashed var(--rule);
     padding: 1rem;
@@ -128,9 +124,9 @@
   width: min(60%, 130px);
   height: 7px;
   margin-top: 1px;
-  color: var(--accent, var(--ink-strong));
+  color: var(--accent);
 }
 
 html.dark .career-scribble {
-  color: color-mix(in srgb, var(--accent, var(--ink-strong)) 40%, #ffffff);
+  color: color-mix(in srgb, var(--accent) 55%, #ffffff);
 }

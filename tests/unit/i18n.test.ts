@@ -135,7 +135,9 @@ describe("Spanish project overlay", () => {
     })
 
     expect(getProjects("en")).toBe(projects)
-    expect(getProjects("es")[0].description).toContain("refactorización")
+    expect(getProjects("es")[0].description).toContain(
+      "incidencias de arquitectura",
+    )
   })
 
   it("translates case studies for every slugged project", () => {
