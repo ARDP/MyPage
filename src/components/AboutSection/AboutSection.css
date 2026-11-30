@@ -1,42 +1,75 @@
-
+@layer components {
   /* Cards */
   .newspaper-card {
-    background: #ffffff;
-    border: 2px solid #000;
+    --card-tape: #ff4fa3;
+    --card-tilt: -0.25deg;
+    --card-pop: #ff4fa3;
+    --pop: var(--card-pop);
+    background: var(--surface);
+    border: 2px solid var(--rule);
     padding: 1.5rem;
     position: relative;
-    transition: transform 0.1s ease;
-    box-shadow: 3px 3px 0 #999;
+    transform: rotate(var(--card-tilt));
+    box-shadow: 5px 5px 0 var(--shadow-ink);
+  }
+
+  .newspaper-card--career {
+    --card-tape: #3b5bff;
+    --card-pop: #3b5bff;
+    --card-tilt: 0.15deg;
+  }
+
+  .newspaper-card::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    z-index: 6;
+    width: 74px;
+    height: 20px;
+    background: var(--card-tape);
+    border: 2px solid var(--rule);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+    transform: rotate(-6deg);
+    pointer-events: none;
   }
 
   .newspaper-card::after {
     content: "";
     position: absolute;
-    top: 0;
-    right: 0;
-    width: 12px;
-    height: 12px;
-    background: #f7f7f7;
-    border-left: 2px solid #000;
-    border-bottom: 2px solid #000;
-    transform: translate(2px, -2px);
-    z-index: 5;
-    border-radius: 2px;
+    left: -8px;
+    bottom: -8px;
+    z-index: 0;
+    width: 92px;
+    height: 92px;
+    background-image: radial-gradient(var(--card-pop) 1.2px, transparent 1.3px);
+    background-size: 7px 7px;
+    opacity: 0.32;
+    -webkit-mask-image: radial-gradient(circle at 0% 100%, #000 10%, transparent 70%);
+    mask-image: radial-gradient(circle at 0% 100%, #000 10%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .newspaper-card > :not(.project-doodle) {
+    position: relative;
+    z-index: 1;
   }
 
   /* Badges */
   .newspaper-badge {
     position: relative;
     display: inline-flex;
+    justify-content: center;
     align-items: center;
-    padding: 0.3rem 0.7rem;
-    border: 2px solid #000;
+    padding: 0.25rem 0.45rem;
+    border: 2px solid var(--rule);
     font-family: "Roboto Slab", serif;
     font-weight: 900;
     font-size: 11px;
     text-transform: uppercase;
-    margin: 4px;
-    box-shadow: 2px 2px 0 #000;
+    text-align: center;
+    max-width: 100%;
+    color: #fff;
     transition: transform 0.2s;
   }
 
@@ -44,79 +77,57 @@
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(
-      var(--dot-color) 0.8px,
-      transparent 0.8px
-    );
+    background-image: radial-gradient(currentColor 0.8px, transparent 0.8px);
     background-size: 3px 3px;
-    opacity: 0.3;
+    opacity: 0.25;
   }
 
-  .newspaper-badge span {
+  .newspaper-badge > span {
     position: relative;
     z-index: 1;
-    color: #fff;
   }
 
-  .newspaper-badge[style*="--dot-color:#000"] span {
-    color: #000;
-  }
-
-  .newspaper-badge:nth-child(odd) {
-    transform: rotate(-2deg);
-  }
-  .newspaper-badge:nth-child(even) {
-    transform: rotate(1.5deg);
-  }
-  .newspaper-badge:nth-child(3n) {
-    transform: rotate(3deg);
-  }
-
-  /* Grid to force 2 badges per row */
+  /* Grid to force roughly two badges per row */
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(
-      auto-fit,
-      minmax(70px, 1fr)
-    ); /* flexible two per row */
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
     gap: 8px;
     justify-items: center;
-    overflow: hidden; /* prevent overflowing */
+    /* The badges are slightly rotated; keep their corners from being clipped. */
+    overflow: visible;
+    padding: 2px;
   }
 
-  /* Badge styling for skills */
   .skills-grid .newspaper-badge {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0.25rem 0.4rem;
-    font-size: 10px;
-    font-weight: 900;
-    text-transform: uppercase;
-    border: 2px solid #000;
-    box-shadow: none;
-    max-width: 100%; /* fills the cell but won't overflow */
-    text-align: center;
+    width: 100%;
   }
 
-  /* Keep comic rotation but subtle */
   .skills-grid .newspaper-badge:nth-child(odd) {
     transform: rotate(-2deg);
   }
   .skills-grid .newspaper-badge:nth-child(even) {
     transform: rotate(2deg);
   }
+
   .classifieds-column {
-    border: 1.5px dashed #000;
+    border: 1.5px dashed var(--rule);
     padding: 1rem;
-    background-color: #fff;
+    background-color: var(--surface);
     height: 100%;
     display: flex;
     flex-direction: column;
   }
-
-  @media (max-width: 768px) {
-  .skills {
-    text-align: left;
-  }
 }
+
+/* Career entries borrow the project-card scribble, sized for the ledger row. */
+.career-scribble {
+  width: min(60%, 130px);
+  height: 7px;
+  margin-top: 1px;
+  color: var(--accent, var(--ink-strong));
+}
+
+html.dark .career-scribble {
+  color: color-mix(in srgb, var(--accent, var(--ink-strong)) 40%, #ffffff);
+}
+

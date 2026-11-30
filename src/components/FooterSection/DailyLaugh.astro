@@ -1,14 +1,41 @@
 ---
-const response = await fetch(
-  "https://official-joke-api.appspot.com/jokes/random",
-)
-const data = await response.json()
-const jokeText = `${data.setup} - ${data.punchline}`
+import { fallbackJokes } from "../../data/jokes"
+import { useI18n } from "../../i18n"
+
+const { lang, t } = useI18n(Astro)
+const jokes = fallbackJokes[lang]
+
+let jokeText = jokes[new Date().getUTCDate() % jokes.length] ?? jokes[0]
+
+// The remote joke API only speaks English, so the Spanish edition always uses
+// the curated list above instead of a machine-translated punchline.
+if (lang === "en") {
+  try {
+    const response = await fetch(
+      "https://official-joke-api.appspot.com/jokes/random",
+      { signal: AbortSignal.timeout(3000) },
+    )
+
+    if (response.ok) {
+      const data = (await response.json()) as {
+        setup?: string
+        punchline?: string
+      }
+
+      if (data.setup && data.punchline) {
+        jokeText = `${data.setup} — ${data.punchline}`
+      }
+    }
+  } catch {
+    // The joke API is best-effort: keep the local fallback so the build never fails.
+  }
+}
 ---
 
 <!-- DAILY LAUGH -->
 <div
   class="p-4 md:border-r border-black flex flex-col md:items-center items-start md:text-center text-left paper-mid mb-6 md:mb-0"
+  data-analytics-section="daily_laugh"
 >
   <div class="relative mb-6 inline-block">
     <div
@@ -19,7 +46,7 @@ const jokeText = `${data.setup} - ${data.punchline}`
     <h2
       class="text-2xl font-newspaper-title relative z-10 px-1 uppercase tracking-tight text-black"
     >
-      Daily Laugh
+      {t("laugh.heading")}
     </h2>
   </div>
   <div

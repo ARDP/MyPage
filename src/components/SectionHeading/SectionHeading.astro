@@ -1,0 +1,71 @@
+---
+import "./SectionHeading.css"
+
+interface Props {
+  sticker: string
+  lead: string
+  accent?: string
+  highlight?: string
+  hint?: string[]
+  class?: string
+}
+
+const {
+  sticker,
+  lead,
+  accent,
+  highlight,
+  hint = [],
+  class: className,
+} = Astro.props
+---
+
+<div class:list={["section-heading", className]}>
+  <div class="section-heading__main">
+    <span class="section-heading__sticker" aria-hidden="true">{sticker}</span>
+    <h2 class="section-heading__title text-3xl font-newspaper-title">
+      {lead}{accent && (
+        <span class="section-heading__amp"> {accent}</span>
+      )}{highlight && (
+        <span class="section-heading__highlight"> {highlight}</span>
+      )}
+    </h2>
+    <svg
+      class="section-heading__squiggle"
+      viewBox="0 0 260 14"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 9c22-9 38 6 60 0s38-7 60 1 38 6 60-1 40-5 74 2"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3.5"
+        stroke-linecap="round"></path>
+    </svg>
+  </div>
+  {
+    hint.length > 0 && (
+      <div class="section-heading__aside">
+        <p class="section-heading__hint">
+          {hint.map((line) => (
+            <span class="section-heading__hint-line">{line}</span>
+          ))}
+        </p>
+        <svg
+          class="section-heading__arrow"
+          viewBox="0 0 70 46"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 5c18 2 30 11 37 26m0 0-9-6m9 6 7-8"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </div>
+    )
+  }
+</div>

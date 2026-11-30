@@ -1,269 +1,316 @@
 ---
 import "./ProjectSection.css"
+import DesktopProjectCard from "./DesktopProjectCard.astro"
 import MobileProjectCard from "../MobileProjectCard/MobileProjectCard.astro"
+import SectionHeading from "../SectionHeading/SectionHeading.astro"
+import type { CaseStudy, Project } from "../../data/projects"
+import { getProjects } from "../../data/localizedProjects"
+import { getTagColor } from "../../data/tagColors"
+import { useI18n } from "../../i18n"
 
-const projects = [
-  {
-    title: "HelloFund",
-    description:
-      "Led the migration of HelloFund to React/Next.js, integrating Salesforce and Stripe. Engineered a high-security donation pipeline, improving platform stability and ensuring non-profits could reliably reach fundraising goals.",
-    href: "https://www.capicua.com/work/hellofund",
-    desktopColSpan: "md:col-span-3",
-    bgColor: "#e6f6f3",
-  },
-  {
-    title: "Power Pickleball",
-    description:
-      "Architected tournament management tools and community profiles for organizers. Improved scheduling efficiency, player engagement, and streamlined data handling for league operations.",
-    href: "https://www.capicua.com/work/power-pickleball",
-    desktopColSpan: "md:col-span-1",
-    bgColor: "#c9f2ec",
-  },
-  {
-    title: "StackSource",
-    description:
-      "Modernized the real estate SaaS platform by implementing TypeScript enhancements and modular React architecture. Migrated core services to Google Cloud, improving performance, maintainability, and scalability.",
-    href: "https://www.capicua.com/work/stacksource",
-    desktopColSpan: "md:col-span-1",
-    bgColor: "#e6eef9",
-  },
-  {
-    title: "WurrlyEdu",
-    description:
-      "Integrated a Learning Management System for music education and scaled architecture to handle a surge in active students. Optimized backend processes and APIs, reduced latency, and improved UX with React and TypeScript.",
-    href: "https://www.capicua.com/work/wurrlyedu",
-    desktopColSpan: "md:col-span-3",
-    bgColor: "#fff4cc",
-  },
-  {
-    title: "MetaReport",
-    description:
-      "Delivered real-time analytics dashboards with Next.js, GraphQL, and Recharts. Supervised a junior developer and enabled actionable insights for data-driven decision-making.",
-    href: "https://metareport.io",
-    desktopColSpan: "md:col-span-4",
-    bgColor: "#f9f9f9",
-  },
-  // Additional projects from CV
-  {
-    title: "Tipxy",
-    description:
-      "Developed the full Flavor Finder front end with React/TypeScript. Integrated AWS Lambda for serverless data handling, improving performance and scalability.",
-    href: "https://tipxy.com/pages/flavor-finder",
-    desktopColSpan: "md:col-span-3",
-    bgColor: "#fde6e1",
-  },
-  {
-    title: "Swell",
-    description:
-      "Integrated HubSpot, Algolia, ShipStation, and Yotpo into the e-commerce platform. Streamlined workflows and improved customer experience.",
-    href: "https://swell.is",
-    desktopColSpan: "md:col-span-1",
-    bgColor: "#ebe7ff",
-  },
-  // {
-  //   title: "Congreso Interdominacional de Misiones Mundiales 2019",
-  //   description:
-  //     "Developed a web application for event management and participant engagement, enabling efficient registration and scheduling for hundreds of attendees.",
-  //   href: "#",
-  //   desktopColSpan: "md:col-span-1",
-  //   bgColor: "bg-[#f0f9ff]",
-  // },
-  // {
-  //   title: "Accounting & POS Software",
-  //   description:
-  //     "Built a custom accounting and point-of-sale solution for small and mid-sized businesses, improving reporting, invoicing, and inventory tracking.",
-  //   href: "#",
-  //   desktopColSpan: "md:col-span-1",
-  //   bgColor: "bg-[#fff0f9]",
-  // },
-]
+const { lang, t } = useI18n(Astro)
+const projects = getProjects(lang)
+
+const caseProjects = projects.filter(
+  (project): project is Project & { slug: string; caseStudy: CaseStudy } =>
+    Boolean(project.slug && project.caseStudy)
+)
+
+const tagStyle = (tag: string) => {
+  const color = getTagColor(tag)
+  return `--tag-bg: ${color.bg}; --tag-fg: ${color.fg};`
+}
 ---
 
-<section class="mb-10">
-  <div
-    class="flex flex-col md:flex-row md:items-center justify-between mb-6 border-b-2 border-black pb-2 gap-4"
-  >
-    <h2 class="text-3xl font-newspaper-title">Projects & Experience</h2>
-  </div>
+<section class="project-section mb-10" data-analytics-section="projects">
+  <SectionHeading
+    sticker={t("projects.sticker")}
+    lead={t("projects.headingA")}
+    accent={t("projects.amp")}
+    highlight={t("projects.headingB")}
+    hint={[t("projects.hintA"), t("projects.hintB")]}
+  />
 
-  <!-- Mobile Cards -->
-  <div class="grid grid-cols-1 gap-6 md:hidden">
+  <!-- Mobile cards -->
+  <div class="project-grid project-grid--mobile grid grid-cols-1 gap-6 md:hidden">
     {
-      projects.map((project) => (
-        <MobileProjectCard
-          title={project.title}
-          description={project.description}
-          href={project.href}
-          bgColor={project.bgColor}
-        />
+      projects.map((project, index) => (
+        <MobileProjectCard {...project} index={index} />
       ))
     }
   </div>
 
-  <!-- Desktop Cards -->
-  <div class="hidden md:grid md:grid-cols-4 gap-6">
-    <!-- HelloFund -->
-    <a
-      href="https://www.capicua.com/work/hellofund"
-      target="_blank"
-      class="group card-pop md:col-span-3 border-2 border-black p-6 bg-white shadow-[4px_4px_0px_black] relative transition-all hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[8px_8px_0px_black]"
+  <!-- Desktop cards -->
+  <div class="project-grid hidden md:grid md:grid-cols-4 gap-6">
+    {
+      projects.map((project, index) => (
+        <DesktopProjectCard {...project} index={index} />
+      ))
+    }
+  </div>
+
+  <!-- Case study modal -->
+  <div
+    id="case-modal"
+    class="case-modal"
+    hidden
+    aria-hidden="true"
+    data-case-aria={t("modal.dialogFor")}
+    data-case-fallback={t("modal.projectFallback")}
+  >
+    <div class="case-modal__backdrop" data-case-close></div>
+    <div
+      class="case-modal__panel"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("modal.dialog")}
+      tabindex="-1"
     >
-      <h3
-        class="text-4xl font-newspaper-title mb-3 leading-tight decoration-1 underline-offset-4 !text-[#2dd3cc]"
-      >
-        HelloFund
-      </h3>
-      <p class="font-newspaper-text text-sm mb-4 leading-relaxed">
-        Led migration to React/Next.js, integrating Salesforce and Stripe. Built
-        a high-security donation pipeline, optimized transaction workflows,
-        reduced platform downtime, and mentored junior developers to improve
-        front-end quality.
-      </p>
-      <div
-        class="flex justify-between items-end border-t border-black border-dotted pt-4"
-      >
-        <span
-          class="bg-black text-white px-6 py-2 text-xs uppercase font-black tracking-widest group-hover:bg-[#333] transition-colors"
+      <div class="case-modal__topbar">
+        <span class="case-modal__stamp">{t("modal.stamp")}</span>
+        <button
+          type="button"
+          class="case-modal__close"
+          data-case-close
+          aria-label={t("modal.closeAria")}
         >
-          View Case ↗
-        </span>
+          {t("modal.close")}
+        </button>
       </div>
-    </a>
 
-    <!-- Power Pickleball -->
-    <a
-      href="https://www.capicua.com/work/power-pickleball"
-      target="_blank"
-      class="group card-pop md:col-span-1 border-2 border-black p-4 bg-[#FFF] shadow-[4px_4px_0px_black] flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-[6px_6px_0px_black]"
-    >
-      <div>
-        <h3 class="text-2xl font-newspaper-title mb-2 !text-[#008080]">
-          Power Pickleball
-        </h3>
-        <p class="font-newspaper-text text-xs leading-snug">
-          Architected tournament management tools and community profiles.
-          Improved scheduling, engagement, and streamlined league operations.
-        </p>
-      </div>
-      <div class="pt-4 border-t border-black border-dotted mt-4">
-        <span
-          class="bg-black text-white px-4 py-2 text-[10px] uppercase font-black tracking-widest group-hover:bg-[#333] transition-colors"
-        >
-          View Case ↗
-        </span>
-      </div>
-    </a>
+      <div class="case-modal__scroll">
+        {
+          caseProjects.map((project) => (
+            <article
+              class="case-panel"
+              data-case-panel={project.slug}
+              aria-labelledby={`case-title-${project.slug}`}
+              hidden
+            >
+              <p class="case-panel__eyebrow">
+                {t("modal.eyebrow", { industry: project.caseStudy.industry })}
+              </p>
+              <h2
+                id={`case-title-${project.slug}`}
+                class="case-panel__title accent-text"
+                style={`--accent: ${project.accent}`}
+              >
+                {project.title}
+              </h2>
+              <p class="case-panel__tagline">{project.caseStudy.tagline}</p>
 
-    <!-- StackSource -->
-    <a
-      href="https://www.capicua.com/work/stacksource"
-      target="_blank"
-      class="group card-pop md:col-span-1 border-2 border-black p-4 bg-white shadow-[4px_4px_0px_black] border-t-8 border-black flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-[6px_6px_0px_black]"
-    >
-      <div>
-        <h3 class="text-xl font-newspaper-title mb-2 !text-[#0069d1]">
-          StackSource
-        </h3>
-        <p class="font-newspaper-text text-xs leading-tight opacity-90">
-          Modernized real estate SaaS with TypeScript and modular React.
-          Migrated to Google Cloud, improving performance and maintainability.
-        </p>
-      </div>
-      <div class="mt-4">
-        <span
-          class="bg-black text-white px-4 py-2 text-[10px] uppercase font-black tracking-widest group-hover:bg-[#333] transition-colors"
-        >
-          View Case ↗
-        </span>
-      </div>
-    </a>
+              {project.caseStudy.stat && (
+                <div class="case-panel__stat">
+                  <strong>{project.caseStudy.stat.value}</strong>
+                  <span>{project.caseStudy.stat.label}</span>
+                </div>
+              )}
 
-    <!-- WurrlyEdu -->
-    <a
-      href="https://www.capicua.com/work/wurrlyedu"
-      target="_blank"
-      class="group card-pop md:col-span-3 border-2 border-black p-6 bg-[#FFF] shadow-[4px_4px_0px_black] flex flex-col md:flex-row gap-6 items-center transition-all hover:-translate-y-1 hover:shadow-[8px_8px_0px_black]"
-    >
-      <div class="flex-1">
-        <h3 class="text-3xl font-newspaper-title mb-2 italic !text-[#FFD700]">
-          WurrlyEdu
-        </h3>
-        <p class="font-newspaper-text text-sm leading-tight">
-          Integrated an LMS for music education and scaled architecture for a
-          surge in active students. Optimized backend processes, reduced
-          latency, improved UX, and enhanced front-end React/TypeScript
-          interfaces.
-        </p>
-        <div class="mt-4">
-          <span
-            class="bg-black text-white px-6 py-2 text-xs uppercase font-black tracking-widest group-hover:bg-[#333] transition-colors"
-          >
-            View Case ↗
-          </span>
-        </div>
-      </div>
-    </a>
+              <section class="case-section">
+                <h3>{t("modal.challenge")}</h3>
+                <p>{project.caseStudy.challenge}</p>
+              </section>
 
-    <!-- MetaReport -->
-    <a
-      href="https://metareport.io"
-      target="_blank"
-      class="group card-pop md:col-span-4 border-2 border-black p-4 bg-[#FFF] shadow-[4px_4px_0px_black] flex justify-between items-center border-dashed transition-all hover:-translate-y-1 hover:shadow-[6px_6px_0px_black]"
-    >
-      <div class="flex items-center gap-4">
-        <h3 class="text-lg font-newspaper-title italic">MetaReport</h3>
-        <p class="font-newspaper-text text-[11px] opacity-80">
-          Delivered real-time dashboards with Next.js, GraphQL, and Recharts.
-          Supervised a junior developer and enabled actionable insights.
-        </p>
-      </div>
-      <span
-        class="bg-black text-white px-4 py-2 text-[10px] uppercase font-black tracking-widest group-hover:bg-[#333] transition-colors"
-      >
-        View Project ↗
-      </span>
-    </a>
+              <section class="case-section">
+                <h3>{t("modal.built")}</h3>
+                <ul class="case-list">
+                  {project.caseStudy.solution.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </section>
 
-    <!-- Tipxy + Swell shared row (Tipxy 60%, Swell 40%) -->
-    <a
-      href="https://tipxy.com/pages/flavor-finder"
-      target="_blank"
-      class="group card-pop md:col-span-3 border-2 border-black p-6 bg-[#FFF] shadow-[4px_4px_0px_black] flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-[8px_8px_0px_black]"
-    >
-      <h3 class="text-2xl font-newspaper-title mb-3 !text-[#f04f36]">Tipxy</h3>
-      <p class="font-newspaper-text text-sm leading-relaxed">
-        Built the Flavor Finder front end with React/TypeScript and AWS Lambda
-        for serverless data handling, improving performance and scalability.
-      </p>
-      <div class="mt-4">
-        <span
-          class="bg-black text-white px-6 py-2 text-xs uppercase font-black tracking-widest group-hover:bg-[#333] transition-colors"
-        >
-          View Project ↗
-        </span>
-      </div>
-    </a>
+              <section class="case-section">
+                <h3>{t("modal.outcome")}</h3>
+                <ul class="case-list">
+                  {project.caseStudy.outcome.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </section>
 
-    <a
-      href="https://swell.is"
-      target="_blank"
-      class="group card-pop md:col-span-1 border-2 border-black p-4 bg-[#FFF] shadow-[4px_4px_0px_black] flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-[6px_6px_0px_black]"
-    >
-      <div>
-        <h3 class="text-xl font-newspaper-title mb-2 !text-[#5c42ff]">Swell</h3>
-        <p class="font-newspaper-text text-xs leading-snug">
-          Integrated HubSpot, Algolia, ShipStation, and Yotpo into the
-          e-commerce platform. Streamlined workflows and improved customer
-          experience.
-        </p>
+              <section class="case-section">
+                <h3>{t("modal.tech")}</h3>
+                <ul class="project-tags project-tags--modal">
+                  {project.tags.map((tag) => (
+                    <li class="project-tag" style={tagStyle(tag)}>
+                      <span>{tag}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <div class="case-panel__footer">
+                {project.href && (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="case-panel__link"
+                    data-track="project_open"
+                    data-track-project={project.title}
+                  >
+                    {t("modal.original")}
+                  </a>
+                )}
+                <button type="button" class="case-panel__back" data-case-close>
+                  {t("modal.back")}
+                </button>
+              </div>
+            </article>
+          ))
+        }
       </div>
-      <div class="mt-4">
-        <span
-          class="bg-black text-white px-4 py-2 text-[10px] uppercase font-black tracking-widest group-hover:bg-[#333] transition-colors"
-        >
-          View Project ↗
-        </span>
-      </div>
-    </a>
+    </div>
   </div>
 </section>
+
+<script>
+  import { trackEvent } from "../../scripts/analytics"
+
+  const modal = document.getElementById("case-modal")
+  const dialog = modal?.querySelector<HTMLElement>('[role="dialog"]') ?? null
+  const scroller =
+    modal?.querySelector<HTMLElement>(".case-modal__scroll") ?? null
+  const panels = Array.from(
+    modal?.querySelectorAll<HTMLElement>("[data-case-panel]") ?? []
+  )
+
+  // Localized "{title} case study" pattern, rendered into the markup per edition.
+  const ariaTemplate = modal?.dataset.caseAria || "{title} case study"
+  const fallbackTitle = modal?.dataset.caseFallback || "Project"
+
+  let lastTrigger: HTMLElement | null = null
+  let closeTimer: number | undefined
+  let activeCase:
+    | { slug: string; openedAt: number; readComplete: boolean }
+    | null = null
+
+  // "Read complete" means the visitor reached the end of the case file.
+  scroller?.addEventListener(
+    "scroll",
+    () => {
+      if (!activeCase || activeCase.readComplete) return
+
+      const maxScroll = scroller.scrollHeight - scroller.clientHeight
+      if (maxScroll <= 0) return
+
+      if (scroller.scrollTop >= maxScroll - 24) {
+        activeCase.readComplete = true
+        trackEvent("modal_read_complete", { project: activeCase.slug })
+      }
+    },
+    { passive: true }
+  )
+
+  const focusableInDialog = (): HTMLElement[] =>
+    Array.from(
+      dialog?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      ) ?? []
+    ).filter((element) => element.offsetParent !== null)
+
+  function openCase(slug: string | undefined, trigger: HTMLElement) {
+    if (!modal || !dialog || !scroller) return
+
+    const panel = panels.find((item) => item.dataset.casePanel === slug)
+    if (!panel) return
+
+    const caseSlug = slug ?? panel.dataset.casePanel ?? "unknown"
+
+    window.clearTimeout(closeTimer)
+    modal.classList.remove("is-closing")
+    panels.forEach((item) => {
+      item.hidden = item !== panel
+    })
+
+    lastTrigger = trigger
+    activeCase = {
+      slug: caseSlug,
+      openedAt: performance.now(),
+      readComplete: false,
+    }
+    trackEvent("modal_open", { project: caseSlug })
+    modal.hidden = false
+    modal.setAttribute("aria-hidden", "false")
+    document.body.classList.add("case-modal-open")
+    dialog.setAttribute(
+      "aria-label",
+      ariaTemplate.replace("{title}", trigger.dataset.caseTitle || fallbackTitle)
+    )
+    scroller.scrollTop = 0
+    dialog.focus()
+  }
+
+  function closeCase() {
+    if (!modal || modal.hidden || modal.classList.contains("is-closing")) return
+
+    if (activeCase) {
+      trackEvent("modal_close", {
+        project: activeCase.slug,
+        seconds: Math.round((performance.now() - activeCase.openedAt) / 1000),
+      })
+      activeCase = null
+    }
+
+    modal.classList.add("is-closing")
+    closeTimer = window.setTimeout(() => {
+      modal.hidden = true
+      modal.setAttribute("aria-hidden", "true")
+      modal.classList.remove("is-closing")
+      document.body.classList.remove("case-modal-open")
+      lastTrigger?.focus()
+      lastTrigger = null
+    }, 160)
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target
+    if (!(target instanceof Element)) return
+
+    const trigger = target.closest("[data-case]") as HTMLElement | null
+    if (trigger) {
+      event.preventDefault()
+      openCase(trigger.dataset.case, trigger)
+      return
+    }
+
+    if (target.closest("[data-case-close]")) {
+      event.preventDefault()
+      closeCase()
+    }
+  })
+
+  document.addEventListener("keydown", (event) => {
+    if (!modal || modal.hidden) return
+
+    if (event.key === "Escape") {
+      event.preventDefault()
+      closeCase()
+      return
+    }
+
+    if (event.key !== "Tab") return
+
+    const focusable = focusableInDialog()
+    if (!focusable.length) {
+      event.preventDefault()
+      dialog?.focus()
+      return
+    }
+
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+
+    if (
+      event.shiftKey &&
+      (document.activeElement === first || document.activeElement === dialog)
+    ) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  })
+</script>

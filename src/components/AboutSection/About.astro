@@ -1,15 +1,24 @@
+---
+import SectionHeading from "../SectionHeading/SectionHeading.astro"
+import ProjectDoodle from "../ProjectSection/ProjectDoodle.astro"
+import { useI18n } from "../../i18n"
+
+const { t } = useI18n(Astro)
+---
+
 <div class="md:col-span-3 flex flex-col">
-  <h2 class="text-3xl font-newspaper-title mb-4">
-    Editorial: About the Author
-  </h2>
+  <SectionHeading
+    sticker={t("about.sticker")}
+    lead={t("about.headingA")}
+    highlight={t("about.headingB")}
+    hint={[t("about.hintA"), t("about.hintB")]}
+  />
   <div
     class="newspaper-card paper-light h-full p-6 border-2 border-black flex flex-col justify-center"
   >
+    <ProjectDoodle index={0} />
     <p class="font-newspaper-text text-xl leading-relaxed">
-      Information Engineer with 10 years of experience designing, building, and
-      maintaining scalable full-stack web applications. Specialized in React.js,
-      TypeScript, and Node.js with advanced hands-on experience in AWS cloud
-      environments.
+      {t("about.body")}
     </p>
   </div>
 </div>

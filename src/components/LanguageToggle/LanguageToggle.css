@@ -1,0 +1,51 @@
+@layer components {
+  /* Sits next to the theme switch, framed the same way. */
+  .lang-switch {
+    display: inline-flex;
+    align-items: stretch;
+    border: 2px solid var(--rule);
+    background: var(--surface);
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+  }
+
+  .lang-switch__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.1rem;
+    padding: 0.5rem 0.55rem;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      background-color 0.12s ease,
+      color 0.12s ease;
+  }
+
+  .lang-switch__btn + .lang-switch__btn {
+    border-left: 1px solid var(--rule-soft);
+  }
+
+  .lang-switch__btn:hover {
+    background: var(--surface-mid);
+  }
+
+  .lang-switch__btn:focus-visible {
+    outline: 2px solid var(--rule);
+    outline-offset: -4px;
+  }
+
+  .lang-switch__btn[aria-current="page"] {
+    background: var(--ink-strong);
+    color: var(--select-mark);
+    cursor: default;
+  }
+
+  .lang-switch__btn[aria-current="page"]:hover {
+    background: var(--ink-strong);
+  }
+}

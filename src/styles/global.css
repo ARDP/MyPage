@@ -1,44 +1,208 @@
-/* Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Roboto:wght@400;500&display=swap');
+/* Fonts are self-hosted through @fontsource and imported in BaseLayout.astro */
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* Global typography */
-* {
-  -webkit-font-smoothing: antialiased;
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Roboto Slab", ui-serif, Georgia, serif;
 }
 
-.font-newspaper-title {
-  font-family: 'Roboto Slab', serif;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #000;
+/* ---------------------------------------------------------------------------
+   Theme tokens
+   Light is the printed-paper edition. Dark is the "night edition".
+   ThemeToggle.astro puts .dark on <html>, starting from the visitor's
+   prefers-color-scheme until they choose an edition.
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --page-bg: #fffdf5;
+  --surface: #ffffff;
+  --surface-mid: #f2f2f2;
+  --surface-deep: #ebebeb;
+  --ink: #111111;
+  --ink-strong: #000000;
+  --ink-muted: #555555;
+  --rule: #000000;
+  --rule-soft: rgba(0, 0, 0, 0.2);
+  --rule-faint: rgba(0, 0, 0, 0.1);
+  --shadow-ink: #000000;
+  --shadow-soft: #999999;
+  --note-bg: #fff9d6;
+  --contact-accent: #0f766e;
+  --selection-bg: #ffee00;
+  --selection-ink: #000000;
+  /* Color of the active option in the chrome switches: sun yellow on the day
+     edition, moon blue on the night edition. */
+  --select-mark: #ffc400;
 }
 
-.font-newspaper-text,
-.newspaper-body {
-  font-family: 'Roboto', sans-serif;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #111;
+html.dark {
+  color-scheme: dark;
+
+  --page-bg: #0d0c0a;
+  --surface: #191712;
+  --surface-mid: #211e18;
+  --surface-deep: #29251e;
+  --ink: #e9e3d5;
+  --ink-strong: #f7f2e6;
+  --ink-muted: #b0a897;
+  --rule: #d9d1be;
+  --rule-soft: rgba(217, 209, 190, 0.3);
+  --rule-faint: rgba(217, 209, 190, 0.16);
+  --shadow-ink: #5d5546;
+  --shadow-soft: #37322a;
+  --note-bg: #37301c;
+  --contact-accent: #5eead4;
+  --selection-bg: #f5d90a;
+  --selection-ink: #14120f;
+  --select-mark: #3b5bff;
 }
 
-h1, h2, h3, h4 {
-  font-family: 'Roboto Slab', serif;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #000;
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+  }
+
+  body {
+    color: var(--ink);
+    background-color: var(--page-bg);
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--ink-strong);
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
-.newspaper-main {
-  border: 3px double #000;
-  padding: 2rem;
-  box-shadow: 4px 4px 0 #999, inset 0 0 0 1px #e0e0e0;
+@layer components {
+  .font-newspaper-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--ink-strong);
+  }
+
+  .font-newspaper-text,
+  .newspaper-body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .newspaper-main {
+    border: 3px double var(--rule);
+    box-shadow:
+      4px 4px 0 var(--shadow-soft),
+      inset 0 0 0 1px var(--rule-faint);
+  }
+
+  /* Paper tones */
+  .paper-light {
+    background: var(--surface);
+  }
+  .paper-mid {
+    background: var(--surface-mid);
+  }
+  .paper-dark {
+    background: var(--surface-deep);
+  }
+
+  /* Percentage blended brand accents stay legible on a dark page. */
+  .accent-text {
+    color: var(--accent, var(--ink-strong));
+  }
+
+  /* Language + theme switches, right-aligned above the paper. */
+  .utility-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .utility-bar .theme-bar {
+    margin-bottom: 0;
+  }
 }
 
-/* Paper tones */
-.paper-light { background: #ffffff; }
-.paper-mid { background: #f2f2f2; }
-.paper-dark { background: #ebebeb; }
+html.dark .accent-text {
+  color: color-mix(in srgb, var(--accent, var(--ink-strong)) 40%, #ffffff);
+}
+
+/* Photos ship on white; frame them like clipped prints in the night edition. */
+html.dark .print-photo {
+  outline: 2px solid var(--rule);
+  outline-offset: 3px;
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Dark-mode bridges for the hard-coded newspaper utilities.
+   Kept unlayered so they win over Tailwind's utility layer.
+--------------------------------------------------------------------------- */
+.dark .border-black {
+  border-color: var(--rule);
+}
+
+.dark .border-black\/10 {
+  border-color: var(--rule-faint);
+}
+
+.dark .border-black\/20 {
+  border-color: var(--rule-soft);
+}
+
+.dark .bg-white {
+  background-color: var(--surface);
+}
+
+.dark .bg-white.text-black {
+  color: var(--ink-strong);
+}
+
+.dark .text-black\/70 {
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.dark .text-black\/50 {
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+
+.dark .text-neutral-600 {
+  color: var(--ink-muted);
+}
+
+.dark .decoration-black\/20 {
+  text-decoration-color: var(--rule-soft);
+}

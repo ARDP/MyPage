@@ -1,0 +1,128 @@
+---
+import "./ThemeToggle.css"
+import { useI18n } from "../../i18n"
+
+const { t } = useI18n(Astro)
+---
+
+<div class="theme-bar">
+  <div class="theme-switch" role="group" aria-label={t("chrome.theme")}>
+    <button
+      type="button"
+      class="theme-switch__btn"
+      data-theme-value="light"
+      data-track="theme_change"
+      data-track-theme="light"
+      aria-label={t("chrome.day")}
+      title={t("chrome.day")}
+    >
+      <svg
+        class="theme-switch__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+        ></path>
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="theme-switch__btn"
+      data-theme-value="dark"
+      data-track="theme_change"
+      data-track-theme="dark"
+      aria-label={t("chrome.night")}
+      title={t("chrome.night")}
+    >
+      <svg
+        class="theme-switch__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = "theme"
+  const root = document.documentElement
+  const media = window.matchMedia("(prefers-color-scheme: dark)")
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-value]")
+  )
+  const themeColor = document.querySelector<HTMLMetaElement>("#theme-color")
+
+  type Theme = "light" | "dark"
+
+  const systemTheme = (): Theme => (media.matches ? "dark" : "light")
+
+  // Where a value is missing or legacy (e.g. the old "system" option),
+  // fall back to the device preference.
+  const readStoredTheme = (): Theme | null => {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY)
+      if (value === "light" || value === "dark") return value
+    } catch {
+      // Storage can be blocked (private mode, embedded views): use the device.
+    }
+    return null
+  }
+
+  let current: Theme = readStoredTheme() ?? systemTheme()
+
+  function render(theme: Theme) {
+    current = theme
+
+    const isDark = theme === "dark"
+
+    root.classList.toggle("dark", isDark)
+    root.dataset.theme = theme
+    root.style.colorScheme = isDark ? "dark" : "light"
+
+    if (themeColor) {
+      themeColor.content = isDark ? "#0d0c0a" : "#fffdf5"
+    }
+
+    buttons.forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.themeValue === theme)
+      )
+    })
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const theme = button.dataset.themeValue as Theme
+      try {
+        localStorage.setItem(STORAGE_KEY, theme)
+      } catch {
+        // A failed persist should not prevent the theme from changing.
+      }
+      render(theme)
+    })
+  })
+
+  // Until a choice is saved, keep following the device setting.
+  media.addEventListener("change", () => {
+    if (readStoredTheme() === null) render(systemTheme())
+  })
+
+  render(current)
+</script>

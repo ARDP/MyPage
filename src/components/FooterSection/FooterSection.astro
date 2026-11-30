@@ -6,13 +6,13 @@ import FooterBar from "./FooterBar.astro"
 import "./FooterSection.css"
 ---
 
-<footer id="footer" class="mt-8 border-t-2 border-black">
-  <div
-    class="grid grid-cols-1 md:grid-cols-3 gap-0 bg-white items-stretch border-2 border-black"
-  >
-    <Contact />
-    <DailyLaugh />
-    <Coupon />
+<footer id="footer" class="mt-8">
+  <div class="footer-card">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-0 bg-white items-stretch">
+      <Contact />
+      <DailyLaugh />
+      <Coupon />
+    </div>
   </div>
   <FooterBar />
 </footer>

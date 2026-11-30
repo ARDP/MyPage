@@ -1,12 +1,15 @@
 ---
 import "./HeroSection.css"
+import HireNote from "./HireNote.astro"
 import StickNote from "./StickNote.astro"
 import Header from "./Header.astro"
 ---
 
 <section
-  class="relative mb-8 border-b-4 border-black pb-4 flex flex-col md:flex-row md:justify-between items-center md:items-end gap-6 overflow-visible"
+  class="relative mb-8 border-b-4 border-black pb-4 flex flex-col lg:flex-row lg:justify-between items-center lg:items-end gap-6"
+  data-analytics-section="hero"
 >
   <Header />
+  <HireNote />
   <StickNote />
 </section>

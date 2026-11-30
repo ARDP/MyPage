@@ -1,47 +1,154 @@
-.coupon {
-  transform: rotate(-2deg);
-  background-color: #e07a3f;
-}
+@layer components {
+  .newspaper-link {
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--ink);
+    border-bottom: 1px dashed var(--ink);
+    transition: all 0.2s ease-in-out;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
 
-.newspaper-link {
-  text-decoration: none;
-  font-weight: 700;
-  color: #111;
-  border-bottom: 1px dashed #111;
-  transition: all 0.2s ease-in-out;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-}
+  .newspaper-link:hover {
+    color: var(--ink-strong);
+    border-bottom: 1px solid var(--ink-strong);
+  }
 
-.newspaper-link:hover {
-  color: #222;
-  border-bottom: 1px solid #222;
-}
+  /* Contact form. The panel stays paper-white in both themes, so the fields
+     use fixed ink colours instead of the theme variables. */
+  .contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
 
-.badge {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 12px;
-  width: 18px;
-  height: 18px;
-  border: 1px solid #000;
-  border-radius: 3px;
-  background: #fff;
-  box-shadow: 1px 1px 0 #999;
-}
+  .contact-label {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.7);
+  }
 
-.halftone {
-  position: relative;
-}
+  .contact-input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    border-radius: 0;
+    background: #ffffff;
+    color: #111111;
+    font-size: 13px;
+    line-height: 1.35;
+    resize: vertical;
+  }
 
-.halftone::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--dot-color, #000) 1px, transparent 1px);
-  background-size: 5px 5px;
-  opacity: 0.15;
-  z-index: 0;
-}
+  .contact-input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+  }
 
+  .contact-input:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 1px;
+  }
+
+  .contact-input[aria-invalid="true"] {
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 1px #b91c1c;
+  }
+
+  .contact-submit {
+    margin-top: 2px;
+    padding: 7px 12px;
+    border: 2px solid #000000;
+    background: #111111;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .contact-submit:hover:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  .contact-submit:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 2px;
+  }
+
+  .contact-submit:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+
+  .contact-status {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .contact-status:empty {
+    display: none;
+  }
+
+  .contact-status[data-tone="ok"] {
+    color: #0f766e;
+  }
+
+  .contact-status[data-tone="error"] {
+    color: #b91c1c;
+  }
+
+  .contact-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .halftone {
+    position: relative;
+  }
+
+  .halftone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      var(--dot-color, var(--rule)) 1px,
+      transparent 1px
+    );
+    background-size: 5px 5px;
+    opacity: 0.15;
+    z-index: 0;
+  }
+
+  .footer-card {
+    position: relative;
+    background: var(--surface);
+    border: 2px solid var(--rule);
+    box-shadow: 5px 5px 0 var(--shadow-ink);
+  }
+
+  .footer-card::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    z-index: 6;
+    width: 78px;
+    height: 20px;
+    background: #ffd84d;
+    border: 2px solid var(--rule);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+    transform: rotate(-5deg);
+    pointer-events: none;
+  }
+}

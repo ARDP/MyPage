@@ -1,0 +1,26 @@
+---
+import "./LanguageToggle.css"
+import { languageNames, useI18n, type Lang } from "../../i18n"
+
+const { lang, t, path } = useI18n(Astro)
+const options: Lang[] = ["en", "es"]
+---
+
+<nav class="lang-switch" aria-label={t("chrome.language")}>
+  {
+    options.map((option) => (
+      <a
+        class="lang-switch__btn"
+        href={path(option)}
+        hreflang={option}
+        lang={option}
+        title={languageNames[option]}
+        aria-label={languageNames[option]}
+        aria-current={option === lang ? "page" : undefined}
+        data-lang={option}
+      >
+        {option.toUpperCase()}
+      </a>
+    ))
+  }
+</nav>

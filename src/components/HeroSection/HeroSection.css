@@ -1,24 +1,13 @@
-
-  .ad {
-    padding: 0.75rem 1rem 0.5rem;
-    background: #fff8e0;
-    border: 2px solid #000;
-    border-radius: 2px;
-    position: relative;
-    box-shadow: 2px 2px 0 #999;
-    outline: 1px dashed #000;
-  }
-
+@layer components {
   .hire-stamp {
     position: absolute;
-    bottom: -6px;
-    right: 6px;
+    bottom: -14px;
+    right: -12px;
     font-size: 10px;
     font-weight: 700;
-    transform: rotate(-15deg);
-    border: 2px solid #000;
+    border: 2px solid var(--rule);
     padding: 4px 6px;
-    background: #fff;
+    background: var(--surface);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -40,19 +29,71 @@
     transform: rotate(-10deg);
   }
 
-  @keyframes pawPop {
-    0% {
-      transform: scale(0) rotate(-10deg);
-      opacity: 0;
-    }
-    70% {
-      transform: scale(1.2) rotate(-10deg);
-      opacity: 1;
-    }
-    100% {
-      transform: scale(1) rotate(-10deg);
-    }
+  /* The paw glyph is near-black; invert it on the dark paper. */
+  html.dark .paw-icon {
+    filter: invert(1);
   }
+
   .name-block {
     margin-top: -0.15em;
   }
+
+  /* Ink block on the day edition, inverted to white paper at night. */
+  .role-bar {
+    background: #222222;
+    color: #ffffff;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  /* The dachshund is black ink on a transparent cutout; on the night page it
+     sits on white paper so the lines stay readable. */
+  .hero-dog {
+    transition: background-color 0.25s ease;
+  }
+}
+
+html.dark .role-bar {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* The hire CTA turns up the color at night instead of blending into the paper. */
+.hire-cta {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+html.dark .hire-cta {
+  background-color: var(--selection-bg);
+  color: var(--selection-ink);
+  border-color: var(--selection-ink);
+  box-shadow: 3px 3px 0 #b45309;
+}
+
+html.dark .hire-cta:hover {
+  box-shadow: none;
+}
+
+html.dark .hire-cta:focus-visible {
+  outline-color: var(--selection-bg);
+}
+
+html.dark .hero-dog {
+  background-color: #ffffff;
+}
+
+@keyframes pawPop {
+  0% {
+    transform: scale(0) rotate(-10deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.2) rotate(-10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-10deg);
+  }
+}

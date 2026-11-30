@@ -1,20 +1,229 @@
 ---
-const { title = "Alexandrei Delgadillo – Full Stack Developer" } = Astro.props
+import "@fontsource/roboto/latin-400.css"
+import "@fontsource/roboto/latin-500.css"
+import "@fontsource/roboto-slab/latin-700.css"
 import "../styles/global.css"
+import ThemeToggle from "../components/ThemeToggle/ThemeToggle.astro"
+import LanguageToggle from "../components/LanguageToggle/LanguageToggle.astro"
+import { LOCALES, useI18n, type Lang } from "../i18n"
+
+interface Props {
+  title?: string
+  description?: string
+  image?: string
+  noindex?: boolean
+}
+
+const { t, lang, path } = useI18n(Astro)
+
+// GTM container (GTM-XXXXXXX). When set, GTM owns GA4 and the direct gtag tag is skipped.
+const gtmId = import.meta.env.PUBLIC_GTM_ID
+// Direct GA4 fallback (G-XXXXXXXXXX), used only when PUBLIC_GTM_ID is empty.
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID
+
+const {
+  title = t("meta.title"),
+  description = t("meta.description"),
+  image = "/og-image.png",
+  noindex = false,
+} = Astro.props
+
+const site = Astro.site ?? new URL("https://my-page-black-psi.vercel.app")
+const canonical = new URL(path(lang), site)
+const imageUrl = new URL(image, site)
+
+const ogLocale: Record<Lang, string> = { en: "en_US", es: "es_ES" }
+
+const alternates = LOCALES.map((locale) => ({
+  lang: locale,
+  href: new URL(path(locale), site).href,
+}))
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Alexandrei Delgadillo",
+  url: canonical.href,
+  image: imageUrl.href,
+  jobTitle:
+    lang === "es" ? "Desarrollador Full Stack Senior" : "Senior Full Stack Developer",
+  worksFor: { "@type": "Organization", name: "Daka" },
+  email: "mailto:alexandreirdp@gmail.com",
+  knowsAbout: [
+    "React.js",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "NestJS",
+    ".NET",
+    "C#",
+    "GraphQL",
+    "Kotlin",
+    "PostgreSQL",
+    "SQL Server",
+    "AWS",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/alexandreidelgadillo",
+    "https://github.com/ARDP",
+  ],
+}
 ---
 
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Alexandrei Delgadillo" />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, nofollow" : "index, follow"}
+    />
+    <link rel="canonical" href={canonical.href} />
+    {
+      alternates.map((alternate) => (
+        <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(path("en"), site).href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta id="theme-color" name="theme-color" content="#fffdf5" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Google Tag Manager: owns GA4 and the engagement events from src/scripts/analytics.ts. -->
+    {
+      gtmId && (
+        <script is:inline define:vars={{ gtmId }}>
+          ;(function (w, d, s, l, i) {
+            w[l] = w[l] || []
+            w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" })
+            var f = d.getElementsByTagName(s)[0]
+            var j = d.createElement(s)
+            var dl = l != "dataLayer" ? "&l=" + l : ""
+            j.async = true
+            j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl
+            f.parentNode.insertBefore(j, f)
+          })(window, document, "script", "dataLayer", gtmId)
+        </script>
+      )
+    }
+
+    <!-- Direct GA4 fallback for setups without GTM. -->
+    {
+      !gtmId && gaMeasurementId && (
+        <>
+          <script
+            is:inline
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+          ></script>
+          <script is:inline define:vars={{ gaMeasurementId }}>
+            window.dataLayer = window.dataLayer || []
+            function gtag() {
+              window.dataLayer.push(arguments)
+            }
+            gtag("js", new Date())
+            gtag("config", gaMeasurementId, {
+              anonymize_ip: true,
+              transport_type: "beacon",
+            })
+          </script>
+        </>
+      )
+    }
+
+    <!-- Apply the saved theme before first paint: saved choice first, then the OS setting. -->
+    <script is:inline>
+      ;(() => {
+        const stored = (() => {
+          try {
+            return localStorage.getItem("theme")
+          } catch {
+            return null
+          }
+        })()
+        const isDark =
+          stored === "dark" ||
+          (stored !== "light" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+
+        document.documentElement.classList.toggle("dark", isDark)
+        document.documentElement.dataset.theme = isDark ? "dark" : "light"
+        document.documentElement.style.colorScheme = isDark ? "dark" : "light"
+
+        const meta = document.getElementById("theme-color")
+        if (meta) meta.setAttribute("content", isDark ? "#0d0c0a" : "#fffdf5")
+      })()
+    </script>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alexandrei Delgadillo" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={imageUrl.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t("meta.ogAlt")} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {
+      LOCALES.filter((locale) => locale !== lang).map((locale) => (
+        <meta property="og:locale:alternate" content={ogLocale[locale]} />
+      ))
+    }
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl.href} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(personSchema)}
+    />
   </head>
 
-  <body
-    class="text-neutral-100 antialiased bg-[#FFFDF5] font-sans newspaper-body"
-  >
-    <main class="max-w-4xl mx-auto px-4 py-12 newspaper-main paper-light">
-      <slot />
-    </main>
+  <body class="antialiased font-sans newspaper-body">
+    {
+      gtmId && (
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+            title="Google Tag Manager"
+          ></iframe>
+        </noscript>
+      )
+    }
+
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:border-2 focus:border-black focus:bg-black focus:px-4 focus:py-2 focus:text-white focus:font-bold"
+    >
+      {t("base.skipLink")}
+    </a>
+
+    <div class="max-w-4xl mx-auto px-3 py-6 sm:px-4 lg:py-12">
+      <div class="utility-bar">
+        <LanguageToggle />
+        <ThemeToggle />
+      </div>
+      <div class="newspaper-main paper-light p-4 sm:p-8">
+        <slot />
+      </div>
+    </div>
+
+    <script>
+      import { initAnalytics } from "../scripts/analytics"
+
+      initAnalytics()
+    </script>
   </body>
 </html>
