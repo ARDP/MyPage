@@ -1,0 +1,3 @@
+# Type-check and unit tests before anything leaves the machine.
+# End-to-end tests stay in CI on purpose: they build and launch a browser.
+npm run check && npm run test
