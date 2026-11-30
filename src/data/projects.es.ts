@@ -121,7 +121,8 @@ export const projectTranslationsEs: Record<string, ProjectTranslation> = {
     cta: "Ver Caso",
     caseStudy: {
       industry: "Educación",
-      tagline: "La plataforma de tecnología educativa para aprender con música.",
+      tagline:
+        "La plataforma de tecnología educativa para aprender con música.",
       challenge:
         "Wurrly debía convertirse en un producto que las escuelas pudieran comprar y en el que pudieran confiar. Eso implicaba cumplimiento de COPPA, estándares de compra de los distritos, un rendimiento confiable en el aula e interfaces que funcionaran tanto para niños de seis años como para adolescentes de diecisiete que preparan grabaciones de audición.",
       solution: [

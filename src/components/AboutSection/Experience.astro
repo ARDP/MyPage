@@ -22,56 +22,50 @@ const tagStyle = (tag: string) => {
     highlight={t("experience.headingB")}
     hint={[t("experience.hintA"), t("experience.hintB")]}
   />
-  <div
-    class="newspaper-card newspaper-card--career paper-light p-6 border-2 border-black"
-  >
+  <div class="newspaper-card newspaper-card--career paper-light p-6 border-2 border-black">
     <ProjectDoodle index={1} />
     <ol class="flex flex-col">
-      {
-        roles.map((role, index) => (
-          <li
-            class:list={[
-              "grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-1 sm:gap-6 py-4",
-              index > 0 && "border-t border-dotted border-black/20",
-            ]}
-            style={`--accent: ${role.accent};`}
-          >
-            <div>
-              <h3 class="font-newspaper-title text-base leading-tight accent-text">
-                {role.company}{" "}
-                <span class="font-sans font-bold normal-case text-sm text-black/70">
-                  — {role.title}
-                </span>
-              </h3>
-              <ProjectScribble class="career-scribble" />
-              <p class="font-newspaper-text text-sm leading-snug mt-1">
-                {role.summary}
-              </p>
-              <ul class="project-tags">
-                {role.tags.map((tag) => (
-                  <li class="project-tag" style={tagStyle(tag)}>
-                    <span>{tag}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <span class="text-[10px] font-black uppercase tracking-widest whitespace-nowrap text-black/70 sm:text-right sm:pt-1">
-              {role.period}
-            </span>
-          </li>
-        ))
-      }
+      {roles.map((role, index) => (
+        <li
+          class:list={[
+            "grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-1 sm:gap-6 py-4",
+            index > 0 && "border-t border-dotted border-black/20",
+          ]}
+          style={`--accent: ${role.accent};`}
+        >
+          <div>
+            <h3 class="font-newspaper-title text-base leading-tight accent-text">
+              {role.company}{" "}
+              <span class="font-sans font-bold normal-case text-sm text-black/70">
+                — {role.title}
+              </span>
+            </h3>
+            <ProjectScribble class="career-scribble" />
+            <p class="font-newspaper-text text-sm leading-snug mt-1">
+              {role.summary}
+            </p>
+            <ul class="project-tags">
+              {role.tags.map((tag) => (
+                <li class="project-tag" style={tagStyle(tag)}>
+                  <span>{tag}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <span class="text-[10px] font-black uppercase tracking-widest whitespace-nowrap text-black/70 sm:text-right sm:pt-1">
+            {role.period}
+          </span>
+        </li>
+      ))}
     </ol>
-    <div
-      class="mt-4 border-t-2 border-black pt-3 flex flex-col sm:flex-row sm:justify-between gap-2 text-[11px]"
-    >
+    <div class="mt-4 border-t-2 border-black pt-3 flex flex-col sm:flex-row sm:justify-between gap-2 text-[11px]">
       <p>
-        <strong>{t("experience.educationLabel")}</strong>
-        {" "}{t("experience.education")}
+        <strong>{t("experience.educationLabel")}</strong>{" "}
+        {t("experience.education")}
       </p>
       <p>
-        <strong>{t("experience.languagesLabel")}</strong>
-        {" "}{t("experience.languages")}
+        <strong>{t("experience.languagesLabel")}</strong>{" "}
+        {t("experience.languages")}
       </p>
     </div>
   </div>

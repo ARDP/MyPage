@@ -16,6 +16,9 @@ playwright-report/
 coverage/
 .vitest/
 
+# scratch files (one-off scripts, screenshots)
+.tmp-*
+
 # logs
 npm-debug.log*
 yarn-debug.log*

@@ -20,7 +20,7 @@ test("sends analytics events for modals, scroll depth, and dwell time", async ({
   await page.locator('[data-theme-value="dark"]:visible').click()
 
   await page.evaluate(() =>
-    window.scrollTo(0, document.documentElement.scrollHeight)
+    window.scrollTo(0, document.documentElement.scrollHeight),
   )
   await page.waitForTimeout(150)
 

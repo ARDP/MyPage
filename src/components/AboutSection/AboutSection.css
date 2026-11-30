@@ -45,7 +45,11 @@
     background-image: radial-gradient(var(--card-pop) 1.2px, transparent 1.3px);
     background-size: 7px 7px;
     opacity: 0.32;
-    -webkit-mask-image: radial-gradient(circle at 0% 100%, #000 10%, transparent 70%);
+    -webkit-mask-image: radial-gradient(
+      circle at 0% 100%,
+      #000 10%,
+      transparent 70%
+    );
     mask-image: radial-gradient(circle at 0% 100%, #000 10%, transparent 70%);
     pointer-events: none;
   }
@@ -130,4 +134,3 @@
 html.dark .career-scribble {
   color: color-mix(in srgb, var(--accent, var(--ink-strong)) 40%, #ffffff);
 }
-

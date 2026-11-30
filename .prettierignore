@@ -1,0 +1,17 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# generated / test artefacts
+test-results/
+playwright-report/
+coverage/
+
+# scratch files (one-off scripts, screenshots)
+.tmp-*
+
+# lockfile is owned by npm
+package-lock.json

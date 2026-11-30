@@ -48,9 +48,9 @@ describe("dictionaries", () => {
 
 describe("translate", () => {
   it("fills known placeholders and leaves unknown ones intact", () => {
-    expect(translate("es", "projects.readCaseAria", { title: "Daka", tags: "X" })).toBe(
-      "Leer el caso de Daka. Tecnologías: X.",
-    )
+    expect(
+      translate("es", "projects.readCaseAria", { title: "Daka", tags: "X" }),
+    ).toBe("Leer el caso de Daka. Tecnologías: X.")
     expect(translate("en", "modal.eyebrow", { industry: "Sports" })).toBe(
       "Sports · Case Study",
     )
@@ -79,7 +79,10 @@ describe("routing helpers", () => {
   })
 
   it("resolves the locale context of a page", () => {
-    const es = useI18n({ currentLocale: "es", url: new URL("https://x.dev/es/") })
+    const es = useI18n({
+      currentLocale: "es",
+      url: new URL("https://x.dev/es/"),
+    })
     expect(es.lang).toBe("es")
     expect(es.otherLang).toBe("en")
     expect(es.path("en")).toBe("/")
@@ -88,7 +91,10 @@ describe("routing helpers", () => {
     const fallback = useI18n({ url: new URL("https://x.dev/es/") })
     expect(fallback.lang).toBe("es")
 
-    const unknown = useI18n({ currentLocale: "fr", url: new URL("https://x.dev/") })
+    const unknown = useI18n({
+      currentLocale: "fr",
+      url: new URL("https://x.dev/"),
+    })
     expect(unknown.lang).toBe("en")
   })
 })
@@ -106,9 +112,10 @@ describe("Spanish project overlay", () => {
   it("has no orphan translations", () => {
     const titles = new Set(projects.map((project) => project.title))
     for (const title of Object.keys(projectTranslationsEs)) {
-      expect(titles.has(title), `"${title}" has Spanish copy but no project`).toBe(
-        true,
-      )
+      expect(
+        titles.has(title),
+        `"${title}" has Spanish copy but no project`,
+      ).toBe(true)
     }
   })
 

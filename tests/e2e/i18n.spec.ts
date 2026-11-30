@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test"
 
 test.describe("language switch", () => {
-  test("switches between the English and Spanish editions", async ({ page }) => {
+  test("switches between the English and Spanish editions", async ({
+    page,
+  }) => {
     await page.goto("/")
 
     const html = page.locator("html")
@@ -120,15 +122,17 @@ test.describe("hreflang", () => {
   test("publishes alternates from the Spanish edition", async ({ page }) => {
     await page.goto("/es/")
 
-    await expect(
-      page.locator('link[rel="canonical"]'),
-    ).toHaveAttribute("href", /\/es\/$/)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      /\/es\/$/,
+    )
     await expect(
       page.locator('link[rel="alternate"][hreflang="en"]'),
     ).toHaveAttribute("href", /\/$/)
-    await expect(
-      page.locator('meta[property="og:locale"]'),
-    ).toHaveAttribute("content", "es_ES")
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+      "content",
+      "es_ES",
+    )
   })
 })
 

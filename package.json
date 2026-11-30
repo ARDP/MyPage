@@ -12,6 +12,11 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:all": "npm run test && npm run test:e2e",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
     "astro": "astro",
     "og:image": "node scripts/generate-og.mjs"
   },
@@ -22,16 +27,29 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.6",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.20.7",
     "astro": "^6.4.8",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^1.7.0",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "lint-staged": {
+    "*.{astro,ts,js,mjs,cjs,json,css,md}": "prettier --write",
+    "*.{astro,ts,js,mjs,cjs}": "eslint --fix"
   }
 }

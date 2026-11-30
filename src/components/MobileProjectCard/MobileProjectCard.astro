@@ -73,9 +73,7 @@ const tagStyle = (tag: string) => {
       {title}
     </h3>
     <ProjectScribble />
-    <p class="font-newspaper-text text-sm leading-snug mt-2">
-      {description}
-    </p>
+    <p class="font-newspaper-text text-sm leading-snug mt-2">{description}</p>
     <ul class="project-tags">
       {tags.map((tag) => (
         <li class="project-tag" style={tagStyle(tag)}>
@@ -86,10 +84,7 @@ const tagStyle = (tag: string) => {
   </div>
 
   <div class="pt-4 border-t border-black border-dotted">
-    <Tag
-      {...attrs}
-      class="project-cta block w-full py-3 px-4 text-[11px]"
-    >
+    <Tag {...attrs} class="project-cta block w-full py-3 px-4 text-[11px]">
       <span>{ctaLabel}</span>
       <svg
         class="project-cta__arrow"
@@ -103,7 +98,8 @@ const tagStyle = (tag: string) => {
           stroke="currentColor"
           stroke-width="2.5"
           stroke-linecap="round"
-          stroke-linejoin="round"></path>
+          stroke-linejoin="round"
+        ></path>
       </svg>
     </Tag>
   </div>

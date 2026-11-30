@@ -15,17 +15,17 @@ A single-page portfolio built with a newspaper / classifieds aesthetic. Static, 
 
 ## Commands
 
-| Command              | Action                                             |
-| :------------------- | :------------------------------------------------- |
-| `npm install`        | Install dependencies                               |
-| `npm run dev`        | Start the dev server at `localhost:4321`           |
-| `npm run build`      | Build the production site to `./dist/`             |
-| `npm run preview`    | Preview the production build locally               |
-| `npm run check`      | Run Astro + TypeScript diagnostics                 |
-| `npm test`           | Run the Vitest data tests                          |
-| `npm run test:e2e`   | Run the Playwright browser tests                   |
-| `npm run test:all`   | Run unit and end-to-end tests                      |
-| `npm run og:image`   | Regenerate the Open Graph image and touch icon     |
+| Command            | Action                                         |
+| :----------------- | :--------------------------------------------- |
+| `npm install`      | Install dependencies                           |
+| `npm run dev`      | Start the dev server at `localhost:4321`       |
+| `npm run build`    | Build the production site to `./dist/`         |
+| `npm run preview`  | Preview the production build locally           |
+| `npm run check`    | Run Astro + TypeScript diagnostics             |
+| `npm test`         | Run the Vitest data tests                      |
+| `npm run test:e2e` | Run the Playwright browser tests               |
+| `npm run test:all` | Run unit and end-to-end tests                  |
+| `npm run og:image` | Regenerate the Open Graph image and touch icon |
 
 Requires Node **22.12+**.
 
@@ -97,25 +97,25 @@ Inside the GTM container:
 
 `src/scripts/analytics.ts` records:
 
-| Event                 | Properties             | Answers                                            |
-| :-------------------- | :--------------------- | :------------------------------------------------- |
-| `section_dwell`       | `section`, `seconds`   | How long each section held the viewport            |
-| `top_section`         | `section`              | Where a visitor spent the most time                |
-| `scroll_depth`        | `percent`              | Whether visitors reach 25 / 50 / 75 / 100%         |
-| `modal_open`          | `project`              | Which case study was opened                        |
-| `modal_close`         | `project`, `seconds`   | How long the case study was read                   |
-| `modal_read_complete` | `project`              | Who scrolled to the end of a case file             |
-| `project_open`        | `project`              | Which live project links get clicked               |
-| `contact_click`       | `channel`              | Email, LinkedIn, GitHub, or the "Contact Me" note  |
-| `contact_submit`      | `channel`              | A form message the endpoint actually accepted      |
-| `theme_change`        | `theme`                | Day vs. night edition preference                   |
+| Event                 | Properties           | Answers                                           |
+| :-------------------- | :------------------- | :------------------------------------------------ |
+| `section_dwell`       | `section`, `seconds` | How long each section held the viewport           |
+| `top_section`         | `section`            | Where a visitor spent the most time               |
+| `scroll_depth`        | `percent`            | Whether visitors reach 25 / 50 / 75 / 100%        |
+| `modal_open`          | `project`            | Which case study was opened                       |
+| `modal_close`         | `project`, `seconds` | How long the case study was read                  |
+| `modal_read_complete` | `project`            | Who scrolled to the end of a case file            |
+| `project_open`        | `project`            | Which live project links get clicked              |
+| `contact_click`       | `channel`            | Email, LinkedIn, GitHub, or the "Contact Me" note |
+| `contact_submit`      | `channel`            | A form message the endpoint actually accepted     |
+| `theme_change`        | `theme`              | Day vs. night edition preference                  |
 
 Dwell time is attributed to the `[data-analytics-section]` element that fills most of the viewport. Tracking pauses while the tab is hidden or the case modal is open. On page leave, each section sends its final `section_dwell` and the visit sends one `top_section`.
 
 To track another element, add `data-track` plus any `data-track-*` properties:
 
 ```html
-<a href="mailto:..." data-track="contact_click" data-track-channel="email">
+<a href="mailto:..." data-track="contact_click" data-track-channel="email"></a>
 ```
 
 To add a new dwell section, add `data-analytics-section="name"` to its wrapper.
@@ -126,7 +126,7 @@ Events appear in **GA4 → Reports → Engagement → Events** (and in real time
 
 ## Contact form
 
-The footer contact panel renders a name / email / message form and keeps the direct email link underneath as the fallback. Submissions are delivered by [Web3Forms](https://web3forms.com), which means no server code and no API secret in the build.
+The footer renders a name / email / message strip below the three panels and keeps the direct email link in the Contact panel as the fallback. Submissions are delivered by [Web3Forms](https://web3forms.com), which means no server code and no API secret in the build.
 
 1. Create a **free Web3Forms access key** for `alexandreirdp@gmail.com` and verify the inbox.
 2. In the Web3Forms dashboard, open the key settings and add `my-page-black-psi.vercel.app` (plus `localhost` while developing) to the **allowed domains**. This is what stops other sites from posting through your key.
@@ -140,14 +140,14 @@ The footer contact panel renders a name / email / message form and keeps the dir
 
 `src/scripts/contactForm.ts` holds the checks, covered by `tests/unit/contactForm.test.ts`:
 
-| Layer | What it stops | Bypassable? |
-| :--- | :--- | :--- |
-| Off-screen `botcheck` honeypot | Form-filling bots (silently dropped, fake success) | Yes |
-| 3-second fill-time floor | Instant scripted posts | Yes |
-| Field + link validation (10–2000 chars, max 1 link) | Empty, malformed, and link-spam messages | Yes |
-| One-hour cap of 3 sends per browser (`localStorage`) | Accidental double submits, casual abuse | Yes |
-| Web3Forms spam filter + domain allowlist | Spam from other origins and known junk | Server-side |
-| Gmail spam filtering | Whatever still arrives | Server-side |
+| Layer                                                | What it stops                                      | Bypassable? |
+| :--------------------------------------------------- | :------------------------------------------------- | :---------- |
+| Off-screen `botcheck` honeypot                       | Form-filling bots (silently dropped, fake success) | Yes         |
+| 3-second fill-time floor                             | Instant scripted posts                             | Yes         |
+| Field + link validation (10–2000 chars, max 1 link)  | Empty, malformed, and link-spam messages           | Yes         |
+| One-hour cap of 3 sends per browser (`localStorage`) | Accidental double submits, casual abuse            | Yes         |
+| Web3Forms spam filter + domain allowlist             | Spam from other origins and known junk             | Server-side |
+| Gmail spam filtering                                 | Whatever still arrives                             | Server-side |
 
 The client checks are convenience and quota protection, **not** a security boundary: all of them can be skipped by posting to the endpoint directly. Add an [hCaptcha or reCAPTCHA](https://docs.web3forms.com/) checkbox inside the form if junk still gets through; keep the honeypot and timing checks either way.
 

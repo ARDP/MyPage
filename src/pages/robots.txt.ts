@@ -1,7 +1,10 @@
 import type { APIRoute } from "astro"
 
 export const GET: APIRoute = ({ site }) => {
-  const sitemapUrl = new URL("sitemap-index.xml", site ?? "https://my-page-black-psi.vercel.app")
+  const sitemapUrl = new URL(
+    "sitemap-index.xml",
+    site ?? "https://my-page-black-psi.vercel.app",
+  )
 
   const body = [
     "User-agent: *",

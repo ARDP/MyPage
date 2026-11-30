@@ -32,7 +32,13 @@ describe("validateDraft", () => {
   })
 
   it("rejects malformed email addresses", () => {
-    for (const email of ["", "nope", "a@b", "a b@example.com", "@example.com"]) {
+    for (const email of [
+      "",
+      "nope",
+      "a@b",
+      "a b@example.com",
+      "@example.com",
+    ]) {
       expect(validateDraft(draft({ email })), email).toBe("email")
     }
   })
@@ -47,7 +53,9 @@ describe("validateDraft", () => {
   it("allows one link but flags a link wall", () => {
     expect(
       validateDraft(
-        draft({ message: "Here is the repo: https://github.com/ARDP — thanks!" }),
+        draft({
+          message: "Here is the repo: https://github.com/ARDP — thanks!",
+        }),
       ),
     ).toBeNull()
     expect(

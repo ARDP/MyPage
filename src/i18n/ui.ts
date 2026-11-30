@@ -60,8 +60,7 @@ const en = {
   "experience.educationLabel": "Education:",
   "experience.education": "Information Engineering — UNITEC (2010–2015)",
   "experience.languagesLabel": "Languages:",
-  "experience.languages":
-    "Spanish (native) · English (B2–C1) · German (A1)",
+  "experience.languages": "Spanish (native) · English (B2–C1) · German (A1)",
 
   "projects.sticker": "Selected Work ✦",
   "projects.headingA": "Projects",
@@ -71,8 +70,7 @@ const en = {
   "projects.hintB": "for the short version",
   "projects.readCase": "Read Case",
   "projects.readCaseStudy": "Read Case Study",
-  "projects.readCaseAria":
-    "Read the {title} case study. Technologies: {tags}.",
+  "projects.readCaseAria": "Read the {title} case study. Technologies: {tags}.",
 
   "modal.dialog": "Project case study",
   "modal.dialogFor": "{title} case study",
@@ -92,6 +90,9 @@ const en = {
   "contact.direct": "// Direct Line",
   "contact.network": "// Network",
   "contact.form.label": "// Send a Message",
+  "contact.form.hint":
+    "I read every message and reply within a couple of days.",
+  "contact.form.doodle": "beep. say hi.",
   "contact.form.name": "Name",
   "contact.form.email": "Email",
   "contact.form.message": "Message",
@@ -132,7 +133,8 @@ const es: Dictionary = {
   "meta.title": "Alexandrei Delgadillo — Desarrollador Full Stack",
   "meta.description":
     "Portafolio de Alexandrei Delgadillo, desarrollador full stack con 11 años de experiencia creando aplicaciones web escalables con React, TypeScript, Node.js, .NET/C# y AWS.",
-  "meta.ogAlt": "Portafolio de Alexandrei Delgadillo — Desarrollador Full Stack",
+  "meta.ogAlt":
+    "Portafolio de Alexandrei Delgadillo — Desarrollador Full Stack",
 
   "base.skipLink": "Ir al contenido",
 
@@ -173,8 +175,7 @@ const es: Dictionary = {
   "experience.educationLabel": "Formación:",
   "experience.education": "Ingeniería en Informática — UNITEC (2010–2015)",
   "experience.languagesLabel": "Idiomas:",
-  "experience.languages":
-    "Español (nativo) · Inglés (B2–C1) · Alemán (A1)",
+  "experience.languages": "Español (nativo) · Inglés (B2–C1) · Alemán (A1)",
 
   "projects.sticker": "Trabajo Seleccionado ✦",
   "projects.headingA": "Proyectos",
@@ -184,8 +185,7 @@ const es: Dictionary = {
   "projects.hintB": "para ver el resumen",
   "projects.readCase": "Ver Caso",
   "projects.readCaseStudy": "Ver Caso Completo",
-  "projects.readCaseAria":
-    "Leer el caso de {title}. Tecnologías: {tags}.",
+  "projects.readCaseAria": "Leer el caso de {title}. Tecnologías: {tags}.",
 
   "modal.dialog": "Caso de proyecto",
   "modal.dialogFor": "Caso de {title}",
@@ -205,6 +205,8 @@ const es: Dictionary = {
   "contact.direct": "// Línea Directa",
   "contact.network": "// Red",
   "contact.form.label": "// Enviar un Mensaje",
+  "contact.form.doodle": "bip. di hola.",
+  "contact.form.hint": "Leo cada mensaje y respondo en un par de días.",
   "contact.form.name": "Nombre",
   "contact.form.email": "Correo",
   "contact.form.message": "Mensaje",

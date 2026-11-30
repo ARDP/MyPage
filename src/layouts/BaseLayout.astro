@@ -2,6 +2,10 @@
 import "@fontsource/roboto/latin-400.css"
 import "@fontsource/roboto/latin-500.css"
 import "@fontsource/roboto-slab/latin-700.css"
+// Resolved to the same hashed files the fontsource CSS points at, so the
+// preloads hit the browser cache instead of fetching a duplicate.
+import roboto400Url from "@fontsource/roboto/files/roboto-latin-400-normal.woff2?url"
+import slab700Url from "@fontsource/roboto-slab/files/roboto-slab-latin-700-normal.woff2?url"
 import "../styles/global.css"
 import ThemeToggle from "../components/ThemeToggle/ThemeToggle.astro"
 import LanguageToggle from "../components/LanguageToggle/LanguageToggle.astro"
@@ -46,7 +50,9 @@ const personSchema = {
   url: canonical.href,
   image: imageUrl.href,
   jobTitle:
-    lang === "es" ? "Desarrollador Full Stack Senior" : "Senior Full Stack Developer",
+    lang === "es"
+      ? "Desarrollador Full Stack Senior"
+      : "Senior Full Stack Developer",
   worksFor: { "@type": "Organization", name: "Daka" },
   email: "mailto:alexandreirdp@gmail.com",
   knowsAbout: [
@@ -82,58 +88,96 @@ const personSchema = {
       content={noindex ? "noindex, nofollow" : "index, follow"}
     />
     <link rel="canonical" href={canonical.href} />
-    {
-      alternates.map((alternate) => (
-        <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />
-      ))
-    }
-    <link rel="alternate" hreflang="x-default" href={new URL(path("en"), site).href} />
+    {alternates.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />
+    ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(path("en"), site).href}
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta id="theme-color" name="theme-color" content="#fffdf5" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Google Tag Manager: owns GA4 and the engagement events from src/scripts/analytics.ts. -->
-    {
-      gtmId && (
-        <script is:inline define:vars={{ gtmId }}>
-          ;(function (w, d, s, l, i) {
-            w[l] = w[l] || []
-            w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" })
-            var f = d.getElementsByTagName(s)[0]
-            var j = d.createElement(s)
-            var dl = l != "dataLayer" ? "&l=" + l : ""
-            j.async = true
-            j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl
-            f.parentNode.insertBefore(j, f)
-          })(window, document, "script", "dataLayer", gtmId)
-        </script>
-      )
-    }
+    <!-- Start the font and tag-manager origins as early as possible. -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://region1.google-analytics.com" />
+
+    <!-- The body font paints the LCP paragraph; the slab paints the headline. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={roboto400Url}
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={slab700Url}
+      crossorigin="anonymous"
+    />
+
+    <!-- Google Tag Manager: owns GA4 and the engagement events from src/scripts/analytics.ts.
+         dataLayer is ready at parse time; gtm.js loads on first interaction or
+         shortly after the page settles, so it never competes with first paint. -->
+    {gtmId && <script is:inline define:vars={{ gtmId }}>
+      ;(function (w, d, l, i) {
+        w[l] = w[l] || []
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" })
+
+        var started = false
+        var start = function () {
+          if (started) return
+          started = true
+          var j = d.createElement("script")
+          j.async = true
+          j.src =
+            "https://www.googletagmanager.com/gtm.js?id=" +
+            i +
+            (l !== "dataLayer" ? "&l=" + l : "")
+          d.head.appendChild(j)
+        }
+
+        // A visitor who interacts is engaged: load the container immediately.
+        ;["pointerdown", "keydown", "scroll", "touchstart"].forEach(
+          function (e) {
+            w.addEventListener(e, start, { once: true, passive: true })
+          },
+        )
+
+        // Everyone else gets it once the page is idle.
+        if ("requestIdleCallback" in w)
+          w.requestIdleCallback(start, { timeout: 5000 })
+        else w.setTimeout(start, 5000)
+      })(window, document, "dataLayer", gtmId)
+    </script>}
 
     <!-- Direct GA4 fallback for setups without GTM. -->
-    {
-      !gtmId && gaMeasurementId && (
-        <>
-          <script
-            is:inline
-            async
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-          ></script>
-          <script is:inline define:vars={{ gaMeasurementId }}>
-            window.dataLayer = window.dataLayer || []
-            function gtag() {
-              window.dataLayer.push(arguments)
-            }
-            gtag("js", new Date())
-            gtag("config", gaMeasurementId, {
-              anonymize_ip: true,
-              transport_type: "beacon",
-            })
-          </script>
-        </>
-      )
-    }
+    {!gtmId && gaMeasurementId && (
+      <>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+        ></script>
+        <script is:inline define:vars={{ gaMeasurementId }}>
+          window.dataLayer = window.dataLayer || []
+          function gtag() {
+            window.dataLayer.push(arguments)
+          }
+          gtag("js", new Date())
+          gtag("config", gaMeasurementId, {
+            anonymize_ip: true,
+            transport_type: "beacon",
+          })
+        </script>
+      </>
+    )}
 
     <!-- Apply the saved theme before first paint: saved choice first, then the OS setting. -->
     <script is:inline>
@@ -170,11 +214,9 @@ const personSchema = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t("meta.ogAlt")} />
     <meta property="og:locale" content={ogLocale[lang]} />
-    {
-      LOCALES.filter((locale) => locale !== lang).map((locale) => (
-        <meta property="og:locale:alternate" content={ogLocale[locale]} />
-      ))
-    }
+    {LOCALES.filter((locale) => locale !== lang).map((locale) => (
+      <meta property="og:locale:alternate" content={ogLocale[locale]} />
+    ))}
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -189,19 +231,17 @@ const personSchema = {
   </head>
 
   <body class="antialiased font-sans newspaper-body">
-    {
-      gtmId && (
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
-            height="0"
-            width="0"
-            style="display:none;visibility:hidden"
-            title="Google Tag Manager"
-          ></iframe>
-        </noscript>
-      )
-    }
+    {gtmId && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+          title="Google Tag Manager"
+        ></iframe>
+      </noscript>
+    )}
 
     <a
       href="#main-content"

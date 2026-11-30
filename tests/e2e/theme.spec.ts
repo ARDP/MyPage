@@ -10,7 +10,7 @@ test("night edition toggles, updates theme-color, and persists", async ({
   page,
 }) => {
   const html = page.locator("html")
-  const themeColor = page.locator('meta#theme-color')
+  const themeColor = page.locator("meta#theme-color")
 
   await expect(html).not.toHaveClass(/dark/)
 

@@ -2,334 +2,69 @@
 import { useI18n } from "../../i18n"
 
 const { t } = useI18n(Astro)
-
-// Create a free Web3Forms access key for your inbox at https://web3forms.com
-// and expose it as PUBLIC_WEB3FORMS_KEY at build time. The key is public by
-// design, which is why Web3Forms lets you restrict it to this domain.
-// Without a key the form is not rendered and the email link stays the only
-// route, so a missing env var never ships a broken form.
-const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
 ---
 
 <div
   class="p-6 md:border-r border-black flex flex-col gap-4 mb-6 md:mb-0 bg-white shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05)]"
   data-analytics-section="contact"
 >
-  <h2
-    class="text-3xl font-newspaper-title mb-1 text-[var(--contact-accent)] underline decoration-black/20 underline-offset-4"
-  >
+  <h2 class="text-3xl font-newspaper-title mb-1 text-[var(--contact-accent)] underline decoration-black/20 underline-offset-4">
     {t("contact.heading")}
   </h2>
 
-  {
-    accessKey && (
-      <form
-        class="flex flex-col gap-2"
-        action="https://api.web3forms.com/submit"
-        method="POST"
-        data-contact-form
-        data-msg-sending={t("contact.form.sending")}
-        data-msg-success={t("contact.form.success")}
-        data-msg-error={t("contact.form.error")}
-        data-msg-rate={t("contact.form.rate")}
-        data-msg-name={t("contact.form.invalidName")}
-        data-msg-email={t("contact.form.invalidEmail")}
-        data-msg-message={t("contact.form.invalidMessage")}
-      >
-        <input type="hidden" name="access_key" value={accessKey} />
-        <input
-          type="hidden"
-          name="subject"
-          value={t("contact.form.subject")}
-        />
-
-        <p class="text-[10px] font-black uppercase text-black/70 tracking-tighter">
-          {t("contact.form.label")}
-        </p>
-
-        {/* Honeypot: off-screen, unfocusable, skipped by screen readers.
-            Bots fill every input they find; people never see it. */}
-        <div class="contact-honeypot" aria-hidden="true">
-          <label>
-            Leave this field empty
-            <input
-              type="text"
-              name="botcheck"
-              tabindex="-1"
-              autocomplete="off"
-              value=""
-            />
-          </label>
-        </div>
-
-        <label class="contact-field">
-          <span class="contact-label">{t("contact.form.name")}</span>
-          <input
-            class="contact-input"
-            type="text"
-            name="name"
-            required
-            maxlength="80"
-            autocomplete="name"
-          />
-        </label>
-
-        <label class="contact-field">
-          <span class="contact-label">{t("contact.form.email")}</span>
-          <input
-            class="contact-input"
-            type="email"
-            name="email"
-            required
-            maxlength="120"
-            autocomplete="email"
-            inputmode="email"
-          />
-        </label>
-
-        <label class="contact-field">
-          <span class="contact-label">{t("contact.form.message")}</span>
-          <textarea
-            class="contact-input"
-            name="message"
-            required
-            minlength="10"
-            maxlength="2000"
-            rows="3"
-          ></textarea>
-        </label>
-
-        <button class="contact-submit" type="submit">
-          {t("contact.form.send")}
-        </button>
-
-        <p
-          class="contact-status"
-          role="status"
-          aria-live="polite"
-          data-contact-status
-        >
-        </p>
-      </form>
-    )
-  }
-
-  <div class="flex flex-col gap-1 border-t border-black/10 pt-3">
-    <span
-      class="block text-[10px] font-black uppercase text-black/70 tracking-tighter"
-    >
-      {t("contact.direct")}
-    </span>
-    <a
-      href="mailto:alexandreirdp@gmail.com"
-      class="newspaper-link font-bold text-base hover:text-[var(--contact-accent)] transition-colors break-all"
-      data-track="contact_click"
-      data-track-channel="email"
-    >
-      alexandreirdp@gmail.com
-    </a>
-  </div>
-
-  <div class="flex flex-col gap-2 border-t border-black/10 pt-3">
-    <span
-      class="block text-[10px] font-black uppercase text-black/70 tracking-tighter mb-1"
-    >
-      {t("contact.network")}
-    </span>
-    <div class="flex flex-col gap-2">
+  <div class="flex flex-col gap-5">
+    <div class="flex flex-col gap-1">
+      <span class="block text-[10px] font-black uppercase text-black/70 tracking-tighter">
+        {t("contact.direct")}
+      </span>
       <a
-        href="https://www.linkedin.com/in/alexandreidelgadillo"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="newspaper-link text-sm font-bold italic flex items-center gap-1 group"
+        href="mailto:alexandreirdp@gmail.com"
+        class="newspaper-link font-bold text-base hover:text-[var(--contact-accent)] transition-colors break-all"
         data-track="contact_click"
-        data-track-channel="linkedin"
+        data-track-channel="email"
       >
-        <span class="text-black/50 group-hover:text-[var(--contact-accent)]" aria-hidden="true"
-          >→</span
-        >
-        LinkedIn/alexandreidelgadillo
+        alexandreirdp@gmail.com
       </a>
-      <a
-        href="https://github.com/ARDP"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="newspaper-link text-sm font-bold italic flex items-center gap-1 group"
-        data-track="contact_click"
-        data-track-channel="github"
-      >
-        <span class="text-black/50 group-hover:text-[var(--contact-accent)]" aria-hidden="true"
-          >→</span
+    </div>
+
+    <div class="flex flex-col gap-2 border-t border-black/10 pt-3">
+      <span class="block text-[10px] font-black uppercase text-black/70 tracking-tighter mb-1">
+        {t("contact.network")}
+      </span>
+      <div class="flex flex-col gap-2">
+        <a
+          href="https://www.linkedin.com/in/alexandreidelgadillo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="newspaper-link text-sm font-bold italic flex items-center gap-1 group"
+          data-track="contact_click"
+          data-track-channel="linkedin"
         >
-        GitHub/ARDP
-      </a>
+          <span
+            class="text-black/50 group-hover:text-[var(--contact-accent)]"
+            aria-hidden="true"
+          >
+            →
+          </span>
+          LinkedIn/alexandreidelgadillo
+        </a>
+        <a
+          href="https://github.com/ARDP"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="newspaper-link text-sm font-bold italic flex items-center gap-1 group"
+          data-track="contact_click"
+          data-track-channel="github"
+        >
+          <span
+            class="text-black/50 group-hover:text-[var(--contact-accent)]"
+            aria-hidden="true"
+          >
+            →
+          </span>
+          GitHub/ARDP
+        </a>
+      </div>
     </div>
   </div>
 </div>
-
-<script>
-  import { trackEvent } from "../../scripts/analytics"
-  import {
-    filledHoneypot,
-    isRateLimited,
-    submittedTooFast,
-    validateDraft,
-    withinWindow,
-    type ContactField,
-  } from "../../scripts/contactForm"
-
-  const STORAGE_KEY = "contact-submits"
-
-  /** localStorage can throw in private modes, so every access is guarded. */
-  function readSubmissions(): number[] {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY)
-      const parsed: unknown = raw ? JSON.parse(raw) : []
-      return Array.isArray(parsed)
-        ? parsed.filter((value): value is number => typeof value === "number")
-        : []
-    } catch {
-      return []
-    }
-  }
-
-  function writeSubmissions(timestamps: number[]) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(timestamps))
-    } catch {
-      // Storage being unavailable must not block the submission.
-    }
-  }
-
-  const form = document.querySelector<HTMLFormElement>("[data-contact-form]")
-
-  if (form) {
-    const startedAt = performance.now()
-    const status = form.querySelector<HTMLElement>("[data-contact-status]")
-    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")
-    const sendLabel = button?.textContent ?? ""
-
-    const copy = {
-      sending: form.dataset.msgSending ?? "",
-      success: form.dataset.msgSuccess ?? "",
-      error: form.dataset.msgError ?? "",
-      rate: form.dataset.msgRate ?? "",
-      name: form.dataset.msgName ?? "",
-      email: form.dataset.msgEmail ?? "",
-      message: form.dataset.msgMessage ?? "",
-    }
-
-    const setStatus = (text: string, tone: "info" | "ok" | "error") => {
-      if (!status) return
-      status.textContent = text
-      status.dataset.tone = tone
-    }
-
-    const field = (name: ContactField) =>
-      form.elements.namedItem(name) as
-        | HTMLInputElement
-        | HTMLTextAreaElement
-        | null
-
-    const clearErrors = () => {
-      for (const element of form.querySelectorAll("[aria-invalid]")) {
-        element.removeAttribute("aria-invalid")
-      }
-    }
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault()
-
-      if (!button || button.disabled) return
-
-      clearErrors()
-
-      const data = new FormData(form)
-      const draft = {
-        name: String(data.get("name") ?? ""),
-        email: String(data.get("email") ?? ""),
-        message: String(data.get("message") ?? ""),
-        honeypot: String(data.get("botcheck") ?? ""),
-        elapsedMs: performance.now() - startedAt,
-      }
-
-      // A filled honeypot is a bot. Pretend it worked and drop it silently:
-      // bots that see a failure just retry with different fields.
-      if (filledHoneypot(draft)) {
-        form.reset()
-        setStatus(copy.success, "ok")
-        return
-      }
-
-      // Too fast to be a person. Show a retry hint instead of fake success so
-      // a real message is never lost on a false positive.
-      if (submittedTooFast(draft)) {
-        setStatus(copy.error, "error")
-        return
-      }
-
-      const previous = readSubmissions()
-      if (isRateLimited(previous, Date.now())) {
-        setStatus(copy.rate, "error")
-        return
-      }
-
-      const invalid = validateDraft(draft)
-      if (invalid) {
-        field(invalid)?.setAttribute("aria-invalid", "true")
-        field(invalid)?.focus()
-        setStatus(copy[invalid], "error")
-        return
-      }
-
-      button.disabled = true
-      button.textContent = copy.sending
-      form.setAttribute("aria-busy", "true")
-      setStatus(copy.sending, "info")
-
-      const controller = new AbortController()
-      const timeout = window.setTimeout(() => controller.abort(), 15000)
-
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            access_key: String(data.get("access_key") ?? ""),
-            subject: String(data.get("subject") ?? ""),
-            from_name: draft.name.trim(),
-            name: draft.name.trim(),
-            email: draft.email.trim(),
-            message: draft.message.trim(),
-          }),
-          signal: controller.signal,
-        })
-
-        const result = (await response.json().catch(() => null)) as {
-          success?: boolean
-        } | null
-
-        if (!response.ok || !result?.success) {
-          throw new Error("Web3Forms rejected the submission")
-        }
-
-        const now = Date.now()
-        writeSubmissions(withinWindow([...previous, now], now))
-
-        form.reset()
-        setStatus(copy.success, "ok")
-        trackEvent("contact_submit", { channel: "form" })
-      } catch {
-        setStatus(copy.error, "error")
-      } finally {
-        window.clearTimeout(timeout)
-        button.disabled = false
-        button.textContent = sendLabel
-        form.removeAttribute("aria-busy")
-      }
-    })
-  }
-</script>

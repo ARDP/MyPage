@@ -22,11 +22,13 @@ const {
 
 <div class:list={["section-heading", className]}>
   <div class="section-heading__main">
-    <span class="section-heading__sticker" aria-hidden="true">{sticker}</span>
+    <span class="section-heading__sticker" aria-hidden="true">
+      {sticker}
+    </span>
     <h2 class="section-heading__title text-3xl font-newspaper-title">
-      {lead}{accent && (
-        <span class="section-heading__amp"> {accent}</span>
-      )}{highlight && (
+      {lead}
+      {accent && <span class="section-heading__amp"> {accent}</span>}
+      {highlight && (
         <span class="section-heading__highlight"> {highlight}</span>
       )}
     </h2>
@@ -41,31 +43,31 @@ const {
         fill="none"
         stroke="currentColor"
         stroke-width="3.5"
-        stroke-linecap="round"></path>
+        stroke-linecap="round"
+      ></path>
     </svg>
   </div>
-  {
-    hint.length > 0 && (
-      <div class="section-heading__aside">
-        <p class="section-heading__hint">
-          {hint.map((line) => (
-            <span class="section-heading__hint-line">{line}</span>
-          ))}
-        </p>
-        <svg
-          class="section-heading__arrow"
-          viewBox="0 0 70 46"
-          aria-hidden="true"
-        >
-          <path
-            d="M4 5c18 2 30 11 37 26m0 0-9-6m9 6 7-8"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"></path>
-        </svg>
-      </div>
-    )
-  }
+  {hint.length > 0 && (
+    <div class="section-heading__aside">
+      <p class="section-heading__hint">
+        {hint.map((line) => (
+          <span class="section-heading__hint-line">{line}</span>
+        ))}
+      </p>
+      <svg
+        class="section-heading__arrow"
+        viewBox="0 0 70 46"
+        aria-hidden="true"
+      >
+        <path
+          d="M4 5c18 2 30 11 37 26m0 0-9-6m9 6 7-8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </div>
+  )}
 </div>

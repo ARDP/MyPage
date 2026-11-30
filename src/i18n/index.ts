@@ -17,7 +17,9 @@ export interface LocaleContext {
 }
 
 export function isLang(value: unknown): value is Lang {
-  return typeof value === "string" && (LOCALES as readonly string[]).includes(value)
+  return (
+    typeof value === "string" && (LOCALES as readonly string[]).includes(value)
+  )
 }
 
 /** "/es/…" is Spanish; everything else falls back to the default edition. */

@@ -89,7 +89,7 @@ export function initAnalytics() {
   initialized = true
 
   const sections = Array.from(
-    document.querySelectorAll<HTMLElement>("[data-analytics-section]")
+    document.querySelectorAll<HTMLElement>("[data-analytics-section]"),
   )
 
   // --- Section dwell ------------------------------------------------------
@@ -195,8 +195,8 @@ export function initAnalytics() {
         : Math.min(
             100,
             Math.round(
-              ((window.scrollY + window.innerHeight) / doc.scrollHeight) * 100
-            )
+              ((window.scrollY + window.innerHeight) / doc.scrollHeight) * 100,
+            ),
           )
 
     for (const milestone of SCROLL_MILESTONES) {
@@ -246,9 +246,9 @@ export function initAnalytics() {
 
       trackEvent(
         name,
-        Object.keys(properties).length > 0 ? properties : undefined
+        Object.keys(properties).length > 0 ? properties : undefined,
       )
     },
-    { capture: true }
+    { capture: true },
   )
 }

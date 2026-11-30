@@ -109,32 +109,72 @@ const tagStyle = (tag: string) => {
     {String(index + 1).padStart(2, "0")}
   </span>
 
-  {
-    variant === "strip" ? (
-      <>
-        <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
-          <h3
-            class:list={[
-              "project-card__title font-newspaper-title shrink-0 accent-text",
-              titleClasses[variant],
-            ]}
-          >
-            {title}
-          </h3>
-          <div class="min-w-0">
-            <p class:list={["font-newspaper-text", textClasses[variant]]}>
-              {description}
-            </p>
-            <span class="project-tags project-tags--tight">
-              {tags.map((tag) => (
-                <span class="project-tag" style={tagStyle(tag)}>
-                  <span>{tag}</span>
-                </span>
-              ))}
-            </span>
-          </div>
+  {variant === "strip" ? (
+    <>
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+        <h3
+          class:list={[
+            "project-card__title font-newspaper-title shrink-0 accent-text",
+            titleClasses[variant],
+          ]}
+        >
+          {title}
+        </h3>
+        <div class="min-w-0">
+          <p class:list={["font-newspaper-text", textClasses[variant]]}>
+            {description}
+          </p>
+          <span class="project-tags project-tags--tight">
+            {tags.map((tag) => (
+              <span class="project-tag" style={tagStyle(tag)}>
+                <span>{tag}</span>
+              </span>
+            ))}
+          </span>
         </div>
-        <span class:list={["project-cta w-fit", buttonClasses[variant]]}>
+      </div>
+      <span class:list={["project-cta w-fit", buttonClasses[variant]]}>
+        <span>{ctaLabel}</span>
+        <svg
+          class="project-cta__arrow"
+          viewBox="0 0 24 16"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M2 8h18M14 2l7 6-7 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </span>
+    </>
+  ) : variant === "feature" ? (
+    <div class="flex-1">
+      <h3
+        class:list={[
+          "project-card__title font-newspaper-title mb-1 accent-text",
+          titleClasses[variant],
+        ]}
+      >
+        {title}
+      </h3>
+      <ProjectScribble />
+      <p class:list={["font-newspaper-text mt-2", textClasses[variant]]}>
+        {description}
+      </p>
+      <span class="project-tags">
+        {tags.map((tag) => (
+          <span class="project-tag" style={tagStyle(tag)}>
+            <span>{tag}</span>
+          </span>
+        ))}
+      </span>
+      <div class="mt-4">
+        <span class:list={["project-cta", buttonClasses[variant]]}>
           <span>{ctaLabel}</span>
           <svg
             class="project-cta__arrow"
@@ -148,12 +188,15 @@ const tagStyle = (tag: string) => {
               stroke="currentColor"
               stroke-width="2.5"
               stroke-linecap="round"
-              stroke-linejoin="round"></path>
+              stroke-linejoin="round"
+            ></path>
           </svg>
         </span>
-      </>
-    ) : variant === "feature" ? (
-      <div class="flex-1">
+      </div>
+    </div>
+  ) : (
+    <>
+      <div class="pb-4">
         <h3
           class:list={[
             "project-card__title font-newspaper-title mb-1 accent-text",
@@ -173,69 +216,27 @@ const tagStyle = (tag: string) => {
             </span>
           ))}
         </span>
-        <div class="mt-4">
-          <span class:list={["project-cta", buttonClasses[variant]]}>
-            <span>{ctaLabel}</span>
-            <svg
-              class="project-cta__arrow"
-              viewBox="0 0 24 16"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                d="M2 8h18M14 2l7 6-7 6"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"></path>
-            </svg>
-          </span>
-        </div>
       </div>
-    ) : (
-      <>
-        <div class="pb-4">
-          <h3
-            class:list={[
-              "project-card__title font-newspaper-title mb-1 accent-text",
-              titleClasses[variant],
-            ]}
+      <div class="mt-auto border-t border-black border-dotted pt-4">
+        <span class:list={["project-cta", buttonClasses[variant]]}>
+          <span>{ctaLabel}</span>
+          <svg
+            class="project-cta__arrow"
+            viewBox="0 0 24 16"
+            aria-hidden="true"
+            focusable="false"
           >
-            {title}
-          </h3>
-          <ProjectScribble />
-          <p class:list={["font-newspaper-text mt-2", textClasses[variant]]}>
-            {description}
-          </p>
-          <span class="project-tags">
-            {tags.map((tag) => (
-              <span class="project-tag" style={tagStyle(tag)}>
-                <span>{tag}</span>
-              </span>
-            ))}
-          </span>
-        </div>
-        <div class="mt-auto border-t border-black border-dotted pt-4">
-          <span class:list={["project-cta", buttonClasses[variant]]}>
-            <span>{ctaLabel}</span>
-            <svg
-              class="project-cta__arrow"
-              viewBox="0 0 24 16"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                d="M2 8h18M14 2l7 6-7 6"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"></path>
-            </svg>
-          </span>
-        </div>
-      </>
-    )
-  }
+            <path
+              d="M2 8h18M14 2l7 6-7 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </div>
+    </>
+  )}
 </Tag>

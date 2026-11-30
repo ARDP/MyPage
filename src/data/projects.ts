@@ -1,9 +1,5 @@
 export type ProjectVariant =
-  | "headline"
-  | "compact"
-  | "tall"
-  | "feature"
-  | "strip"
+  "headline" | "compact" | "tall" | "feature" | "strip"
 
 export interface CaseStudy {
   industry: string

@@ -22,6 +22,11 @@ export default defineConfig({
       },
     }),
   ],
+  // Two stylesheets (core + footer) were both render-blocking. This is a
+  // two-page site, so inlining them removes the critical-path round trip.
+  build: {
+    inlineStylesheets: "always",
+  },
   vite: {
     plugins: [tailwindcss()],
   },

@@ -37,9 +37,7 @@ test("sends a valid message and confirms it", async ({ page }) => {
 
   await form.getByRole("button", { name: "Send" }).click()
 
-  await expect(form.locator("[data-contact-status]")).toHaveText(
-    /Message sent/,
-  )
+  await expect(form.locator("[data-contact-status]")).toHaveText(/Message sent/)
 
   expect(captured.payload).toMatchObject({
     access_key: "test-access-key",
@@ -84,8 +82,6 @@ test("drops a honeypot submission without calling the endpoint", async ({
   await form.getByRole("button", { name: "Send" }).click()
 
   // The bot sees a success message but nothing is sent.
-  await expect(form.locator("[data-contact-status]")).toHaveText(
-    /Message sent/,
-  )
+  await expect(form.locator("[data-contact-status]")).toHaveText(/Message sent/)
   expect(calls).toBe(0)
 })
