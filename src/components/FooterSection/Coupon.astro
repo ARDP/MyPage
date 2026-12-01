@@ -6,11 +6,11 @@ const { t } = useI18n(Astro)
 ---
 
 <div
-  class="coupon-panel p-4 border-black flex flex-col items-center justify-center mb-6 md:mb-0 bg-white min-h-[200px] relative overflow-visible"
+  class="coupon-panel p-4 border-black flex flex-col items-center justify-center mb-6 md:mb-0 min-h-[200px] relative overflow-visible"
   data-analytics-section="coupon"
 >
   <div class="border-2 border-dashed border-black/20 p-4 w-full h-full flex flex-col items-center justify-center relative">
-    <div class="absolute top-[-10px] right-[-10px] bg-[var(--accent)] text-[var(--accent-ink)] text-[9px] font-black px-2 py-1 rotate-12 shadow-[2px_2px_0px_var(--shadow-ink)] z-30 border border-black uppercase tracking-tighter">
+    <div class="absolute top-[-10px] right-[-10px] bg-[var(--accent)] text-[var(--accent-ink)] text-[0.65rem] font-black px-2 py-1 rotate-12 shadow-[2px_2px_0px_var(--shadow-ink)] z-30 border border-black uppercase tracking-tighter">
       {t("coupon.limited")}
     </div>
 
@@ -19,7 +19,7 @@ const { t } = useI18n(Astro)
         {t("coupon.title")}
       </p>
       <div class="my-2 border-t border-[var(--accent-ink)] border-dotted opacity-40"></div>
-      <p class="text-[10px] font-black text-[var(--accent-ink)] uppercase tracking-widest">
+      <p class="text-[0.7rem] font-black text-[var(--accent-ink)] uppercase tracking-widest">
         {t("coupon.session")}
       </p>
     </div>

@@ -1,5 +1,5 @@
 ---
-import ContactRobot from "./ContactRobot.astro"
+import ContactGarden from "./ContactGarden.astro"
 import { useI18n } from "../../i18n"
 
 const { t } = useI18n(Astro)
@@ -20,8 +20,6 @@ const email = "alexandreirdp@gmail.com"
         {t("contact.form.label")}
       </h2>
       <p class="contact-strip__hint">{t("contact.form.hint")}</p>
-
-      <ContactRobot />
     </div>
 
     <form
@@ -33,12 +31,17 @@ const email = "alexandreirdp@gmail.com"
       data-msg-success={t("contact.form.success")}
       data-msg-error={t("contact.form.error")}
       data-msg-rate={t("contact.form.rate")}
+      data-msg-wait={t("contact.form.wait")}
       data-msg-name={t("contact.form.invalidName")}
       data-msg-email={t("contact.form.invalidEmail")}
       data-msg-message={t("contact.form.invalidMessage")}
     >
       <input type="hidden" name="access_key" value={accessKey} />
       <input type="hidden" name="subject" value={t("contact.form.subject")} />
+
+      {/* Text-only by design: there is no file input, and the client script
+          rejects anything that looks like an upload (data URLs, base64 blobs,
+          image/embed tags) before a request can leave the page. */}
 
       {/* Honeypot: off-screen, unfocusable, skipped by screen readers.
             Bots fill every input they find; people never see it. */}
@@ -130,6 +133,8 @@ const email = "alexandreirdp@gmail.com"
         data-contact-status
       ></p>
     </form>
+
+    <ContactGarden />
   </section>
 ) : (
   <section
@@ -141,8 +146,6 @@ const email = "alexandreirdp@gmail.com"
         {t("contact.form.label")}
       </h2>
       <p class="contact-strip__hint">{t("contact.form.hint")}</p>
-
-      <ContactRobot />
     </div>
 
     <div class="contact-fallback">
@@ -200,6 +203,8 @@ const email = "alexandreirdp@gmail.com"
         <circle cx="38" cy="92" r="12" opacity=".55"></circle>
       </svg>
     </div>
+
+    <ContactGarden />
   </section>
 )}
 
@@ -208,6 +213,9 @@ const email = "alexandreirdp@gmail.com"
   import {
     filledHoneypot,
     isRateLimited,
+    isTooSoon,
+    sanitizeDraft,
+    sanitizeSingleLine,
     submittedTooFast,
     validateDraft,
     withinWindow,
@@ -216,20 +224,28 @@ const email = "alexandreirdp@gmail.com"
 
   const STORAGE_KEY = "contact-submits"
 
-  /** localStorage can throw in private modes, so every access is guarded. */
+  /**
+   * localStorage can throw in private modes, so every access is guarded. The
+   * in-memory copy still enforces the cooldown and hourly cap for the current
+   * page even when storage is unavailable.
+   */
+  let sessionSubmissions: number[] = []
+
   function readSubmissions(): number[] {
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
       const parsed: unknown = raw ? JSON.parse(raw) : []
-      return Array.isArray(parsed)
+      const stored = Array.isArray(parsed)
         ? parsed.filter((value): value is number => typeof value === "number")
         : []
+      return Array.from(new Set([...stored, ...sessionSubmissions]))
     } catch {
-      return []
+      return [...sessionSubmissions]
     }
   }
 
   function writeSubmissions(timestamps: number[]) {
+    sessionSubmissions = timestamps
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(timestamps))
     } catch {
@@ -245,12 +261,16 @@ const email = "alexandreirdp@gmail.com"
     const button = form.querySelector<HTMLButtonElement>("button[type=submit]")
     const label = form.querySelector<HTMLElement>("[data-contact-label]")
     const sendLabel = label?.textContent ?? ""
+    // Belt and braces with the disabled button: a second submit event must not
+    // start a second request while the first one is still on the wire.
+    let sending = false
 
     const copy = {
       sending: form.dataset.msgSending ?? "",
       success: form.dataset.msgSuccess ?? "",
       error: form.dataset.msgError ?? "",
       rate: form.dataset.msgRate ?? "",
+      wait: form.dataset.msgWait ?? "",
       name: form.dataset.msgName ?? "",
       email: form.dataset.msgEmail ?? "",
       message: form.dataset.msgMessage ?? "",
@@ -275,11 +295,22 @@ const email = "alexandreirdp@gmail.com"
     form.addEventListener("submit", async (event) => {
       event.preventDefault()
 
-      if (!button || button.disabled) return
+      if (!button || button.disabled || sending) return
 
       clearErrors()
 
       const data = new FormData(form)
+
+      // There is no file input, so any File object means something injected
+      // one. Drop it before the payload is built.
+      const hasFile = Array.from(data.values()).some(
+        (value) => typeof value !== "string",
+      )
+      if (hasFile) {
+        setStatus(copy.error, "error")
+        return
+      }
+
       const draft = {
         name: String(data.get("name") ?? ""),
         email: String(data.get("email") ?? ""),
@@ -304,8 +335,17 @@ const email = "alexandreirdp@gmail.com"
       }
 
       const previous = readSubmissions()
-      if (isRateLimited(previous, Date.now())) {
+      const now = Date.now()
+
+      if (isRateLimited(previous, now)) {
         setStatus(copy.rate, "error")
+        return
+      }
+
+      // A successful send starts a short cooldown, so holding Enter or
+      // double-clicking cannot turn the hourly quota into a burst.
+      if (isTooSoon(previous, now)) {
+        setStatus(copy.wait, "error")
         return
       }
 
@@ -317,6 +357,11 @@ const email = "alexandreirdp@gmail.com"
         return
       }
 
+      // Validate the raw draft, then send only the cleaned values. Control
+      // characters, invisible unicode, markup, and upload attempts are gone.
+      const clean = sanitizeDraft(draft)
+
+      sending = true
       button.disabled = true
       if (label) label.textContent = copy.sending
       form.setAttribute("aria-busy", "true")
@@ -334,11 +379,11 @@ const email = "alexandreirdp@gmail.com"
           },
           body: JSON.stringify({
             access_key: String(data.get("access_key") ?? ""),
-            subject: String(data.get("subject") ?? ""),
-            from_name: draft.name.trim(),
-            name: draft.name.trim(),
-            email: draft.email.trim(),
-            message: draft.message.trim(),
+            subject: sanitizeSingleLine(String(data.get("subject") ?? "")),
+            from_name: clean.name,
+            name: clean.name,
+            email: clean.email,
+            message: clean.message,
           }),
           signal: controller.signal,
         })
@@ -351,8 +396,8 @@ const email = "alexandreirdp@gmail.com"
           throw new Error("Web3Forms rejected the submission")
         }
 
-        const now = Date.now()
-        writeSubmissions(withinWindow([...previous, now], now))
+        const sentAt = Date.now()
+        writeSubmissions(withinWindow([...previous, sentAt], sentAt))
 
         form.reset()
         setStatus(copy.success, "ok")
@@ -361,6 +406,7 @@ const email = "alexandreirdp@gmail.com"
         setStatus(copy.error, "error")
       } finally {
         window.clearTimeout(timeout)
+        sending = false
         button.disabled = false
         if (label) label.textContent = sendLabel
         form.removeAttribute("aria-busy")

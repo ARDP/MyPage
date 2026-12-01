@@ -27,11 +27,13 @@
   z-index: 2;
   padding: 3px 8px;
   background: var(--sticker-bg, var(--accent-soft));
-  color: var(--ink-strong);
+  /* Fixed dark ink, never the themed --ink-strong: these stickers sit on pale
+     pastel paper in both editions, so cream lettering would vanish. */
+  color: #14100b;
   border: 2px solid var(--rule);
   box-shadow: 2px 2px 0 var(--shadow-ink);
   font-family: "Roboto Slab", serif;
-  font-size: 9px;
+  font-size: 0.65rem;
   font-weight: 900;
   letter-spacing: 0.16em;
   line-height: 1.1;
@@ -85,7 +87,7 @@
   margin: 0;
   color: var(--ink-muted);
   font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   line-height: 1.2;
   text-align: right;
   transform: rotate(-2deg);

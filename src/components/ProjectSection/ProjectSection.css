@@ -16,6 +16,9 @@
   --shadow-ink: #111111;
   --tape: #9beeff;
   --tape-rot: -7deg;
+  /* The stock is always a light print, so the wash stays paper-colored even in
+     the night edition. */
+  --project-paper: #fffdf5;
   color: #111111;
   background: transparent;
   transform: translateY(0);
@@ -70,7 +73,14 @@
 }
 
 .project-panel polygon {
+  /* A quarter of the fill is paper, so each swatch keeps its hue but reads as
+     printed stock rather than a highlighter block. */
   fill: var(--panel-bg, #ffffff);
+  fill: color-mix(
+    in srgb,
+    var(--panel-bg, #ffffff) 76%,
+    var(--project-paper) 24%
+  );
   stroke: #111111;
   stroke-width: 3;
   vector-effect: non-scaling-stroke;
@@ -88,16 +98,16 @@
 .project-panel-dots {
   background-image: radial-gradient(#111111 1.1px, transparent 1.3px);
   background-size: 8px 8px;
-  opacity: 0.16;
+  opacity: 0.11;
 }
 
 .project-panel-rays {
   background: repeating-conic-gradient(
     from -24deg at 100% 0%,
     transparent 0 8deg,
-    rgba(17, 17, 17, 0.06) 8deg 9.5deg
+    rgba(17, 17, 17, 0.045) 8deg 9.5deg
   );
-  opacity: 0.75;
+  opacity: 0.7;
 }
 
 .project-card:hover .project-panel,
@@ -377,6 +387,14 @@
   }
 }
 
+/* On the widest spread the wall runs four cases across and the eight case
+   files close themselves out, so the "next" panel steps off the page. */
+@media (min-width: 1280px) {
+  .project-grid:not(.project-grid--mobile) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* The closing panel fills the last square, like the end page of a story. */
 .project-end {
   position: relative;
@@ -417,6 +435,24 @@
   pointer-events: none;
 }
 
+/* A Cheshire grin keeps watch over the closing page. */
+.project-end__cat {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.1rem;
+  width: 64%;
+  max-width: 190px;
+  height: auto;
+  opacity: 0.34;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.project-end:hover .project-end__cat,
+.project-end:focus-visible .project-end__cat {
+  opacity: 0.52;
+}
+
 .project-end:hover,
 .project-end:focus-visible {
   z-index: 6;
@@ -434,7 +470,7 @@
   position: relative;
   z-index: 1;
   font-family: "Roboto Slab", serif;
-  font-size: 9px;
+  font-size: 0.65rem;
   font-weight: 900;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -454,7 +490,7 @@
   z-index: 1;
   margin-bottom: 0.4rem;
   font-family: "Roboto", sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   line-height: 1.45;
   color: rgba(255, 253, 245, 0.8);
 }
@@ -468,6 +504,13 @@
 @media (min-width: 1024px) {
   .project-end {
     display: flex;
+  }
+}
+
+/* Four-up wall: the eight case files close the spread on their own. */
+@media (min-width: 1280px) {
+  .project-end {
+    display: none;
   }
 }
 
@@ -529,7 +572,7 @@ html.dark .project-end::before {
   display: inline-flex;
   align-items: center;
   font-family: "Roboto Slab", serif;
-  font-size: 9px;
+  font-size: 0.65rem;
   font-weight: 900;
   line-height: 1.2;
   letter-spacing: 0.06em;
@@ -570,7 +613,7 @@ html.dark .project-end::before {
 }
 
 .project-tags--modal .project-tag {
-  font-size: 10px;
+  font-size: 0.7rem;
   padding: 4px 8px;
 }
 
@@ -651,7 +694,7 @@ body.case-modal-open {
 
 .case-modal__stamp {
   font-family: "Roboto Slab", serif;
-  font-size: 9px;
+  font-size: 0.65rem;
   font-weight: 900;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -659,7 +702,7 @@ body.case-modal-open {
 
 .case-modal__close {
   font-family: "Roboto Slab", serif;
-  font-size: 10px;
+  font-size: 0.7rem;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -693,7 +736,7 @@ body.case-modal-open {
   margin: 0;
   padding: 2rem 0;
   font-family: "Roboto Slab", serif;
-  font-size: 10px;
+  font-size: 0.7rem;
   font-weight: 900;
   letter-spacing: 0.16em;
   text-align: center;
@@ -712,7 +755,7 @@ body.case-modal-open {
   background: #111;
   color: #fff;
   font-family: "Roboto Slab", serif;
-  font-size: 9px;
+  font-size: 0.65rem;
   font-weight: 900;
   line-height: 1;
   letter-spacing: 0.16em;
@@ -765,6 +808,13 @@ body.case-modal-open {
   object-fit: cover;
 }
 
+/* Some product shots are worth showing whole instead of cropping to the
+   wide banner ratio. */
+.case-panel__media--natural img {
+  aspect-ratio: auto;
+  height: auto;
+}
+
 .case-panel__media[hidden] {
   display: none;
 }
@@ -776,7 +826,7 @@ body.case-modal-open {
 }
 
 .case-panel__stat span {
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -789,7 +839,7 @@ body.case-modal-open {
 .case-section h3 {
   margin: 0 0 0.55rem;
   padding-bottom: 0.3rem;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   letter-spacing: 0.18em;
   border-bottom: 2px solid var(--rule);
 }
@@ -797,7 +847,7 @@ body.case-modal-open {
 .case-section p {
   margin: 0;
   font-family: "Roboto", sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.92rem;
   line-height: 1.6;
 }
 
@@ -813,7 +863,7 @@ body.case-modal-open {
   position: relative;
   padding-left: 1rem;
   font-family: "Roboto", sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.92rem;
   line-height: 1.5;
 }
 
@@ -840,7 +890,7 @@ body.case-modal-open {
 .case-panel__link,
 .case-panel__back {
   font-family: "Roboto Slab", serif;
-  font-size: 10px;
+  font-size: 0.7rem;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;

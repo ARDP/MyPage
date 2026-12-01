@@ -1,0 +1,154 @@
+---
+import WoodsLeafSpray from "./WoodsLeafSpray.astro"
+import WoodsMushrooms from "./WoodsMushrooms.astro"
+---
+
+<g>
+  <!-- trunk silhouette: narrow enough to leave the masthead room -->
+  <path
+    class="woods-ink woods-trunk woods-fill--bark"
+    d="M -46 916 L 112 916 C 104 878 88 852 92 816 C 96 780 112 754 100 716 C 88 678 66 662 74 622 C 82 582 98 560 88 518 C 78 476 56 460 64 418 C 72 376 92 354 82 312 C 72 270 48 252 58 210 C 68 168 86 146 74 104 C 62 62 40 42 46 -26 L -46 -26 Z"
+  />
+
+  <!-- a darker wash along the inner edge gives the trunk some roundness -->
+  <path
+    class="woods-trunk-shade"
+    d="M 74 -26 C 84 60 96 120 88 200 C 80 280 96 330 86 410 C 76 490 94 540 84 620 C 74 700 96 760 92 830 C 90 870 100 900 112 916 L 84 916 C 72 870 66 830 68 780 C 70 720 56 680 62 620 C 68 560 50 520 54 460 C 58 400 72 360 66 300 C 60 240 40 200 44 140 C 48 80 34 30 28 -26 Z"
+  />
+
+  <!-- bark grain -->
+  <g class="woods-grain">
+    <path d="M 28 900 C 47 838 38 798 52 748 C 64 702 50 662 60 614" />
+    <path d="M 66 908 C 78 856 68 814 80 772 C 90 738 80 702 88 664" />
+    <path d="M 16 654 C 34 610 22 566 36 524 C 46 490 34 452 42 414" />
+    <path d="M 88 606 C 96 566 86 534 94 500" />
+    <path d="M 12 398 C 28 356 20 318 30 280 C 40 242 30 208 38 174" />
+    <path d="M 20 176 C 38 136 30 100 42 66 C 50 42 44 16 52 -6" />
+    <path d="M 82 352 C 88 324 82 304 88 280" />
+    <path d="M 46 760 C 58 742 58 720 52 700" />
+  </g>
+  <g class="woods-hatch">
+    <path d="M 8 880 l 22 -24 M 18 894 l 24 -27 M 48 900 l 20 -25 M 66 890 l 18 -24" />
+    <path d="M 16 760 l 20 -23 M 26 774 l 22 -25 M 72 748 l 16 -22 M 84 762 l 18 -23" />
+    <path d="M 18 540 l 18 -22 M 30 556 l 20 -23 M 76 522 l 15 -20 M 86 538 l 17 -21" />
+    <path d="M 20 330 l 17 -21 M 32 344 l 19 -22 M 72 268 l 14 -19" />
+  </g>
+  <!-- knots in the bark -->
+  <g class="woods-knot">
+    <ellipse cx="38" cy="676" rx="9" ry="15" />
+    <ellipse cx="38" cy="676" rx="4" ry="8" />
+    <ellipse cx="60" cy="286" rx="7" ry="12" />
+    <ellipse cx="60" cy="286" rx="3" ry="6" />
+  </g>
+
+  <!-- roots -->
+  <path
+    class="woods-ink woods-stroke--branch"
+    d="M 96 902 C 132 892 158 902 188 918 M 40 908 C 18 920 -4 922 -30 914 M 70 906 C 58 920 44 930 24 936"
+  />
+
+  <!-- branches -->
+  <path
+    class="woods-ink woods-stroke--branch"
+    d="M 82 562 C 128 558 156 530 180 494 C 200 464 232 448 260 454"
+  />
+  <path
+    class="woods-ink woods-stroke--twig"
+    d="M 180 494 C 196 510 214 524 234 522 C 250 520 256 504 246 494 C 238 486 224 490 224 502 C 224 514 238 518 248 510"
+  />
+  <path
+    class="woods-ink woods-stroke--twig"
+    d="M 222 476 C 228 454 226 436 240 420 M 240 454 C 252 446 264 444 274 450"
+  />
+  <WoodsLeafSpray transform="translate(260 454) rotate(18) scale(1.1)" />
+  <WoodsLeafSpray transform="translate(240 420) rotate(-28) scale(0.9)" />
+  <WoodsLeafSpray transform="translate(274 450) rotate(48) scale(0.76)" />
+
+  <path
+    class="woods-ink woods-stroke--branch"
+    d="M 78 352 C 116 336 140 306 164 272 C 180 248 206 240 224 252"
+  />
+  <path
+    class="woods-ink woods-stroke--twig"
+    d="M 164 272 C 174 252 172 232 184 214"
+  />
+  <path
+    class="woods-ink woods-stroke--twig"
+    d="M 200 246 C 214 232 230 230 240 240 C 248 248 244 260 234 260 C 226 260 224 250 232 246"
+  />
+  <WoodsLeafSpray transform="translate(224 252) rotate(-14) scale(1.02)" />
+  <WoodsLeafSpray transform="translate(184 214) rotate(32) scale(0.86)" />
+  <WoodsLeafSpray transform="translate(120 330) rotate(-64) scale(0.72)" />
+
+  <path
+    class="woods-ink woods-stroke--branch"
+    d="M 72 180 C 110 166 138 142 168 112 C 186 96 212 96 230 110"
+  />
+  <WoodsLeafSpray transform="translate(230 110) rotate(24) scale(1.04)" />
+
+  <!-- hanging vine from the upper branch -->
+  <path
+    class="woods-ink woods-stroke--twig"
+    d="M 204 96 C 214 118 206 142 214 164 C 220 182 214 198 204 210"
+  />
+  <WoodsLeafSpray transform="translate(214 164) rotate(42) scale(0.6)" />
+  <WoodsLeafSpray transform="translate(206 200) rotate(-22) scale(0.56)" />
+
+  <path
+    class="woods-ink woods-stroke--branch"
+    d="M 98 748 C 138 742 164 718 186 690 C 202 670 226 664 244 678"
+  />
+  <path
+    class="woods-ink woods-stroke--twig"
+    d="M 186 690 C 194 668 192 650 204 634 M 204 634 C 214 628 226 630 234 638"
+  />
+  <path
+    class="woods-ink woods-stroke--twig"
+    d="M 226 672 C 238 660 252 658 260 668 C 266 676 260 686 250 684"
+  />
+  <WoodsLeafSpray transform="translate(244 678) rotate(-34) scale(0.94)" />
+  <WoodsLeafSpray transform="translate(234 638) rotate(40) scale(0.9)" />
+  <WoodsLeafSpray transform="translate(146 734) rotate(70) scale(0.72)" />
+
+  <path
+    class="woods-ink woods-stroke--branch"
+    d="M 56 34 C 102 14 150 26 198 12 C 236 2 266 16 290 4"
+  />
+  <WoodsLeafSpray transform="translate(290 4) rotate(12) scale(0.82)" />
+
+  <!-- a few drifting leaves -->
+  <path
+    class="woods-leaf woods-leaf--blue"
+    d="M 0 0 C 9 2 15 11 13 23 C 5 20 0 11 0 0 Z"
+    transform="translate(296 330) rotate(-20) scale(0.9)"
+  />
+  <path
+    class="woods-leaf woods-leaf--sage"
+    d="M 0 0 C 9 2 15 11 13 23 C 5 20 0 11 0 0 Z"
+    transform="translate(262 612) rotate(64) scale(0.8)"
+  />
+  <path
+    class="woods-leaf woods-leaf--ochre"
+    d="M 0 0 C 9 2 15 11 13 23 C 5 20 0 11 0 0 Z"
+    transform="translate(196 120) rotate(-52) scale(0.72)"
+  />
+  <path
+    class="woods-leaf woods-leaf--blue"
+    d="M 0 0 C 9 2 15 11 13 23 C 5 20 0 11 0 0 Z"
+    transform="translate(220 790) rotate(28) scale(0.66)"
+  />
+
+  <!-- shelf fungus on the trunk -->
+  <g class="woods-shelf">
+    <path
+      class="woods-ink woods-fill--cream"
+      d="M 92 596 C 78 596 68 604 66 612 C 76 616 88 614 94 610 Z"
+    />
+    <path
+      class="woods-ink woods-fill--ochre"
+      d="M 92 640 C 82 640 74 646 72 652 C 80 655 88 654 94 650 Z"
+    />
+  </g>
+
+  <WoodsMushrooms transform="translate(104 864)" />
+</g>

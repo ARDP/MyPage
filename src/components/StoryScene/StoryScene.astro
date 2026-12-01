@@ -1,0 +1,274 @@
+---
+import "./StoryScene.css"
+
+type Scene = "room" | "sea" | "night" | "castle"
+
+interface Props {
+  scene: Scene
+}
+
+const { scene } = Astro.props
+---
+
+<div class:list={["scene-art", `scene-art--${scene}`]} aria-hidden="true">
+  {scene === "room" && (
+    <>
+      <span class="scene-room__light" />
+      <svg
+        class="scene-room__arches"
+        viewBox="0 0 1200 700"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path
+          class="scene-ink scene-ink--faint"
+          d="M 74 700 V 300 C 74 190 174 118 304 118 C 434 118 534 190 534 300 V 700"
+        />
+        <path
+          class="scene-ink scene-ink--faint"
+          d="M 666 700 V 300 C 666 190 766 118 896 118 C 1026 118 1126 190 1126 300 V 700"
+        />
+        <path class="scene-ink scene-ink--faint" d="M 0 646 H 1200" />
+        <path
+          class="scene-ink scene-ink--faint"
+          d="M 74 646 V 700 M 534 646 V 700 M 666 646 V 700 M 1126 646 V 700"
+        />
+      </svg>
+      <span class="scene-room__floor" />
+      <svg class="scene-key" viewBox="0 0 220 104" focusable="false">
+        <circle class="scene-ink" cx="42" cy="52" r="27" />
+        <circle class="scene-ink scene-ink--thin" cx="42" cy="52" r="11" />
+        <path class="scene-ink" d="M 69 52 H 204" />
+        <path
+          class="scene-ink"
+          d="M 164 52 v 21 h 13 v -15 h 9 v 15 h 13 v -21"
+        />
+        <path class="scene-ink scene-ink--thin" d="M 94 52 v -7 h 12" />
+      </svg>
+      <svg class="scene-bottle" viewBox="0 0 120 220" focusable="false">
+        <path
+          class="scene-ink"
+          d="M 44 36 h 32 v 28 c 0 12 15 17 15 36 v 94 c 0 14 -12 20 -31 20 s -31 -6 -31 -20 v -94 c 0 -19 15 -24 15 -36 Z"
+        />
+        <path class="scene-ink scene-ink--thin" d="M 46 24 h 28 v 12 h -28 Z" />
+        <rect
+          class="scene-ink scene-ink--thin"
+          x="33"
+          y="130"
+          width="54"
+          height="36"
+          rx="2"
+        />
+        <path
+          class="scene-ink scene-ink--thin"
+          d="M 42 143 h 36 M 42 153 h 25"
+        />
+      </svg>
+    </>
+  )}
+
+  {scene === "sea" && (
+    <>
+      <span class="scene-sea__sun" />
+      <svg
+        class="scene-sea__waves"
+        viewBox="0 0 1200 700"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path
+          class="scene-fill scene-fill--sea-deep"
+          d="M 0 452 C 130 430 214 470 344 450 C 474 430 566 466 700 448 C 834 430 926 468 1056 448 C 1130 437 1170 442 1200 448 V 700 H 0 Z"
+        />
+        <path
+          class="scene-fill scene-fill--sea-mid"
+          d="M 0 528 C 140 506 230 544 368 524 C 506 504 600 540 738 522 C 876 504 968 542 1104 522 C 1146 516 1178 518 1200 522 V 700 H 0 Z"
+        />
+        <path
+          class="scene-ink scene-ink--wave"
+          d="M 0 400 C 130 378 210 416 340 398 C 470 380 562 414 696 398 C 830 382 922 416 1052 398 C 1126 388 1170 392 1200 396"
+        />
+        <path
+          class="scene-ink scene-ink--wave"
+          d="M 0 472 C 140 452 228 486 364 470 C 500 454 596 486 732 470 C 868 454 960 486 1096 470 C 1144 464 1178 466 1200 468"
+        />
+        <path
+          class="scene-ink scene-ink--wave"
+          d="M 0 548 C 146 528 236 560 372 546 C 508 532 604 562 740 548 C 876 534 968 562 1104 548 C 1150 542 1180 544 1200 546"
+        />
+        <g class="scene-sea__boat" transform="translate(902 320)">
+          <path class="scene-ink" d="M -42 22 L 42 22 L 12 44 L -22 44 Z" />
+          <path class="scene-ink" d="M 0 22 L 0 -22 L 30 22 Z" />
+          <path
+            class="scene-ink scene-ink--thin"
+            d="M 0 22 L 0 -10 L -26 22 Z"
+          />
+        </g>
+        <path
+          class="scene-ink scene-ink--faint"
+          d="M 160 246 c 12 -7 24 -7 36 0 M 176 260 c 10 -6 20 -6 30 0"
+        />
+      </svg>
+      <span class="scene-sea__horizon" />
+    </>
+  )}
+
+  {scene === "night" && (
+    <>
+      <span class="scene-night__glow" />
+      <svg
+        class="scene-night__trees"
+        viewBox="0 0 1200 760"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path
+          class="scene-fill scene-fill--night-tree"
+          d="M 0 760 V 0 H 96 C 78 64 104 118 88 176 C 72 234 102 282 84 338 C 66 394 98 440 80 496 C 62 552 94 598 76 654 C 66 688 44 712 0 748 Z"
+        />
+        <path
+          class="scene-fill scene-fill--night-tree"
+          d="M 1200 760 V 0 H 1104 C 1122 64 1096 118 1112 176 C 1128 234 1098 282 1116 338 C 1134 394 1102 440 1120 496 C 1138 552 1106 598 1124 654 C 1134 688 1156 712 1200 748 Z"
+        />
+        <path
+          class="scene-ink scene-ink--thin scene-ink--faint"
+          d="M 96 176 C 142 158 176 128 206 90 M 84 338 C 128 322 160 292 190 256 M 80 496 C 124 480 156 452 186 416 M 1116 338 C 1072 322 1040 292 1010 256 M 1120 496 C 1076 480 1044 452 1014 416"
+        />
+        <path
+          class="scene-ink scene-ink--faint"
+          d="M 246 0 C 252 54 238 96 250 142 C 260 182 248 214 236 246"
+        />
+        <path
+          class="scene-ink scene-ink--faint"
+          d="M 952 0 C 946 54 960 96 948 142 C 938 182 950 214 962 246"
+        />
+      </svg>
+      <svg class="scene-cat" viewBox="0 0 260 190" focusable="false">
+        <path class="scene-cat__grin" d="M 40 112 C 88 158 172 158 220 112" />
+        <path
+          class="scene-cat__teeth"
+          d="M 72 132 v 11 M 90 140 v 12 M 108 146 v 13 M 130 148 v 13 M 152 146 v 13 M 170 140 v 12 M 188 132 v 11"
+        />
+        <path
+          class="scene-cat__eye"
+          d="M 56 66 C 70 46 102 46 116 66 C 102 86 70 86 56 66 Z"
+        />
+        <path
+          class="scene-cat__eye"
+          d="M 144 66 C 158 46 190 46 204 66 C 190 86 158 86 144 66 Z"
+        />
+        <ellipse class="scene-cat__pupil" cx="86" cy="66" rx="4.5" ry="14" />
+        <ellipse class="scene-cat__pupil" cx="174" cy="66" rx="4.5" ry="14" />
+      </svg>
+      <span class="scene-night__stars" />
+    </>
+  )}
+
+  {scene === "castle" && (
+    <>
+      <span class="scene-castle__glow" />
+      <svg
+        class="scene-castle__wall"
+        viewBox="0 0 1200 420"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path
+          class="scene-fill scene-fill--castle"
+          d="M 22 420 V 138 h 16 v -20 h 16 v 20 h 16 v -20 h 16 v 20 h 16 v -20 h 16 v 20 h 16 v 282 Z"
+        />
+        <path
+          class="scene-ink scene-ink--faint"
+          d="M 22 138 L 78 46 L 134 138 M 78 46 v -18"
+        />
+        <path
+          class="scene-fill scene-fill--castle"
+          d="M 1066 420 V 138 h 16 v -20 h 16 v 20 h 16 v -20 h 16 v 20 h 16 v -20 h 16 v 20 h 16 v 282 Z"
+        />
+        <path
+          class="scene-ink scene-ink--faint"
+          d="M 1066 138 L 1122 46 L 1178 138 M 1122 46 v -18"
+        />
+        <path
+          class="scene-ink scene-ink--faint"
+          d="M 474 420 V 268 C 474 184 536 142 600 142 C 664 142 726 184 726 268 V 420"
+        />
+        <path
+          class="scene-ink scene-ink--faint"
+          d="M 506 420 V 276 C 506 212 550 178 600 178 C 650 178 694 212 694 276 V 420"
+        />
+        <path class="scene-ink scene-ink--faint" d="M 0 420 H 1200" />
+      </svg>
+      <svg class="scene-crown" viewBox="0 0 220 130" focusable="false">
+        <path
+          class="scene-ink"
+          d="M 22 100 L 16 36 L 62 68 L 110 18 L 158 68 L 204 36 L 198 100 Z"
+        />
+        <path class="scene-ink scene-ink--thin" d="M 34 114 H 186" />
+        <circle class="scene-crown__jewel" cx="110" cy="82" r="8" />
+        <circle class="scene-crown__jewel" cx="66" cy="86" r="5" />
+        <circle class="scene-crown__jewel" cx="154" cy="86" r="5" />
+      </svg>
+      <svg
+        class="scene-rose scene-rose--a"
+        viewBox="0 0 100 100"
+        focusable="false"
+      >
+        <path
+          class="scene-ink scene-ink--thin"
+          d="M 50 16 C 68 16 82 30 82 48 C 82 66 68 80 50 80 C 32 80 18 66 18 48 C 18 30 32 16 50 16 Z"
+        />
+        <path
+          class="scene-ink scene-ink--thin"
+          d="M 50 28 C 61 28 70 37 70 48 C 70 59 61 68 50 68 C 39 68 30 59 30 48 C 30 37 39 28 50 28 Z"
+        />
+        <path
+          class="scene-ink scene-ink--thin"
+          d="M 50 40 C 55 40 59 44 59 48 C 59 52 55 56 50 56 C 45 56 41 52 41 48 C 41 44 45 40 50 40 Z"
+        />
+        <path class="scene-ink scene-ink--thin" d="M 50 80 V 96" />
+      </svg>
+      <svg
+        class="scene-rose scene-rose--b"
+        viewBox="0 0 100 100"
+        focusable="false"
+      >
+        <path
+          class="scene-ink scene-ink--thin"
+          d="M 50 16 C 68 16 82 30 82 48 C 82 66 68 80 50 80 C 32 80 18 66 18 48 C 18 30 32 16 50 16 Z"
+        />
+        <path
+          class="scene-ink scene-ink--thin"
+          d="M 50 28 C 61 28 70 37 70 48 C 70 59 61 68 50 68 C 39 68 30 59 30 48 C 30 37 39 28 50 28 Z"
+        />
+        <path
+          class="scene-ink scene-ink--thin"
+          d="M 50 40 C 55 40 59 44 59 48 C 59 52 55 56 50 56 C 45 56 41 52 41 48 C 41 44 45 40 50 40 Z"
+        />
+        <path class="scene-ink scene-ink--thin" d="M 50 80 V 96" />
+      </svg>
+      <svg
+        class="scene-heart scene-heart--a"
+        viewBox="0 0 60 60"
+        focusable="false"
+      >
+        <path
+          class="scene-ink scene-ink--thin"
+          d="M 30 52 C 6 36 2 22 10 14 C 18 6 28 10 30 18 C 32 10 42 6 50 14 C 58 22 54 36 30 52 Z"
+        />
+      </svg>
+      <svg
+        class="scene-heart scene-heart--b"
+        viewBox="0 0 60 60"
+        focusable="false"
+      >
+        <path
+          class="scene-ink scene-ink--thin"
+          d="M 30 52 C 6 36 2 22 10 14 C 18 6 28 10 30 18 C 32 10 42 6 50 14 C 58 22 54 36 30 52 Z"
+        />
+      </svg>
+      <span class="scene-castle__battlement" />
+      <span class="scene-castle__floor" />
+    </>
+  )}
+</div>

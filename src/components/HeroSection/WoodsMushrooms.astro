@@ -1,0 +1,70 @@
+---
+interface Props {
+  transform?: string
+}
+
+const { transform } = Astro.props
+---
+
+<g transform={transform}>
+  <g transform="translate(4 0)">
+    <path
+      class="woods-ink woods-fill--cream"
+      d="M -4 -2 C -7 12 -8 26 -4 42 L 13 42 C 11 28 9 12 11 -2 Z"
+    />
+    <path
+      class="woods-ink woods-gill"
+      d="M -2 2 C 0 8 1 16 1 24 M 5 2 C 5 9 5 16 4 24 M 10 1 C 9 8 9 15 9 24"
+    />
+    <path
+      class="woods-ink woods-fill--coral"
+      d="M -33 0 C -31 -21 -12 -33 8 -33 C 29 -33 45 -20 47 0 C 34 7 -19 7 -33 0 Z"
+    />
+    <g class="woods-spot">
+      <ellipse
+        cx="-15"
+        cy="-16"
+        rx="5"
+        ry="6"
+        transform="rotate(-24 -15 -16)"
+      />
+      <ellipse cx="6" cy="-23" rx="4.6" ry="5.4" />
+      <ellipse cx="24" cy="-14" rx="4.2" ry="5" transform="rotate(24 24 -14)" />
+    </g>
+  </g>
+
+  <g transform="translate(58 27) scale(0.66)">
+    <path
+      class="woods-ink woods-fill--cream"
+      d="M -3 0 C -6 10 -6 20 -3 31 L 10 31 C 8 20 7 10 9 0 Z"
+    />
+    <path
+      class="woods-ink woods-fill--lilac"
+      d="M -25 1 C -23 -14 -9 -24 6 -24 C 21 -24 33 -13 34 1 C 24 6 -14 6 -25 1 Z"
+    />
+    <g class="woods-spot">
+      <ellipse cx="-9" cy="-11" rx="3.4" ry="4" />
+      <ellipse cx="8" cy="-15" rx="3" ry="3.6" />
+    </g>
+  </g>
+
+  <g transform="translate(-48 32) scale(0.46)">
+    <path
+      class="woods-ink woods-fill--cream"
+      d="M -3 0 C -5 10 -5 20 -2 31 L 9 31 C 7 19 6 10 8 0 Z"
+    />
+    <path
+      class="woods-ink woods-fill--ochre"
+      d="M -24 1 C -22 -13 -8 -23 6 -23 C 19 -23 31 -12 32 1 C 22 6 -13 6 -24 1 Z"
+    />
+  </g>
+
+  <path
+    class="woods-ink woods-stroke--grass"
+    d="M -84 44 C -74 28 -70 18 -66 4 M -72 45 C -66 30 -62 22 -58 12 M -60 45 C -54 34 -51 28 -46 22 M 58 47 C 64 36 67 30 73 24 M 70 47 C 78 38 82 32 88 30"
+  />
+  <path
+    class="woods-ink woods-stroke--fern"
+    d="M 30 44 C 37 31 40 18 38 4 M 38 26 C 44 22 50 20 56 20 M 37 17 C 43 13 48 11 54 10 M 37 33 C 32 30 27 29 22 29"
+  />
+</g>

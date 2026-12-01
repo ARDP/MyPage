@@ -1,7 +1,7 @@
 ---
 import SectionHeading from "../SectionHeading/SectionHeading.astro"
 import { getTagColor } from "../../data/tagColors"
-import dogPaw from "../../assets/dog-paw.svg"
+import { paintBanner } from "../../data/signPaint"
 import { useI18n } from "../../i18n"
 
 const { t } = useI18n(Astro)
@@ -19,168 +19,191 @@ const skills = [
   "AWS",
 ]
 
-// Two signs per rung, nailed either side of the post. Keeping the list in one
-// place means the signpost can grow without touching the template.
-const rows = skills.reduce<[string, string][]>((acc, skill, index) => {
-  if (index % 2 === 0) {
-    acc.push([skill, ""])
-  } else {
-    acc[acc.length - 1][1] = skill
-  }
-  return acc
-}, [])
+type SignLayout = {
+  width: number
+  height: number
+  tilt: number
+  stack: number
+}
 
-type Knot = { x: number; y: number; rx: number; ry: number }
-type Plank = { grain: number; knots: [Knot, Knot]; crack: boolean }
-
-// Each sign is sawn from a different board: its own grain angle, knot layout
-// and sometimes a split along the edge, so no two planks look stamped out.
-const PLANKS: Plank[] = [
-  {
-    grain: -1.6,
-    knots: [
-      { x: 34, y: 38, rx: 4.8, ry: 2.8 },
-      { x: 76, y: 68, rx: 2.2, ry: 1.5 },
-    ],
-    crack: false,
-  },
-  {
-    grain: 1.2,
-    knots: [
-      { x: 66, y: 64, rx: 3.9, ry: 2.3 },
-      { x: 24, y: 26, rx: 1.8, ry: 1.2 },
-    ],
-    crack: true,
-  },
-  {
-    grain: -0.5,
-    knots: [
-      { x: 18, y: 66, rx: 3.2, ry: 1.9 },
-      { x: 62, y: 30, rx: 4.4, ry: 2.6 },
-    ],
-    crack: false,
-  },
-  {
-    grain: 2.1,
-    knots: [
-      { x: 84, y: 30, rx: 4.5, ry: 2.6 },
-      { x: 40, y: 70, rx: 2.1, ry: 1.4 },
-    ],
-    crack: true,
-  },
-  {
-    grain: -2.4,
-    knots: [
-      { x: 50, y: 52, rx: 5.2, ry: 3 },
-      { x: 88, y: 20, rx: 1.9, ry: 1.2 },
-    ],
-    crack: false,
-  },
+// Hand-sawn lengths and heights. No two boards end at exactly the same place,
+// which is what keeps the post from looking like a printed ladder.
+const LAYOUT: SignLayout[] = [
+  { width: 90, height: 39, tilt: -1.4, stack: 0 },
+  { width: 82, height: 37, tilt: 1.1, stack: -5 },
+  { width: 93, height: 40, tilt: 1.3, stack: -7 },
+  { width: 86, height: 38, tilt: -1, stack: -5 },
+  { width: 88, height: 39, tilt: -1.7, stack: -6 },
+  { width: 84, height: 37, tilt: 1.2, stack: -4 },
+  { width: 92, height: 40, tilt: 0.9, stack: -7 },
+  { width: 84, height: 38, tilt: -1.2, stack: -5 },
+  { width: 93, height: 39, tilt: -1, stack: -6 },
+  { width: 78, height: 37, tilt: 1.5, stack: -4 },
 ]
+
+// Width of each label in em, measured against Metamorphous. The banners are
+// short and the display face is wide, so guessing by character count either
+// shrank long words to a whisper or pushed them past the board's points. A
+// per-label advance keeps every word filling its board edge to edge. The
+// fallback is deliberately generous for any skill added later.
+const LABEL_EM: Record<string, number> = {
+  React: 3.048,
+  "Next.js": 3.732,
+  TypeScript: 6.012,
+  "Node.js": 3.98,
+  NestJS: 3.474,
+  ".NET Core": 5.582,
+  GraphQL: 5.061,
+  Kotlin: 3.311,
+  PostgreSQL: 6.427,
+  AWS: 2.531,
+}
+
+// The board is a ribbon: a swallowtail bite at the post end and a point at the
+// far end. Edges bow a little so it reads as cut timber, not a vector chip.
+const SHAPE = {
+  left: "M118 4C74 2.5 40 5.5 17 4L2 20L17 36C40 34.5 74 37.5 118 36L106 20Z",
+  right: "M2 4C46 2.5 80 5.5 103 4L118 20L103 36C80 34.5 46 37.5 2 36L14 20Z",
+}
+
+// Small woodcut trinkets printed at the pointed end of a board, in the spirit
+// of the Alice signpost that inspired this section. Kept as path strings so
+// each board carries one without shipping a sprite sheet.
+const MOTIFS = [
+  // Teacup
+  `<path d="M4.4 10.5h11.2v4.8a4.6 4.6 0 0 1-4.6 4.6H9a4.6 4.6 0 0 1-4.6-4.6z"/><path d="M15.6 11.4h1.7a2.3 2.3 0 0 1 0 4.6h-1.7"/><path d="M3.4 21.4h13.2"/><path d="M9.2 7.4c1-1.7 2.6-1.5 2.6-3.4"/><path d="M12.6 8c.9-1.2 2-1.1 2-2.6"/>`,
+  // Mushroom
+  `<path d="M4 11.2C4 6.8 7.6 3.6 12 3.6s8 3.2 8 7.6z"/><path d="M9.2 11.2v6.2c0 1.7 1.2 2.9 2.8 2.9s2.8-1.2 2.8-2.9v-6.2"/><path d="M7.4 9.2h1.5M13.4 8.4h1.8"/>`,
+  // Pocket watch
+  `<circle cx="12" cy="13.4" r="6.8"/><path d="M12 6.6V4.2M10.4 3h3.2"/><path d="M12 13.4l2.4-1.8"/><path d="M12 9.4v.9M16.2 13.4h-.9M12 17.4v-.9M7.8 13.4h.9"/>`,
+  // Key
+  `<circle cx="7.6" cy="8.2" r="3.6"/><path d="M10.3 10.9 19 19.6"/><path d="M15.6 16.2l2.3-2.3M17.9 18.5l2.1-2.1"/>`,
+  // Spade
+  `<path d="M12 3.6c3.4 4.3 6.6 6.2 6.6 9.5a3.9 3.9 0 0 1-6.6 2.6 3.9 3.9 0 0 1-6.6-2.6c0-3.3 3.2-5.2 6.6-9.5z"/><path d="M12 15.7v3.9M9.6 19.6h4.8"/>`,
+  // Crown
+  `<path d="M4.6 17.4h14.8l1.4-8.2-5.1 3.1L12 5.6 8.3 12.3 3.2 9.2z"/><path d="M5.6 20.4h12.8"/>`,
+]
+
+// Everything the template needs is resolved here: brand hue, board shape,
+// trinket, and the label's measured width. Keeping the maths out of the
+// markup also keeps < and > operators out of the template parser's way.
+const signs = skills.map((skill, index) => {
+  const side = index % 2 === 0 ? "left" : "right"
+  const layout = LAYOUT[index % LAYOUT.length]
+  const paint = paintBanner(getTagColor(skill).bg)
+  const motif = MOTIFS[index % MOTIFS.length]
+  // Long words drop the trinket and keep the board's full length for their
+  // letters; short ones get a little woodcut at the point.
+  const showMotif = skill.length <= 6
+  const labelEm = LABEL_EM[skill] ?? skill.length * 0.7
+
+  const signVars = [
+    `--sign-paper-light:${paint.light.paper}`,
+    `--sign-tint-light:${paint.light.tint}`,
+    `--sign-ink-light:${paint.light.ink}`,
+    `--sign-edge-light:${paint.light.edge}`,
+    `--sign-paper-dark:${paint.dark.paper}`,
+    `--sign-tint-dark:${paint.dark.tint}`,
+    `--sign-ink-dark:${paint.dark.ink}`,
+    `--sign-edge-dark:${paint.dark.edge}`,
+    `--sign-w:${layout.width}%`,
+    `--sign-h:${layout.height}px`,
+    `--label-em:${labelEm}`,
+    `--label-gutter:${showMotif ? 48 : 34}px`,
+    `--pad-tip:${showMotif ? 32 : 18}px`,
+    `--tilt:${layout.tilt}deg`,
+    `--stack:${layout.stack}px`,
+  ].join(";")
+
+  return {
+    skill,
+    side,
+    index,
+    layout,
+    signVars,
+    motif,
+    showMotif,
+    shape: SHAPE[side],
+  }
+})
 ---
 
-<div class="md:col-span-1 flex flex-col">
+<div class="about-section__side md:col-span-5 lg:col-span-4 flex flex-col">
   <SectionHeading
     sticker={t("skills.sticker")}
     lead={t("skills.heading")}
     tone="cyan"
   />
-  <div class="newspaper-card skills-panel paper-light">
-    <p class="skills-panel__note">{t("skills.note")}</p>
-
+  <div class="skills-panel">
     <div class="skills-signpost">
       <span class="skills-signpost__post" aria-hidden="true"></span>
 
-      {rows.map((row, rowIndex) => (
-        <div class="skills-row">
-          {(["left", "right"] as const).map((side) => {
-            const skill = side === "left" ? row[0] : row[1]
-            if (!skill) return null
-
-            const { bg } = getTagColor(skill)
-            const tilt =
-              side === "left"
-                ? rowIndex % 2 === 0
-                  ? -1.4
-                  : 0.9
-                : rowIndex % 2 === 0
-                  ? 1.2
-                  : -0.8
-
-            const plankIndex = rowIndex * 2 + (side === "left" ? 0 : 1)
-            const plank = PLANKS[plankIndex % PLANKS.length]
-            const tone = (plankIndex % 4) + 1
-            // Mirror the knots so the pair either side of the post still reads
-            // as two separate boards rather than one printed texture.
-            const mirror = (x: number) => (side === "left" ? x : 100 - x)
-            const [knotA, knotB] = plank.knots
-
-            const plankVars = [
-              `--sign-wood:var(--wood-${tone})`,
-              `--sign-bg:color-mix(in srgb, ${bg} 16%, var(--sign-wood))`,
-              `--tilt:${tilt}deg`,
-              `--grain-angle:${plank.grain}deg`,
-              `--knot-a-x:${mirror(knotA.x)}%`,
-              `--knot-a-y:${knotA.y}%`,
-              `--knot-a-rx:${knotA.rx}px`,
-              `--knot-a-ry:${knotA.ry}px`,
-              `--knot-b-x:${mirror(knotB.x)}%`,
-              `--knot-b-y:${knotB.y}%`,
-              `--knot-b-rx:${knotB.rx}px`,
-              `--knot-b-ry:${knotB.ry}px`,
-              `--crack:${plank.crack ? 1 : 0}`,
-              `--crack-x:${side === "left" ? 72 : 28}%`,
-              `--crack-angle:${side === "left" ? 9 : -9}deg`,
-            ].join(";")
-
-            return (
-              <span class={`skill-sign skill-sign--${side}`} style={plankVars}>
-                <svg
-                  class="skill-sign__shape"
-                  viewBox="0 0 120 36"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  focusable="false"
+      {signs.map((sign) => (
+        <div
+          class="skills-row"
+          style={`--stack:${sign.layout.stack}px;z-index:${sign.index + 1}`}
+        >
+          <span
+            class={`skill-sign skill-sign--${sign.side}`}
+            style={sign.signVars}
+          >
+            <svg
+              class="skill-sign__shape"
+              viewBox="0 0 120 40"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <pattern
+                  id={`banner-diamonds-${sign.index}`}
+                  width="12"
+                  height="12"
+                  patternUnits="userSpaceOnUse"
                 >
-                  <path
-                    d={
-                      side === "right"
-                        ? "M3 3H96L116 18 96 33H3Z"
-                        : "M117 3H24L4 18 24 33H117Z"
-                    }
-                    fill="var(--sign-bg)"
-                    stroke="var(--ink-strong)"
-                    stroke-width="2.5"
-                    stroke-linejoin="round"
-                    vector-effect="non-scaling-stroke"
-                  />
-                </svg>
-                <span class="skill-sign__grain" aria-hidden="true"></span>
-                <span class="skill-sign__label">{skill}</span>
-                <span class="skill-sign__nail" aria-hidden="true"></span>
-              </span>
-            )
-          })}
+                  <rect width="12" height="12" fill="var(--sign-paper)" />
+                  <path d="M6 0 12 6 6 12 0 6Z" fill="var(--sign-tint)" />
+                </pattern>
+                <linearGradient
+                  id={`banner-sheen-${sign.index}`}
+                  x1="0"
+                  y1="0"
+                  x2="0.25"
+                  y2="1"
+                >
+                  <stop offset="0" stop-color="#fffaf0" stop-opacity="0.5" />
+                  <stop offset="0.45" stop-color="#fffaf0" stop-opacity="0" />
+                  <stop offset="0.8" stop-color="#3b1d0e" stop-opacity="0" />
+                  <stop offset="1" stop-color="#3b1d0e" stop-opacity="0.2" />
+                </linearGradient>
+              </defs>
+              <path
+                d={sign.shape}
+                fill={`url(#banner-diamonds-${sign.index})`}
+              />
+              <path d={sign.shape} fill={`url(#banner-sheen-${sign.index})`} />
+              <path class="skill-sign__edge" d={sign.shape} fill="none" />
+            </svg>
+
+            {sign.showMotif ? (
+              <svg
+                class="skill-sign__motif"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+                set:html={sign.motif}
+              />
+            ) : null}
+
+            <span class="skill-sign__label">{sign.skill}</span>
+            <span class="skill-sign__nail" aria-hidden="true"></span>
+            <span
+              class="skill-sign__nail skill-sign__nail--low"
+              aria-hidden="true"
+            />
+          </span>
         </div>
       ))}
     </div>
-
-    <p class="skills-panel__also">
-      <span class="font-black uppercase tracking-widest">
-        {t("skills.also")}
-      </span>{" "}
-      {t("skills.list")}
-    </p>
-
-    <img
-      src={dogPaw.src}
-      alt=""
-      width="24"
-      height="24"
-      class="skills-panel__paw"
-      loading="lazy"
-      decoding="async"
-      aria-hidden="true"
-    />
   </div>
 </div>

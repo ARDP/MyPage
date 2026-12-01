@@ -143,8 +143,35 @@ export const projectTranslationsEs: Record<string, ProjectTranslation> = {
 
   MetaReport: {
     description:
-      "Dashboards en tiempo real que convierten los datos de reporting en decisiones.",
+      "Lideré el front-end de un hub de información Web3 — feeds de minting NFT, rankings de colecciones y acceso con wallet sobre APIs de mercado fragmentadas.",
     cta: "Ver Proyecto",
+    caseStudy: {
+      industry: "Web3",
+      tagline:
+        "Un solo hub para los datos, las noticias y las personas detrás de los NFT.",
+      challenge:
+        "La información NFT estaba dispersa entre marketplaces, indexadores y proveedores de analítica, y ninguna API cubría con la misma precisión la actividad de minting, los rankings de colecciones, los precios de suelo y los metadatos. Cada proveedor traía su propio esquema, sus límites de uso y sus vacíos, mientras el producto necesitaba feeds de minting en vivo, tablas de tendencias y acceso con MetaMask en un dashboard rápido. Sin una capa de datos compartida, cada nuevo widget habría implicado otra integración a medida.",
+      solution: [
+        "Lideré al equipo de front-end de la plataforma: definí la arquitectura de componentes, revisé la entrega y mantuve consistentes todas las vistas del dashboard a medida que el producto crecía.",
+        "Integré MetaMask para que los visitantes pudieran conectar su wallet, leer el estado de la cuenta y recorrer el hub con identidad nativa de wallet.",
+        "Apliqué el patrón factory en la capa de datos, normalizando cada marketplace y API de analítica detrás de una única interfaz de proveedor para que las vistas nunca dependieran de un solo vendor.",
+        "Audité las APIs de datos NFT disponibles, mapeé qué cubría realmente cada una y añadí alternativas para eventos de minting, estadísticas de colecciones y metadatos faltantes.",
+        "Construí las vistas del dashboard — Now Minting, Fresh Mints, Top Projects y Trending Collections — con rankings, volumen, precio de suelo y datos de creadores.",
+        "Implementé el front-end en Next.js y GraphQL con consultas cacheadas, skeletons de carga y layouts responsivos pensados para datos densos.",
+      ],
+      outcome: [
+        "Una única capa de datos resiliente sobre varias APIs de terceros imperfectas.",
+        "El equipo de front-end pudo lanzar nuevos widgets sobre un contrato estable en lugar de reintegrar un proveedor cada vez.",
+        "Acceso nativo con MetaMask y una identidad consistente en todo el hub.",
+        "Un dashboard que convierte la actividad NFT dispersa en un resumen diario legible.",
+        "Una base diseñada para expandirse desde los NFT hacia todo el ecosistema Web3.",
+      ],
+      stat: {
+        value: "Front End",
+        label: "equipo liderado de la arquitectura a la entrega",
+      },
+      linkLabel: "Visitar MetaReport ↗",
+    },
   },
 
   Tipxy: {
@@ -174,6 +201,7 @@ export const projectTranslationsEs: Record<string, ProjectTranslation> = {
         value: "16",
         label: "dimensiones de sabor que el cliente puede ajustar",
       },
+      linkLabel: "Verlo en vivo ↗",
     },
   },
 

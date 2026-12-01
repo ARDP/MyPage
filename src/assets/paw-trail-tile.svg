@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 1300" fill="none">
+  <defs>
+    <path
+      id="paw"
+      d="M39.041 36.843c2.054 3.234 3.022 4.951 3.022 6.742 0 3.537-2.627 5.252-6.166 5.252-1.56 0-2.567-.002-5.112-1.326 0 0-1.649-1.509-5.508-1.354-3.895-.154-5.545 1.373-5.545 1.373-2.545 1.323-3.516 1.309-5.074 1.309-3.539 0-6.168-1.713-6.168-5.252 0-1.791.971-3.506 3.024-6.742 0 0 3.881-6.445 7.244-9.477 2.43-2.188 5.973-2.18 5.973-2.18h1.093v-.001c0 0 3.698-.009 5.976 2.181 3.334 3.033 7.316 9.367 7.316 9.366zM16.631 20.878c3.7 0 6.699-4.674 6.699-10.439S20.331 0 16.631 0 9.932 4.674 9.932 10.439s2.999 10.439 6.699 10.439zM10.211 30.988c2.727-1.259 3.349-5.723 1.388-9.971s-5.761-6.672-8.488-5.414-3.348 5.723-1.388 9.971c1.961 4.248 5.761 6.671 8.488 5.414zM32.206 20.878c3.7 0 6.7-4.674 6.7-10.439S35.906 0 32.206 0s-6.699 4.674-6.699 10.439c0 5.765 2.999 10.439 6.699 10.439zM45.727 15.602c-2.728-1.259-6.527 1.165-8.488 5.414s-1.339 8.713 1.389 9.972c2.728 1.258 6.527-1.166 8.488-5.414s1.339-8.713-1.389-9.972z"
+    />
+  </defs>
+
+  <path
+    d="M40 0C40 70 18 92 20 156C22 220 62 232 62 296C62 360 22 372 24 436C14 456 12 488 30 500C48 512 66 492 60 470C54 448 30 448 32 472C34 492 50 508 54 536C58 576 30 592 28 636C26 680 58 688 60 732C62 776 28 790 26 834C24 878 56 892 52 936C48 980 40 1012 40 1060C40 1120 16 1140 18 1194C20 1248 40 1260 40 1300"
+    stroke="#fff"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-dasharray="1 10"
+  />
+
+  <g fill="#fff">
+    <use href="#paw" transform="translate(40 60) rotate(-3) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(24 120) rotate(-16) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(26 188) rotate(8) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(58 250) rotate(14) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(58 320) rotate(6) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(30 380) rotate(-12) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(42 470) rotate(18) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(45 540) rotate(10) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(38 600) rotate(-4) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(34 660) rotate(-9) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(52 720) rotate(12) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(56 780) rotate(8) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(34 840) rotate(-13) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(30 900) rotate(-16) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(50 960) rotate(9) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(46 1020) rotate(4) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(38 1090) rotate(-5) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(24 1160) rotate(-14) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(26 1225) rotate(6) scale(0.2) translate(-24.42 -24.42)" />
+    <use href="#paw" transform="translate(40 1272) rotate(0) scale(0.2) translate(-24.42 -24.42)" />
+  </g>
+</svg>

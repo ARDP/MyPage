@@ -19,9 +19,14 @@ export const GET: APIRoute = ({ params }) => {
   // Comic-treated product shots, when a public case study exists.
   const caseImages: Record<string, string> = {
     hellofund: "/case-studies/hellofund.webp",
+    metareport: "/case-studies/metareport.webp",
     stacksource: "/case-studies/stacksource.webp",
     wurrlyedu: "/case-studies/wurrlyedu.webp",
   }
+
+  // Wide product shots crop beautifully; screenshots that carry their own
+  // frame are better shown at their native ratio.
+  const naturalImageFit = new Set(["metareport"])
 
   const labels = {
     eyebrow: dictionary["modal.eyebrow"],
@@ -50,7 +55,9 @@ export const GET: APIRoute = ({ params }) => {
         solution: caseStudy.solution,
         outcome: caseStudy.outcome,
         stat: caseStudy.stat ?? null,
+        linkLabel: caseStudy.linkLabel ?? null,
         image: caseImages[slug] ?? null,
+        imageFit: naturalImageFit.has(slug) ? "natural" : "cover",
       },
     ]
   })

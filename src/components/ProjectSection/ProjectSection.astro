@@ -3,6 +3,7 @@ import "./ProjectSection.css"
 import DesktopProjectCard from "./DesktopProjectCard.astro"
 import MobileProjectCard from "../MobileProjectCard/MobileProjectCard.astro"
 import SectionHeading from "../SectionHeading/SectionHeading.astro"
+import StoryScene from "../StoryScene/StoryScene.astro"
 import { getProjects } from "../../data/localizedProjects"
 import { useI18n } from "../../i18n"
 
@@ -12,11 +13,12 @@ const projects = getProjects(lang)
 
 <section
   id="projects"
-  class="project-section mb-10"
+  class="scene scene--night project-section mb-10"
   data-analytics-section="projects"
   data-nav-section
   data-nav-label={t("nav.projects")}
 >
+  <StoryScene scene="night" />
   <SectionHeading
     sticker={t("projects.sticker")}
     lead={t("projects.headingA")}
@@ -34,7 +36,7 @@ const projects = getProjects(lang)
   </div>
 
   <!-- Desktop cards: one square comic panel per cell, three to a row. -->
-  <div class="project-grid hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <div class="project-grid hidden md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
     {projects.map((project, index) => (
       <DesktopProjectCard {...project} index={index} />
     ))}
@@ -46,12 +48,47 @@ const projects = getProjects(lang)
         data-track="contact_click"
         data-track-channel="projects_end"
       >
+        <svg
+          class="project-end__cat"
+          viewBox="0 0 260 190"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M 40 112 C 88 158 172 158 220 112"
+            fill="none"
+            stroke="#f0c56a"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 72 132 v 11 M 90 140 v 12 M 108 146 v 13 M 130 148 v 13 M 152 146 v 13 M 170 140 v 12 M 188 132 v 11"
+            fill="none"
+            stroke="#f0c56a"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 56 66 C 70 46 102 46 116 66 C 102 86 70 86 56 66 Z"
+            fill="none"
+            stroke="#f0c56a"
+            stroke-width="3"
+          />
+          <path
+            d="M 144 66 C 158 46 190 46 204 66 C 190 86 158 86 144 66 Z"
+            fill="none"
+            stroke="#f0c56a"
+            stroke-width="3"
+          />
+          <ellipse cx="86" cy="66" rx="4.5" ry="14" fill="#f0c56a" />
+          <ellipse cx="174" cy="66" rx="4.5" ry="14" fill="#f0c56a" />
+        </svg>
         <span class="project-end__kicker">{t("projects.endKicker")}</span>
         <span class="project-end__title font-newspaper-title">
           {t("projects.endHeading")}
         </span>
         <span class="project-end__body">{t("projects.endBody")}</span>
-        <span class="project-cta project-end__cta px-4 py-2 text-[10px]">
+        <span class="project-cta project-end__cta px-4 py-2 text-[0.7rem]">
           <span>{t("projects.endCta")}</span>
           <svg
             class="project-cta__arrow"
@@ -185,7 +222,9 @@ const projects = getProjects(lang)
     solution: string[]
     outcome: string[]
     stat: { value: string; label: string } | null
+    linkLabel: string | null
     image: string | null
+    imageFit: "cover" | "natural"
   }
 
   interface CaseLabels {
@@ -299,6 +338,10 @@ const projects = getProjects(lang)
     const image = slot(panel, "image") as HTMLImageElement
     if (data.image) {
       image.src = data.image
+      media.classList.toggle(
+        "case-panel__media--natural",
+        data.imageFit === "natural",
+      )
       media.hidden = false
     } else {
       media.hidden = true
@@ -331,7 +374,7 @@ const projects = getProjects(lang)
     if (data.href) {
       link.hidden = false
       link.href = data.href
-      link.textContent = labels.original
+      link.textContent = data.linkLabel ?? labels.original
       link.dataset.trackProject = data.title
     } else {
       link.hidden = true

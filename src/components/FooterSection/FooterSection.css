@@ -15,20 +15,297 @@
   }
 
   /* Full-width contact form strip below the three footer panels. The look is a
-     sketchbook page taped into the newspaper: graph paper, marker highlights,
-     tilted fields, a sticker button and a doodle sidekick. */
+     sketchbook page taped into the newspaper: plain paper for the fields, a
+     checkered road along the bottom edge, marker highlights and a sticker
+     button. */
   .contact-strip {
     --contact-field-bg: var(--surface);
+    --contact-pad-x: 16px;
+    --contact-pad-y: 16px;
     display: grid;
     gap: 14px;
-    padding: 16px;
+    padding: var(--contact-pad-y) var(--contact-pad-x);
     border-top: 2px solid var(--rule);
-    background-color: var(--surface);
-    background-image:
-      linear-gradient(var(--rule-faint) 1px, transparent 1px),
-      linear-gradient(90deg, var(--rule-faint) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-color: var(--paper-warm);
+    background-image: radial-gradient(
+      var(--texture-dot) 0.8px,
+      transparent 0.9px
+    );
+    background-size: 14px 14px;
     color: var(--ink);
+  }
+
+  /* Alice's garden at the foot of the strip: clipped hedges, two topiary, an
+     iron gate with its clock and a pair of flamingos on the checkered path.
+     The scene sits in its own row below the form, so the copy keeps all of
+     the paper to itself. */
+  .contact-strip__garden {
+    --garden-ink: #2c241c;
+    --garden-rose: #b23b2e;
+    --garden-sage: #86ac79;
+    --garden-sage-deep: #5c7f53;
+    --garden-coral: #e08a6b;
+    --garden-beak: #f2cfbd;
+    --garden-cream: #fffdf5;
+    --garden-ochre: #cfa25f;
+    --garden-tile-cyan: #9beeff;
+    /* One checker tile for the path, matching the story-scene floors. */
+    --floor-tile: 30px;
+    grid-column: 1 / -1;
+    position: relative;
+    height: clamp(140px, 17vw, 205px);
+    margin: 2px calc(-1 * var(--contact-pad-x)) calc(-1 * var(--contact-pad-y));
+    overflow: hidden;
+    border-top: 2px solid var(--rule);
+    background:
+      radial-gradient(
+        90% 90% at 12% 4%,
+        color-mix(in srgb, var(--garden-sage) 32%, transparent),
+        transparent 68%
+      ),
+      radial-gradient(
+        80% 80% at 88% 2%,
+        color-mix(in srgb, var(--garden-coral) 15%, transparent),
+        transparent 64%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--garden-sage) 10%, var(--paper-warm)),
+        color-mix(in srgb, var(--garden-ochre) 16%, var(--paper-warm))
+      );
+    pointer-events: none;
+  }
+
+  /* A whisper of halftone so the garden reads as printed paper, not a photo. */
+  .contact-strip__garden::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: radial-gradient(
+      var(--texture-dot) 0.8px,
+      transparent 0.9px
+    );
+    background-size: 12px 12px;
+    opacity: 0.6;
+  }
+
+  /* The path matches the checkerboard floors printed in the story scenes:
+     same tile grid, same ink tint, same softness. A single cyan tile is the
+     one deliberate difference, the way the film's floor breaks colour. */
+  .contact-garden__floor {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: 32%;
+  }
+
+  .contact-garden__floor::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        from 0deg,
+        color-mix(in srgb, var(--garden-ink) 14%, transparent) 0 25%,
+        transparent 0 50%
+      )
+      0 0 / var(--floor-tile) var(--floor-tile);
+    opacity: 0.55;
+  }
+
+  .contact-garden__floor::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--floor-tile) / 2);
+    left: calc(var(--floor-tile) * 5.5);
+    width: calc(var(--floor-tile) / 2);
+    height: calc(var(--floor-tile) / 2);
+    background-color: var(--garden-tile-cyan);
+  }
+
+  .contact-garden__hedge {
+    position: absolute;
+    inset: auto 0 26% 0;
+    z-index: 2;
+    width: 100%;
+    height: 48%;
+  }
+
+  .contact-garden__topiary {
+    position: absolute;
+    bottom: 23%;
+    z-index: 3;
+    width: clamp(110px, 15vw, 185px);
+    height: auto;
+  }
+
+  .contact-garden__topiary--left {
+    left: -2.5%;
+  }
+
+  .contact-garden__topiary--right {
+    right: -2.5%;
+    transform: scaleX(-1);
+  }
+
+  .contact-garden__gate {
+    position: absolute;
+    bottom: 27%;
+    left: 50%;
+    z-index: 4;
+    width: clamp(112px, 15vw, 185px);
+    height: auto;
+    transform: translateX(-50%);
+  }
+
+  .contact-garden__flamingo {
+    position: absolute;
+    bottom: 22%;
+    z-index: 5;
+    width: auto;
+    height: clamp(78px, 10.5vw, 135px);
+  }
+
+  .contact-garden__flamingo--left {
+    left: 33%;
+    transform: translateX(-50%);
+  }
+
+  .contact-garden__flamingo--right {
+    left: 67%;
+    transform: translateX(-50%) scaleX(-1);
+  }
+
+  /* Ink and wash vocabulary for the garden, shared by every piece. */
+  .contact-strip__garden .garden-line {
+    fill: none;
+    stroke: var(--garden-ink);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contact-strip__garden .garden-line--thin {
+    stroke-width: 1.1;
+  }
+
+  .contact-strip__garden .garden-line--bold {
+    stroke-width: 2.4;
+  }
+
+  .contact-strip__garden .garden-line--neck {
+    stroke-width: 14;
+  }
+
+  .contact-strip__garden .garden-neck-fill {
+    fill: none;
+    stroke: var(--garden-coral);
+    stroke-width: 10;
+    stroke-linecap: round;
+  }
+
+  .contact-strip__garden .garden-legs path {
+    fill: none;
+    stroke: var(--garden-ink);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contact-strip__garden .garden-legs-fill path {
+    fill: none;
+    stroke: var(--garden-coral);
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contact-strip__garden .garden-shadow {
+    fill: color-mix(in srgb, var(--garden-ink) 20%, transparent);
+  }
+
+  .contact-strip__garden .garden-fill--sage {
+    fill: color-mix(in srgb, var(--garden-sage) 82%, transparent);
+  }
+
+  .contact-strip__garden .garden-fill--deep {
+    fill: color-mix(in srgb, var(--garden-sage-deep) 70%, transparent);
+  }
+
+  .contact-strip__garden .garden-fill--cream {
+    fill: var(--garden-cream);
+  }
+
+  .contact-strip__garden .garden-fill--coral {
+    fill: color-mix(in srgb, var(--garden-coral) 92%, transparent);
+  }
+
+  .contact-strip__garden .garden-fill--beak {
+    fill: var(--garden-beak);
+  }
+
+  .contact-strip__garden .garden-shade {
+    fill: color-mix(in srgb, var(--garden-sage-deep) 38%, transparent);
+  }
+
+  .contact-strip__garden .garden-shade--coral {
+    fill: color-mix(in srgb, var(--garden-rose) 26%, transparent);
+  }
+
+  .contact-strip__garden .garden-foliage path,
+  .contact-strip__garden .garden-tufts path {
+    fill: none;
+    stroke: var(--garden-ink);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    opacity: 0.42;
+  }
+
+  .contact-strip__garden .garden-rose__petal {
+    stroke: var(--garden-ink);
+    stroke-width: 1;
+  }
+
+  .contact-strip__garden .garden-rose__center {
+    stroke: var(--garden-ink);
+    stroke-width: 1;
+  }
+
+  .contact-strip__garden .garden-rose--white .garden-rose__petal {
+    fill: var(--garden-cream);
+  }
+
+  .contact-strip__garden .garden-rose--white .garden-rose__center {
+    fill: var(--garden-ochre);
+  }
+
+  .contact-strip__garden .garden-rose--red .garden-rose__petal {
+    fill: var(--garden-rose);
+  }
+
+  .contact-strip__garden .garden-rose--red .garden-rose__center {
+    fill: color-mix(in srgb, var(--garden-rose) 55%, var(--garden-ink));
+  }
+
+  .contact-strip__garden .garden-beak-tip,
+  .contact-strip__garden .garden-eye {
+    fill: var(--garden-ink);
+  }
+
+  .contact-strip__garden .garden-clock__pin {
+    fill: var(--garden-ink);
+  }
+
+  .dark .contact-strip__garden {
+    --garden-ink: #efe6d5;
+    --garden-rose: #e07a63;
+    --garden-sage: #4b5f4a;
+    --garden-sage-deep: #35422f;
+    --garden-coral: #c47c63;
+    --garden-beak: #e3b9a8;
+    --garden-cream: rgba(247, 242, 230, 0.14);
+    --garden-ochre: #7a5a33;
+    --garden-tile-cyan: #8fe4f5;
   }
 
   .contact-strip__intro {
@@ -44,7 +321,7 @@
     width: fit-content;
     padding: 2px 8px;
     color: var(--ink-strong);
-    font-size: 13px;
+    font-size: 0.85rem;
     font-weight: 900;
     letter-spacing: -0.01em;
     text-transform: uppercase;
@@ -62,50 +339,9 @@
   }
 
   .contact-strip__hint {
-    font-size: 11px;
+    font-size: 0.75rem;
     line-height: 1.4;
     color: var(--ink-muted);
-  }
-
-  .contact-strip__pal {
-    display: flex;
-    align-items: flex-end;
-    gap: 7px;
-    margin-top: 6px;
-  }
-
-  .contact-strip__bubble {
-    position: relative;
-    padding: 4px 8px;
-    border: 2px solid var(--ink-strong);
-    border-radius: 10px;
-    background: var(--contact-field-bg);
-    color: var(--ink-strong);
-    font-size: 10px;
-    font-style: italic;
-    white-space: nowrap;
-    transform: rotate(-2deg);
-  }
-
-  .contact-strip__bubble::after {
-    content: "";
-    position: absolute;
-    bottom: -6px;
-    left: 9px;
-    width: 8px;
-    height: 8px;
-    border-right: 2px solid var(--ink-strong);
-    border-bottom: 2px solid var(--ink-strong);
-    background: inherit;
-    transform: rotate(45deg);
-  }
-
-  .contact-strip__robot {
-    flex: none;
-    width: 44px;
-    height: 44px;
-    color: var(--ink-strong);
-    transform: rotate(3deg);
   }
 
   .contact-strip__form {
@@ -137,9 +373,10 @@
 
   @media (min-width: 768px) {
     .contact-strip {
+      --contact-pad-x: 24px;
+      --contact-pad-y: 20px;
       grid-template-columns: 190px minmax(0, 1fr);
       gap: 26px;
-      padding: 20px 24px;
     }
   }
 
@@ -153,7 +390,7 @@
   }
 
   .contact-label {
-    font-size: 9px;
+    font-size: 0.65rem;
     font-weight: 900;
     letter-spacing: 0.02em;
     text-transform: uppercase;
@@ -167,7 +404,8 @@
     border-radius: 0;
     background: var(--contact-field-bg);
     color: var(--ink-strong);
-    font-size: 13px;
+    /* 1rem keeps the fields comfortable and stops phones from zooming in. */
+    font-size: 1rem;
     line-height: 1.35;
     box-shadow: 3px 3px 0 var(--shadow-ink);
     resize: vertical;
@@ -206,7 +444,7 @@
     border: 2px solid var(--ink-strong);
     background: var(--accent);
     color: var(--accent-ink);
-    font-size: 10px;
+    font-size: 0.7rem;
     font-weight: 900;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -244,7 +482,7 @@
   }
 
   .contact-status {
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 700;
     line-height: 1.35;
   }
@@ -253,7 +491,7 @@
     display: none;
   }
 
-  /* Answers arrive as a little dashed speech bubble, same as the robot's. */
+  /* Answers arrive as a little dashed speech bubble. */
   .contact-status:not(:empty) {
     width: fit-content;
     max-width: 100%;
@@ -315,7 +553,7 @@
 
   .footer-card {
     position: relative;
-    background: var(--surface);
+    background: var(--paper-warm);
     border: 2px solid var(--rule);
     box-shadow: 5px 5px 0 var(--shadow-ink);
   }
@@ -365,8 +603,72 @@
   }
 
   /* Contact --------------------------------------------------------------- */
-  .contact-column {
+  /* The footer chambers sit on their own soft paper tint with a quiet
+     halftone and a strip of washi tape, echoing the project wall without
+     competing with it. The coupon is the exception: it hangs bare so the
+     ticket itself carries the colour. */
+  .contact-column,
+  .laugh-panel {
     position: relative;
+    background-image: radial-gradient(
+      var(--texture-dot) 0.8px,
+      transparent 0.9px
+    );
+    background-size: 14px 14px;
+  }
+
+  .contact-column {
+    --panel-tape: #9beeff;
+    background-color: var(--paper-tint-cyan);
+  }
+
+  .laugh-panel {
+    --panel-tape: #ffe86b;
+    background-color: var(--paper-tint-yellow);
+  }
+
+  .coupon-panel {
+    --panel-tape: #cdbbff;
+    position: relative;
+    background: transparent;
+  }
+
+  .contact-column::before,
+  .laugh-panel::before,
+  .coupon-panel::before {
+    content: "";
+    position: absolute;
+    z-index: 6;
+    background: var(--panel-tape);
+    border: 1.5px solid var(--rule);
+    box-shadow: 2px 2px 0 var(--shadow-ink);
+    pointer-events: none;
+  }
+
+  .contact-column::before {
+    top: -11px;
+    right: 22px;
+    width: 58px;
+    height: 17px;
+    transform: rotate(-4deg);
+  }
+
+  /* The laugh panel clips its decorative cup, so its tape sits inside as a
+     vertical tab. */
+  .laugh-panel::before {
+    top: 16px;
+    right: 7px;
+    width: 15px;
+    height: 54px;
+    transform: rotate(3deg);
+  }
+
+  .coupon-panel::before {
+    top: -11px;
+    left: 18px;
+    width: 58px;
+    height: 17px;
+    transform: rotate(4deg);
   }
 
   .contact-column__head {
@@ -395,7 +697,7 @@
   .contact-column__ps-note {
     margin: 0;
     font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 700;
     line-height: 1.3;
   }
@@ -447,7 +749,7 @@
 
   .contact-kettle .contact-kettle__bubble {
     margin-bottom: 10px;
-    font-size: 0.72rem;
+    font-size: 0.78rem;
   }
 
   .contact-kettle__steam {
@@ -493,6 +795,143 @@
     transform: rotate(-7deg);
   }
 
+  /* Word search ----------------------------------------------------------- */
+  /* A clipped puzzle page taped into the yellow chamber: solid paper, a
+     pencil grid, and highlighter marks for found words. */
+  .word-search {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    width: 100%;
+    max-width: 400px;
+    flex: none;
+    flex-direction: column;
+    margin-top: 0.85rem;
+    padding: 0.6rem 0.6rem 0.55rem;
+    border: 2px solid var(--rule);
+    background-color: var(--surface);
+    background-image: radial-gradient(
+      var(--texture-dot) 0.7px,
+      transparent 0.8px
+    );
+    background-size: 11px 11px;
+    box-shadow: 3px 3px 0 var(--shadow-ink);
+    text-align: left;
+  }
+
+  .word-search__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .word-search__title {
+    margin: 0;
+    color: var(--ink-strong);
+    font-family: var(--font-serif);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .word-search__progress {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .word-search__hint {
+    margin: 2px 0 6px;
+    color: var(--ink-muted);
+    font-size: 0.7rem;
+    font-style: italic;
+    line-height: 1.2;
+  }
+
+  .word-search__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-size, 7), 1fr);
+    gap: 2px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .word-search__cell {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--rule) 18%, transparent);
+    background: transparent;
+    color: var(--ink-strong);
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: crosshair;
+    transition:
+      background-color 0.1s ease,
+      color 0.1s ease;
+  }
+
+  .word-search__cell:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .word-search__cell.is-picked {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .word-search__cell.is-found {
+    border-color: var(--word-bg, var(--accent));
+    background: var(--word-bg, var(--accent));
+    color: var(--word-ink, var(--accent-ink));
+  }
+
+  .word-search__words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 6px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .word-search__words li {
+    padding: 2px 8px;
+    border: 1.5px solid color-mix(in srgb, var(--rule) 55%, transparent);
+    border-radius: 999px;
+    background: var(--surface-mid);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    line-height: 1.35;
+    transition:
+      background-color 0.16s ease,
+      color 0.16s ease,
+      border-color 0.16s ease;
+  }
+
+  .word-search__words li.is-found {
+    border-color: var(--word-bg, var(--accent));
+    background: var(--word-bg, var(--accent));
+    color: var(--word-ink, var(--accent-ink));
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+
   /* Coupon ---------------------------------------------------------------- */
   /* Mailto fallback when PUBLIC_WEB3FORMS_KEY is absent -------------------- */
   .contact-fallback {
@@ -525,7 +964,7 @@
   .contact-fallback__note {
     max-width: 44ch;
     color: var(--ink-muted);
-    font-size: 12px;
+    font-size: 0.82rem;
     font-style: italic;
     line-height: 1.4;
   }
@@ -537,7 +976,7 @@
 
   .contact-fallback__mail {
     color: var(--ink);
-    font-size: 12px;
+    font-size: 0.82rem;
     font-weight: 700;
     text-decoration: none;
     border-bottom: 1px dashed var(--ink);

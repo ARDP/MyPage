@@ -32,8 +32,8 @@ Requires Node **22.12+**.
 ### Testing
 
 ```sh
-npm test            # Vitest: project-data integrity + WCAG contrast
-npm run test:e2e    # Playwright: theme, modal, analytics, responsive, SEO, a11y
+npm test            # Vitest: data, WCAG contrast, form guards, headers, JSON-LD
+npm run test:e2e    # Playwright: theme, modal, analytics, responsive, SEO, a11y, form abuse
 ```
 
 The first local E2E run needs Chromium:
@@ -63,7 +63,8 @@ src/
 │   ├── index.astro
 │   └── robots.txt.ts        # Generated at build time
 ├── scripts/analytics.ts     # Dwell time, scroll depth, modal + CTA events
-├── scripts/contactForm.ts   # Contact form validation and spam guards
+├── scripts/contactForm.ts   # Contact form validation, sanitization, spam guards
+├── scripts/jsonLd.ts        # Safe JSON-LD serialization for the <script> tag
 └── styles/global.css        # Tailwind entry + design tokens
 
 tests/
@@ -140,18 +141,32 @@ The footer renders a name / email / message strip below the three panels and kee
 
 `src/scripts/contactForm.ts` holds the checks, covered by `tests/unit/contactForm.test.ts`:
 
-| Layer                                                | What it stops                                      | Bypassable? |
-| :--------------------------------------------------- | :------------------------------------------------- | :---------- |
-| Off-screen `botcheck` honeypot                       | Form-filling bots (silently dropped, fake success) | Yes         |
-| 3-second fill-time floor                             | Instant scripted posts                             | Yes         |
-| Field + link validation (10–2000 chars, max 1 link)  | Empty, malformed, and link-spam messages           | Yes         |
-| One-hour cap of 3 sends per browser (`localStorage`) | Accidental double submits, casual abuse            | Yes         |
-| Web3Forms spam filter + domain allowlist             | Spam from other origins and known junk             | Server-side |
-| Gmail spam filtering                                 | Whatever still arrives                             | Server-side |
+| Layer                                                               | What it stops                                      | Bypassable? |
+| :------------------------------------------------------------------ | :------------------------------------------------- | :---------- |
+| Off-screen `botcheck` honeypot                                      | Form-filling bots (silently dropped, fake success) | Yes         |
+| 3-second fill-time floor                                            | Instant scripted posts                             | Yes         |
+| Text sanitization (unicode, control chars, zero-width, line breaks) | Header injection, hidden links, binary junk        | Yes         |
+| Markup / script / `data:` URL rejection                             | HTML, `<script>`, event handlers, executable URLs  | Yes         |
+| Upload rejection (no file input, no `File`, no base64/data blobs)   | Image and file payloads pasted into the message    | Yes         |
+| Field + link validation (2–80 name, 10–2000 message, max 1 link)    | Empty, malformed, and link-spam messages           | Yes         |
+| 10-second cooldown between sends                                    | Holding Enter / double-clicking the button         | Yes         |
+| One-hour cap of 3 sends per browser (`localStorage` + memory)       | Accidental double submits, casual abuse            | Yes         |
+| Web3Forms spam filter + domain allowlist                            | Spam from other origins and known junk             | Server-side |
+| Gmail spam filtering                                                | Whatever still arrives                             | Server-side |
 
-The client checks are convenience and quota protection, **not** a security boundary: all of them can be skipped by posting to the endpoint directly. Add an [hCaptcha or reCAPTCHA](https://docs.web3forms.com/) checkbox inside the form if junk still gets through; keep the honeypot and timing checks either way.
+The client checks are convenience and quota protection, **not** a security boundary: all of them can be skipped by posting to the endpoint directly. The form is text-only on purpose — it never renders submitted text as HTML and never accepts files. Add an [hCaptcha or reCAPTCHA](https://docs.web3forms.com/) checkbox inside the form if junk still gets through; keep the honeypot and timing checks either way.
+
+`npm audit --omit=dev --audit-level=high` runs in CI and gates anything that ships to visitors. Remaining advisories in build-only packages (Astro, sharp, esbuild) are reported but not shipped: the site is a static export with no server image endpoint. The upgrade path is Astro 7, which requires Node **22.23.4+**.
 
 **DDoS:** the page itself is static on Vercel's edge, so a traffic flood costs you nothing beyond normal CDN usage and never reaches your origin. Form abuse hits `api.web3forms.com`, not your site; if their endpoint is unavailable, the form shows the error state pointing at the email link. There is no server for an attacker to exhaust, which is the main reason to stay on a form service rather than add a Vercel function for this.
+
+## Security
+
+- **Headers:** `vercel.json` sends a restrictive Content Security Policy, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, a referrer policy, a permissions policy, HSTS, and cross-origin opener/resource headers. The CSP allows scripts, connections, and frames only from this site, Google Tag Manager / GA4, and the Web3Forms endpoint.
+- **No dynamic HTML:** page content is rendered by Astro, which escapes values by default. The one `set:html` for JSON-LD goes through `src/scripts/jsonLd.ts`, which escapes `<`, `>`, `&`, U+2028, and U+2029 so structured data cannot close its `<script>` tag. The other `set:html` is a fixed, build-time SVG motif.
+- **No admin surface:** there is no `/admin` route, login, dashboard, or privileged action. The word "admin" appears only in project copy ("club admins") and in the GA4 setup note in this README.
+- **No secrets in the repo:** `.env` is ignored; `.env.example` contains only public build-time IDs and empty placeholders. The Web3Forms key is public by design and restricted by domain on their side.
+- **Dependency gate:** CI runs `npm audit --omit=dev --audit-level=high`. Only the production tree is gated because Astro, sharp, and esbuild run at build time; none of their advisories affect the static output visitors receive.
 
 ## Notes
 

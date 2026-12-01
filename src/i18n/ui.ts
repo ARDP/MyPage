@@ -60,14 +60,9 @@ const en = {
     "Information Engineer with 11 years of experience designing, building, and maintaining scalable full-stack web applications. Specialized in React.js, TypeScript, Node.js, and .NET/C# with advanced hands-on experience in AWS cloud environments. Proven track record leading front-end architecture, mentoring developers, and collaborating with international remote teams in English and Spanish.",
 
   "about.bubble": "Who are you?",
-  "about.caption": "No. 11 — the author, in his natural habitat.",
 
   "skills.sticker": "The Stack ✦",
   "skills.heading": "Skills",
-  "skills.note": "the crossroads",
-  "skills.also": "Also:",
-  "skills.list":
-    "Angular, Blazor, C#, SQL Server, MongoDB, MySQL, Azure, GCP, Docker, Hasura, Prisma, Python.",
 
   "experience.sticker": "The Record ✦",
   "experience.heading": "Career Ledger",
@@ -119,7 +114,6 @@ const en = {
   "contact.form.label": "// Send a Message",
   "contact.form.hint":
     "I read every message and reply within a couple of days.",
-  "contact.form.doodle": "beep. say hi.",
   "contact.form.name": "Name",
   "contact.form.email": "Email",
   "contact.form.message": "Message",
@@ -129,15 +123,20 @@ const en = {
   "contact.form.error": "Couldn't send that. Email me directly instead.",
   "contact.form.rate":
     "Too many messages from this browser. Try later or email me directly.",
+  "contact.form.wait":
+    "Just a moment — wait a few seconds before sending another message.",
   "contact.form.invalidName": "Add your name (at least 2 characters).",
   "contact.form.invalidEmail": "That email address doesn't look right.",
   "contact.form.invalidMessage":
-    "Message should be 10–2000 characters with at most one link.",
+    "Message should be 10–2000 characters of plain text with at most one link.",
   "contact.form.subject": "New message from your portfolio",
   "contact.form.fallbackNote": "The form is off duty — email still works.",
   "contact.form.fallbackCta": "Email me",
 
   "laugh.heading": "Daily Laugh",
+  "laugh.wordSearch": "Word Search",
+  "laugh.wordSearchHint": "Drag across a word to find it.",
+  "laugh.wordSearchSolved": "You found them all!",
 
   "coupon.limited": "Limited time",
   "coupon.title": "TECH CONSULT",
@@ -206,14 +205,9 @@ const es: Dictionary = {
     "Ingeniero en Informática con 11 años de experiencia diseñando, construyendo y manteniendo aplicaciones web full stack escalables. Especializado en React.js, TypeScript, Node.js y .NET/C#, con experiencia práctica avanzada en entornos cloud de AWS. Trayectoria comprobada liderando arquitectura front-end, mentorizando desarrolladores y colaborando con equipos remotos internacionales en inglés y español.",
 
   "about.bubble": "¿Quién eres tú?",
-  "about.caption": "N.º 11 — el autor, en su hábitat natural.",
 
   "skills.sticker": "El Stack ✦",
   "skills.heading": "Habilidades",
-  "skills.note": "el cruce de caminos",
-  "skills.also": "También:",
-  "skills.list":
-    "Angular, Blazor, C#, SQL Server, MongoDB, MySQL, Azure, GCP, Docker, Hasura, Prisma, Python.",
 
   "experience.sticker": "La Trayectoria ✦",
   "experience.heading": "Trayectoria Profesional",
@@ -263,7 +257,6 @@ const es: Dictionary = {
   "contact.kettle": "la tetera está puesta.",
   "contact.ps": "p.s. el correo es la vía más rápida.",
   "contact.form.label": "// Enviar un Mensaje",
-  "contact.form.doodle": "bip. di hola.",
   "contact.form.hint": "Leo cada mensaje y respondo en un par de días.",
   "contact.form.name": "Nombre",
   "contact.form.email": "Correo",
@@ -274,16 +267,21 @@ const es: Dictionary = {
   "contact.form.error": "No se pudo enviar. Escríbeme directo por correo.",
   "contact.form.rate":
     "Demasiados mensajes desde este navegador. Intenta más tarde o escríbeme directo.",
+  "contact.form.wait":
+    "Un momento — espera unos segundos antes de enviar otro mensaje.",
   "contact.form.invalidName": "Escribe tu nombre (mínimo 2 caracteres).",
   "contact.form.invalidEmail": "Ese correo no parece válido.",
   "contact.form.invalidMessage":
-    "El mensaje debe tener entre 10 y 2000 caracteres y como máximo un enlace.",
+    "El mensaje debe tener entre 10 y 2000 caracteres de texto plano y como máximo un enlace.",
   "contact.form.subject": "Nuevo mensaje desde tu portafolio",
   "contact.form.fallbackNote":
     "El formulario está descansando — el correo sigue funcionando.",
   "contact.form.fallbackCta": "Escríbeme",
 
   "laugh.heading": "Chiste del Día",
+  "laugh.wordSearch": "Sopa de letras",
+  "laugh.wordSearchHint": "Arrastra sobre una palabra para encontrarla.",
+  "laugh.wordSearchSolved": "¡Encontraste todas!",
 
   "coupon.limited": "Tiempo limitado",
   "coupon.title": "CONSULTA TECH",

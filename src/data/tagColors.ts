@@ -40,6 +40,12 @@ export const TAG_COLORS: Record<string, TagColor> = {
   Microservices: { bg: "#334155", fg: "#FFFFFF" },
   Shopify: { bg: "#95BF47", fg: "#000000" },
 
+  // Web3 platform work
+  MetaMask: { bg: "#F6851B", fg: "#000000" },
+  "Factory Pattern": { bg: "#7C3AED", fg: "#FFFFFF" },
+  Web3: { bg: "#0EA5E9", fg: "#000000" },
+  "Team Lead": { bg: "#0F766E", fg: "#FFFFFF" },
+
   // Scope labels reuse the Power Pickleball accent
   "Multi-role UX": { bg: "#008080", fg: "#FFFFFF" },
   Leagues: { bg: "#008080", fg: "#FFFFFF" },

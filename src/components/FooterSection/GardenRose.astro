@@ -1,0 +1,20 @@
+---
+interface Props {
+  tone?: "red" | "white"
+}
+
+const { tone = "white" } = Astro.props
+---
+
+<g class:list={["garden-rose", `garden-rose--${tone}`]}>
+  <circle class="garden-rose__petal" cx="0" cy="-6" r="4.4"></circle>
+  <circle class="garden-rose__petal" cx="5.4" cy="-1.7" r="4.4"></circle>
+  <circle class="garden-rose__petal" cx="3.3" cy="4.6" r="4.4"></circle>
+  <circle class="garden-rose__petal" cx="-3.3" cy="4.6" r="4.4"></circle>
+  <circle class="garden-rose__petal" cx="-5.4" cy="-1.7" r="4.4"></circle>
+  <circle class="garden-rose__center" r="3.4"></circle>
+  <path
+    class="garden-line garden-line--thin"
+    d="M-2 -1 C 0 -3 3 -2 2 1 C 1 3 -2 2 -1 0"
+  ></path>
+</g>

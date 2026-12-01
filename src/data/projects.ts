@@ -8,6 +8,8 @@ export interface CaseStudy {
   solution: string[]
   outcome: string[]
   stat?: { value: string; label: string }
+  /** Overrides the case-file link label when the link is a live product. */
+  linkLabel?: string
 }
 
 export interface Project {
@@ -205,16 +207,50 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "metareport",
     title: "MetaReport",
     description:
-      "Real-time dashboards that turn reporting data into decisions.",
+      "Led the front end of a Web3 information hub — NFT mint feeds, collection rankings and wallet-native access on top of fragmented market APIs.",
     href: "https://metareport.io",
     cta: "View Project",
-    accent: "#111111",
-    bgColor: "#f9f9f9",
+    accent: "#7c3aed",
+    bgColor: "#eee9ff",
     span: "md:col-span-4",
     variant: "strip",
-    tags: ["Next.js", "GraphQL", "Recharts"],
+    tags: [
+      "Next.js",
+      "GraphQL",
+      "MetaMask",
+      "Factory Pattern",
+      "Web3",
+      "Team Lead",
+    ],
+    caseStudy: {
+      industry: "Web3",
+      tagline: "One hub for NFT data, news and the people behind the tokens.",
+      challenge:
+        "NFT information was scattered across marketplaces, indexers and analytics providers, and no single API covered mint activity, collection rankings, floor prices and metadata with the same accuracy. Each provider shipped its own schema, rate limits and gaps, while the product needed live mint feeds, trend tables and MetaMask wallet access in one fast dashboard. Without a shared data layer, every new widget would have meant another bespoke integration.",
+      solution: [
+        "Led the front-end team for the platform: set the component architecture, reviewed delivery and kept every dashboard surface consistent as the product grew.",
+        "Integrated MetaMask so visitors could connect a wallet, read account state and move through the hub with wallet-native identity.",
+        "Applied a factory pattern to the data layer, normalizing each marketplace and analytics API behind one provider interface so views never depended on a single vendor.",
+        "Audited the available NFT data APIs, mapped what each one actually covered and added fallbacks for missing mint events, collection stats and metadata.",
+        "Built the dashboard views — Now Minting, Fresh Mints, Top Projects and Trending Collections — with ranking, volume, floor price and creator data.",
+        "Implemented the Next.js and GraphQL front end with cached queries, loading skeletons and responsive layouts built for dense data.",
+      ],
+      outcome: [
+        "A single, resilient data layer over several imperfect third-party APIs.",
+        "The front-end team could ship new widgets against a stable contract instead of re-integrating a provider each time.",
+        "Wallet-native access through MetaMask, with one consistent identity across the hub.",
+        "A dashboard that turns scattered NFT activity into a readable daily overview.",
+        "A foundation designed to extend from NFTs into the wider Web3 ecosystem.",
+      ],
+      stat: {
+        value: "Front End",
+        label: "team led from architecture to delivery",
+      },
+      linkLabel: "Visit MetaReport ↗",
+    },
   },
   {
     slug: "tipxy",
@@ -247,6 +283,7 @@ export const projects: Project[] = [
         "A standalone front end the team can evolve without touching the shop theme.",
       ],
       stat: { value: "16", label: "flavor dimensions shoppers can tune" },
+      linkLabel: "See it live ↗",
     },
   },
   {

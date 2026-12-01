@@ -1,0 +1,108 @@
+---
+import WoodsTree from "./WoodsTree.astro"
+import WoodsMushrooms from "./WoodsMushrooms.astro"
+---
+
+<div class="hero-woods" aria-hidden="true">
+  <div class="hero-woods__wash"></div>
+
+  <svg
+    class="hero-woods__tree hero-woods__tree--left"
+    viewBox="0 0 360 900"
+    preserveAspectRatio="xMinYMax slice"
+    focusable="false"
+  >
+    <WoodsTree />
+  </svg>
+
+  <svg
+    class="hero-woods__tree hero-woods__tree--right"
+    viewBox="0 0 360 900"
+    preserveAspectRatio="xMaxYMax slice"
+    focusable="false"
+  >
+    <WoodsTree />
+  </svg>
+
+  <svg
+    class="hero-woods__ground"
+    viewBox="0 0 1200 190"
+    preserveAspectRatio="xMidYMax meet"
+    focusable="false"
+  >
+    <path
+      class="woods-ground-wash"
+      d="M 0 190 L 0 158 C 76 150 122 160 196 152 C 268 144 318 168 392 160 C 452 154 486 170 544 166 C 604 162 628 144 692 150 C 760 156 792 174 858 166 C 920 158 962 140 1024 148 C 1096 158 1152 146 1200 154 L 1200 190 Z"
+    />
+    <path
+      class="woods-ink woods-stroke--grass"
+      d="M 26 190 C 32 170 34 160 40 148 M 44 190 C 48 172 52 164 60 156 M 90 190 C 92 176 96 168 102 160 M 150 188 C 154 170 158 160 168 150 M 210 186 C 214 172 218 164 226 156 M 294 188 C 300 172 306 164 314 156 M 318 188 C 324 176 330 170 340 164 M 360 190 C 364 178 370 172 378 166 M 470 190 C 474 180 480 174 488 168 M 640 190 C 644 180 650 174 658 168"
+    />
+    <path
+      class="woods-ink woods-stroke--grass"
+      d="M 840 188 C 846 170 850 160 858 150 M 866 188 C 870 174 876 166 884 158 M 922 190 C 926 176 932 168 940 160 M 1016 188 C 1020 172 1026 164 1034 154 M 1072 190 C 1076 174 1082 166 1090 158 M 1136 188 C 1140 172 1146 164 1154 156 M 1164 190 C 1168 180 1174 174 1182 168"
+    />
+    <path
+      class="woods-path"
+      d="M 392 190 C 442 178 480 184 522 174 C 566 164 606 178 654 170 C 692 164 722 174 760 168"
+    />
+    <path
+      class="woods-ink woods-stroke--fern"
+      d="M 104 188 C 110 164 110 146 102 128 M 106 168 C 116 160 124 156 134 156 M 104 154 C 114 146 120 142 130 142 M 103 142 C 94 136 86 134 78 136"
+    />
+    <path
+      class="woods-ink woods-stroke--fern"
+      d="M 1078 188 C 1082 162 1080 142 1070 124 M 1076 166 C 1086 158 1094 154 1104 154 M 1074 152 C 1064 146 1056 144 1048 146 M 1072 138 C 1082 130 1088 126 1098 126"
+    />
+
+    <!-- daisies -->
+    <g transform="translate(398 166)">
+      <path class="woods-ink woods-stroke--grass" d="M 0 24 C 1 14 1 6 0 -2" />
+      <g class="woods-flower">
+        <ellipse cx="-7" cy="-8" rx="4" ry="8" transform="rotate(-32 -7 -8)" />
+        <ellipse cx="7" cy="-8" rx="4" ry="8" transform="rotate(32 7 -8)" />
+        <ellipse cx="-7" cy="0" rx="4" ry="8" transform="rotate(32 -7 0)" />
+        <ellipse cx="7" cy="0" rx="4" ry="8" transform="rotate(-32 7 0)" />
+        <circle cx="0" cy="-4" r="3" />
+      </g>
+    </g>
+    <g transform="translate(1114 164) scale(0.82)">
+      <path class="woods-ink woods-stroke--grass" d="M 0 26 C 1 16 1 6 0 -2" />
+      <g class="woods-flower">
+        <ellipse cx="-7" cy="-8" rx="4" ry="8" transform="rotate(-32 -7 -8)" />
+        <ellipse cx="7" cy="-8" rx="4" ry="8" transform="rotate(32 7 -8)" />
+        <ellipse cx="-7" cy="0" rx="4" ry="8" transform="rotate(32 -7 0)" />
+        <ellipse cx="7" cy="0" rx="4" ry="8" transform="rotate(-32 7 0)" />
+        <circle cx="0" cy="-4" r="3" />
+      </g>
+    </g>
+
+    <!-- a playing card dropped in the grass -->
+    <g class="woods-card" transform="translate(776 156) rotate(-12)">
+      <rect
+        class="woods-ink woods-fill--paper"
+        x="-15"
+        y="-21"
+        width="30"
+        height="42"
+        rx="3"
+      />
+      <path
+        class="woods-ink woods-stroke--thin"
+        d="M 0 8 C -10 -2 -6 -12 0 -6 C 6 -12 10 -2 0 8 Z"
+      />
+      <path
+        class="woods-ink woods-stroke--thin"
+        d="M -10 -16 l 5 5 M 10 -16 l -5 5 M -10 12 l 5 -5 M 10 12 l -5 -5"
+      />
+    </g>
+
+    <WoodsMushrooms transform="translate(190 154) scale(0.96)" />
+    <WoodsMushrooms transform="translate(1006 148) scale(0.78)" />
+    <WoodsMushrooms transform="translate(1186 158) scale(0.5)" />
+  </svg>
+
+  <span class="hero-woods__spore hero-woods__spore--a"></span>
+  <span class="hero-woods__spore hero-woods__spore--b"></span>
+  <span class="hero-woods__spore hero-woods__spore--c"></span>
+</div>

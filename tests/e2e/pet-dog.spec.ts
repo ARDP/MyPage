@@ -35,5 +35,29 @@ test("the coupon dachshund matches the hero size and can be petted", async ({
       .evaluate((element) => getComputedStyle(element).animationName),
   ).toBe("pet-dog-heart")
 
+  const motion = await dog.evaluate((element) => {
+    const lean = element.querySelector(".pet-dog__lean")
+    const body = element.querySelector(".pet-dog__body")
+    const head = element.querySelector(".pet-dog__head")
+    return {
+      leanAnimation: lean ? getComputedStyle(lean).animationName : null,
+      leanBox: lean ? getComputedStyle(lean).transformBox : null,
+      bodyInLean: Boolean(body?.closest(".pet-dog__lean")),
+      headInLean: Boolean(head?.closest(".pet-dog__lean")),
+      bodyAnimation: body ? getComputedStyle(body).animationName : null,
+      headAnimation: head ? getComputedStyle(head).animationName : null,
+    }
+  })
+
+  // The head and body lean out of the hole together. Moving only the head
+  // made it slide off the neck, so the shared lean group carries the motion
+  // and pivots on the rabbit hole instead of nudging either layer alone.
+  expect(motion.leanAnimation).toBe("pet-dog-lean")
+  expect(motion.leanBox).toBe("view-box")
+  expect(motion.bodyInLean).toBe(true)
+  expect(motion.headInLean).toBe(true)
+  expect(motion.bodyAnimation).toBe("none")
+  expect(motion.headAnimation).toBe("none")
+
   await expect(dog).not.toHaveClass(/is-petting/, { timeout: 2000 })
 })

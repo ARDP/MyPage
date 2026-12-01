@@ -13,7 +13,7 @@
     border: 3px solid var(--ink-strong);
     box-shadow: 5px 5px 0 var(--shadow-ink);
     font-family: var(--font-serif);
-    font-size: 10px;
+    font-size: 0.7rem;
     font-weight: 900;
     letter-spacing: 0.16em;
     line-height: 1;
@@ -63,6 +63,14 @@
   .next-section:focus-visible {
     outline: 3px solid var(--ink-strong);
     outline-offset: 3px;
+  }
+
+  /* Night edition: same trick as the nameplate — the yellow sticker becomes a
+     light paper scrap with dark ink so it keeps its colour-changing identity. */
+  html.dark .next-section {
+    background: #f4ecda;
+    color: #14100b;
+    border-color: #14100b;
   }
 
   @media (max-width: 640px) {

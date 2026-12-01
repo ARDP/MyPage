@@ -3,8 +3,390 @@
      starts below the fold. The offsets cover the page padding, utility bar,
      and paper padding above the section. */
   .hero-banner {
+    --hero-soil-height: clamp(110px, 16vh, 220px);
     min-height: calc(100vh - 86px);
     min-height: calc(100svh - 86px);
+    /* The scroll cue clears the soil band so it stays on the printed floor. */
+    padding-bottom: calc(var(--hero-soil-height) + 2rem);
+    isolation: isolate;
+  }
+
+  /* The Wonderland woods sit on their own layer behind everything else in the
+     cover, so the masthead, notes, and dog all stay crisp on top. */
+  .hero-banner > :not(.hero-woods):not(.hero-soil) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-woods {
+    --woods-ink: #2c241c;
+    --woods-bark: #c9a06d;
+    --woods-sage: #8fb184;
+    --woods-blue: #8fb6cf;
+    --woods-lilac: #b9a4cf;
+    --woods-coral: #d18a72;
+    --woods-ochre: #cfa25f;
+    --woods-paper: #fffdf5;
+    --woods-stem: #f7ead2;
+    --woods-spot: #fffdf5;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* A loose watercolor wash: sage in the left corner, blue in the right, warm
+     ochre along the floor, over the printed paper. Kept low so the type wins. */
+  .hero-woods__wash {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        115% 78% at 0% 10%,
+        color-mix(in srgb, var(--woods-sage) 34%, transparent),
+        transparent 62%
+      ),
+      radial-gradient(
+        105% 75% at 100% 16%,
+        color-mix(in srgb, var(--woods-blue) 28%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        130% 65% at 50% 112%,
+        color-mix(in srgb, var(--woods-ochre) 26%, transparent),
+        transparent 68%
+      ),
+      linear-gradient(
+        180deg,
+        transparent 58%,
+        color-mix(in srgb, var(--woods-paper) 55%, transparent)
+      );
+  }
+
+  .hero-woods__tree {
+    position: absolute;
+    top: -2%;
+    bottom: 0;
+    width: clamp(112px, 29vw, 350px);
+    height: 104%;
+    opacity: 0.82;
+    -webkit-mask-image:
+      linear-gradient(to right, #000 0%, #000 46%, transparent 94%),
+      linear-gradient(to bottom, transparent 0%, transparent 2%, #000 14%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, #000 0%, #000 46%, transparent 94%),
+      linear-gradient(to bottom, transparent 0%, transparent 2%, #000 14%);
+    mask-composite: intersect;
+  }
+
+  /* The left tree's branches reach across the nameplate and the "In this
+     issue" index. Fade them out before the copy starts so only the trunk's
+     inked edge remains beside the text. */
+  .hero-woods__tree--left {
+    left: 0;
+    -webkit-mask-image:
+      linear-gradient(to right, #000 0, #000 52px, transparent 74px),
+      linear-gradient(to bottom, transparent 0%, transparent 2%, #000 14%);
+    mask-image:
+      linear-gradient(to right, #000 0, #000 52px, transparent 74px),
+      linear-gradient(to bottom, transparent 0%, transparent 2%, #000 14%);
+  }
+
+  .hero-woods__tree--right {
+    right: 0;
+    transform: scaleX(-1);
+  }
+
+  .hero-woods__ground {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--hero-soil-height) - 4px);
+    left: 0;
+    width: 100%;
+    height: auto;
+    opacity: 0.8;
+    mask-image: linear-gradient(to top, #000 48%, transparent 100%);
+  }
+
+  /* Below the grass line the floor becomes a mossy bank, then fades into the
+     colour the next chapter opens on. No hard rule and no white seam. */
+  .hero-soil {
+    /* Forest-floor greens: deep moss under the grass, lichen and then the
+       paper stock of the next section. */
+    --soil-1: #4a5f40;
+    --soil-2: #5b734c;
+    --soil-3: #7b9365;
+    --soil-4: #a6b88f;
+    --soil-end: color-mix(in srgb, #a4bd9b 10%, var(--surface));
+    --soil-stone: rgba(236, 243, 224, 0.2);
+    --soil-detail: #dbe4cc;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    height: var(--hero-soil-height);
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 26% 58% at 18% 38%,
+        color-mix(in srgb, #78915f 26%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 30% 54% at 82% 44%,
+        color-mix(in srgb, #3f5537 24%, transparent),
+        transparent 74%
+      ),
+      radial-gradient(
+        ellipse 34% 48% at 52% 66%,
+        color-mix(in srgb, #dbe4cc 18%, transparent),
+        transparent 76%
+      ),
+      radial-gradient(
+        ellipse 30px 8px at 9% 36%,
+        var(--soil-stone),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 18px 5px at 23% 62%,
+        var(--soil-stone),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 22px 6px at 41% 28%,
+        var(--soil-stone),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 34px 9px at 58% 54%,
+        var(--soil-stone),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 16px 4px at 73% 34%,
+        var(--soil-stone),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 26px 7px at 88% 66%,
+        var(--soil-stone),
+        transparent 72%
+      ),
+      linear-gradient(
+        180deg,
+        var(--soil-1) 0%,
+        var(--soil-2) 22%,
+        var(--soil-3) 52%,
+        var(--soil-4) 78%,
+        var(--soil-end) 100%
+      );
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 18%,
+      #000 100%
+    );
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%);
+  }
+
+  /* Roots and pebbles cut into the soil. */
+  .hero-soil__details {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--soil-detail);
+    opacity: 0.26;
+  }
+
+  .hero-soil__roots {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  .hero-soil__roots path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .hero-soil__stones {
+    fill: currentColor;
+    opacity: 0.65;
+  }
+
+  /* Ink and wash vocabulary shared by every piece of the drawing. */
+  .hero-woods .woods-ink {
+    fill: none;
+    stroke: var(--woods-ink);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hero-woods .woods-stroke--branch {
+    stroke-width: 4.4;
+  }
+
+  .hero-woods .woods-stroke--twig {
+    stroke-width: 2.5;
+  }
+
+  .hero-woods .woods-stroke--grass {
+    stroke-width: 1.7;
+  }
+
+  .hero-woods .woods-stroke--fern {
+    stroke-width: 1.9;
+  }
+
+  .hero-woods .woods-stroke--thin {
+    stroke-width: 1.2;
+  }
+
+  .hero-woods .woods-fill--bark {
+    fill: color-mix(in srgb, var(--woods-bark) 32%, transparent);
+  }
+
+  .hero-woods .woods-trunk {
+    stroke-width: 2.6;
+  }
+
+  .hero-woods .woods-bark-plates path {
+    fill: color-mix(in srgb, var(--woods-bark) 24%, transparent);
+    stroke: var(--woods-ink);
+    stroke-width: 1;
+    opacity: 0.55;
+  }
+
+  .hero-woods .woods-trunk-shade {
+    fill: color-mix(in srgb, var(--woods-ochre) 20%, transparent);
+  }
+
+  .hero-woods .woods-fill--cream {
+    fill: var(--woods-stem);
+  }
+
+  .hero-woods .woods-fill--paper {
+    fill: var(--woods-paper);
+  }
+
+  .hero-woods .woods-fill--coral {
+    fill: color-mix(in srgb, var(--woods-coral) 82%, transparent);
+  }
+
+  .hero-woods .woods-fill--lilac {
+    fill: color-mix(in srgb, var(--woods-lilac) 84%, transparent);
+  }
+
+  .hero-woods .woods-fill--ochre {
+    fill: color-mix(in srgb, var(--woods-ochre) 84%, transparent);
+  }
+
+  .hero-woods .woods-grain path {
+    fill: none;
+    stroke: var(--woods-ink);
+    stroke-width: 1.1;
+    opacity: 0.34;
+  }
+
+  .hero-woods .woods-hatch path {
+    fill: none;
+    stroke: var(--woods-ink);
+    stroke-width: 1;
+    opacity: 0.26;
+  }
+
+  .hero-woods .woods-knot ellipse {
+    fill: none;
+    stroke: var(--woods-ink);
+    stroke-width: 1.1;
+    opacity: 0.28;
+  }
+
+  .hero-woods .woods-leaf {
+    stroke: var(--woods-ink);
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+  }
+
+  .hero-woods .woods-leaf--sage {
+    fill: color-mix(in srgb, var(--woods-sage) 90%, transparent);
+  }
+
+  .hero-woods .woods-leaf--blue {
+    fill: color-mix(in srgb, var(--woods-blue) 90%, transparent);
+  }
+
+  .hero-woods .woods-leaf--ochre {
+    fill: color-mix(in srgb, var(--woods-ochre) 90%, transparent);
+  }
+
+  .hero-woods .woods-spot ellipse {
+    fill: var(--woods-spot);
+    opacity: 0.82;
+  }
+
+  .hero-woods .woods-gill {
+    stroke-width: 1.1;
+    opacity: 0.55;
+  }
+
+  .hero-woods .woods-flower ellipse {
+    fill: var(--woods-paper);
+    stroke: var(--woods-ink);
+    stroke-width: 1;
+  }
+
+  .hero-woods .woods-flower circle {
+    fill: var(--woods-ochre);
+    stroke: var(--woods-ink);
+    stroke-width: 1;
+  }
+
+  .hero-woods .woods-ground-wash {
+    fill: color-mix(in srgb, var(--woods-sage) 32%, transparent);
+  }
+
+  .hero-woods .woods-path {
+    fill: none;
+    stroke: var(--woods-ink);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 2 8;
+    opacity: 0.3;
+  }
+
+  .hero-woods .woods-card rect {
+    stroke-width: 1.4;
+  }
+
+  .hero-woods__spore {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--woods-ochre);
+    opacity: 0.5;
+  }
+
+  .hero-woods__spore--a {
+    top: 24%;
+    left: 16%;
+  }
+
+  .hero-woods__spore--b {
+    top: 43%;
+    right: 18%;
+  }
+
+  .hero-woods__spore--c {
+    bottom: 31%;
+    left: 27%;
   }
 
   /* Newspaper dateline across the top of the cover. */
@@ -17,7 +399,7 @@
     padding-bottom: 0.375rem;
     border-bottom: 1px solid var(--rule-soft);
     color: var(--ink-muted);
-    font-size: 9px;
+    font-size: 0.65rem;
     font-weight: 900;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -54,11 +436,15 @@
     width: 100%;
   }
 
+  /* The name block sets the measure for the whole left column: the role bar
+     and the contents index are stretched to the width of the longest name
+     line, so all three share one crisp right edge. */
   .hero-cover__main {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    width: 100%;
+    gap: 2.5rem;
+    width: fit-content;
+    max-width: 100%;
     min-width: 0;
   }
 
@@ -69,11 +455,10 @@
     gap: 1.5rem;
   }
 
-  /* Front-page contents index. */
+  /* Front-page contents index. It runs the full width of the header column so
+     its rules line up with the black role bar above instead of stopping short. */
   .hero-contents {
     width: 100%;
-    max-width: 26rem;
-    margin-inline: auto;
   }
 
   .hero-contents__title {
@@ -81,7 +466,7 @@
     padding-top: 0.5rem;
     border-top: 1px solid var(--rule-soft);
     color: var(--ink-muted);
-    font-size: 9px;
+    font-size: 0.65rem;
     font-weight: 900;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -107,7 +492,7 @@
   .hero-contents__list li::before {
     content: counter(heroContents, decimal-leading-zero);
     color: var(--ink-muted);
-    font-size: 9px;
+    font-size: 0.65rem;
     font-weight: 900;
     letter-spacing: 0.08em;
   }
@@ -119,10 +504,10 @@
     justify-content: space-between;
     gap: 0.75rem;
     padding-bottom: 0.15rem;
-    border-bottom: 1px dotted var(--rule-soft);
+    border-bottom: 1px solid var(--rule-faint);
     color: var(--ink);
     font-family: var(--font-serif);
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-decoration: none;
@@ -134,7 +519,7 @@
 
   .hero-contents__list a::after {
     content: "→";
-    font-size: 12px;
+    font-size: 0.8rem;
     line-height: 1;
   }
 
@@ -157,17 +542,13 @@
     }
 
     .hero-cover__main {
-      flex: 1;
+      flex: 0 1 auto;
     }
 
     .hero-cover__aside {
       flex: none;
-      padding-left: 2rem;
-      border-left: 1px solid var(--rule-soft);
-    }
-
-    .hero-contents {
-      margin-inline: 0;
+      padding-left: 0;
+      border-left: 0;
     }
   }
 
@@ -177,7 +558,7 @@
     align-items: center;
     gap: 6px;
     color: var(--ink-muted);
-    font-size: 9px;
+    font-size: 0.65rem;
     font-weight: 900;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -225,7 +606,7 @@
     position: absolute;
     bottom: -14px;
     right: -12px;
-    font-size: 10px;
+    font-size: 0.7rem;
     font-weight: 700;
     border: 2px solid var(--rule);
     padding: 4px 6px;
@@ -260,17 +641,84 @@
     margin-top: -0.15em;
   }
 
-  /* Ink block on the day edition, inverted to white paper at night. */
-  .role-bar {
-    background: #222222;
-    color: #ffffff;
-    transition:
-      background-color 0.25s ease,
-      color 0.25s ease;
+  /* Filter definition only; it must render (not display:none) for Chromium to
+     expose it to CSS, so it is collapsed instead. */
+  .role-bar-rough-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
   }
 
-  /* The dachshund is black ink on a transparent cutout; on the night page it
-     sits on white paper so the lines stay readable. */
+  /* Masthead nameplate: a hand-inked strip, not a UI pill. The cut edge is
+     roughened with a turbulence filter and a misregistered pink layer peeks
+     out below like a second pass through the press. */
+  .role-bar {
+    --role-bar-fill: #1b1611;
+    --role-bar-ink: #fffdf5;
+    --role-bar-pop: #ff8fcf;
+    --role-bar-edge: rgba(255, 253, 245, 0.42);
+    --role-bar-dot: rgba(255, 253, 245, 0.16);
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    color: var(--role-bar-ink);
+    transform: rotate(-1deg);
+    transition: color 0.25s ease;
+  }
+
+  .role-bar::before,
+  .role-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    filter: url(#role-bar-rough);
+    pointer-events: none;
+    transition: background-color 0.25s ease;
+  }
+
+  .role-bar::before {
+    background-color: var(--role-bar-fill);
+    background-image: radial-gradient(
+      var(--role-bar-dot) 0.5px,
+      transparent 0.7px
+    );
+    background-size: 4px 4px;
+    box-shadow: inset 0 0 0 1.5px var(--role-bar-edge);
+  }
+
+  .role-bar::after {
+    inset: -3px;
+    z-index: -2;
+    background: var(--role-bar-pop);
+    transform: translate(2px, 2px) rotate(0.4deg);
+  }
+
+  /* Serif job title over spaced technical type: a printed folio, not a badge. */
+  .role-bar__role {
+    font-family: var(--font-serif);
+    font-size: 1.05em;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+  }
+
+  .role-bar__stack {
+    font-size: 0.95em;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  /* The divider is a hand-slapped slash in the under-print colour. */
+  .role-bar__sep {
+    color: var(--role-bar-pop);
+    font-weight: 900;
+    transform: rotate(12deg) scaleY(1.4);
+  }
+
+  /* The dachshund is black ink and white body on a transparent cutout, so it
+     reads on both the light and night paper without a backing plate. */
   .hero-dog {
     transition: background-color 0.25s ease;
   }
@@ -321,14 +769,20 @@
     transform: translate(-50%, -50%) rotate(-8deg);
   }
 
+  /* The script re-rolls --fart-duration per poke so the puff lives exactly as
+     long as the randomised sound. 900ms is the fallback for no-script. */
   .hero-dog-wrap.is-farting .hero-dog-puff {
-    animation: heroDogPuff 900ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    animation: heroDogPuff var(--fart-duration, 900ms)
+      cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
   }
 }
 
 html.dark .role-bar {
-  background: #ffffff;
-  color: #000000;
+  --role-bar-fill: #f4ecda;
+  --role-bar-ink: #14100b;
+  --role-bar-pop: #ff715b;
+  --role-bar-edge: rgba(20, 16, 11, 0.4);
+  --role-bar-dot: rgba(20, 16, 11, 0.14);
 }
 
 /* Scrapbook squiggle under the masthead. Extra class beats the project
@@ -348,7 +802,7 @@ html.dark .role-bar {
   }
 }
 
-/* The hire CTA is a hot-pink sticker in both editions. */
+/* The hire CTA is a hot-pink sticker by day and an accent-coral one at night. */
 .hire-cta {
   background-color: #ff8fcf;
   color: #111111;
@@ -366,10 +820,79 @@ html.dark .role-bar {
   outline-color: var(--ink-strong);
 }
 
-html.dark .hero-dog {
-  background-color: #ffffff;
-  border: 2px solid var(--rule);
-  box-shadow: 4px 4px 0 var(--shadow-ink);
+/* Night edition: the sticker flips from hot pink to the accent coral, the same
+   way the nameplate under the masthead swaps its fill and ink. */
+html.dark .hire-cta {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* On the night page the dog sits straight on the paper: no white plate and
+   none of the clipped-print frame that `.print-photo` adds. */
+html.dark .hero-dog.print-photo {
+  background-color: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+/* Night edition: chalk ink with deeper, cooler washes so the woods read as a
+   moonlit edge rather than a bright day scene. */
+html.dark .hero-woods {
+  --woods-ink: #efe6d5;
+  --woods-bark: #63492f;
+  --woods-sage: #4d6a4e;
+  --woods-blue: #476478;
+  --woods-lilac: #655480;
+  --woods-coral: #774b3f;
+  --woods-ochre: #6b5631;
+  --woods-paper: #191712;
+  --woods-stem: #8d7c60;
+  --woods-spot: #c9bda6;
+}
+
+html.dark .hero-woods__wash {
+  background:
+    radial-gradient(
+      115% 78% at 0% 10%,
+      color-mix(in srgb, var(--woods-sage) 34%, transparent),
+      transparent 64%
+    ),
+    radial-gradient(
+      105% 75% at 100% 16%,
+      color-mix(in srgb, var(--woods-blue) 30%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      130% 65% at 50% 112%,
+      color-mix(in srgb, var(--woods-ochre) 26%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 58%,
+      color-mix(in srgb, var(--woods-paper) 45%, transparent)
+    );
+}
+
+html.dark .hero-woods__tree {
+  opacity: 0.7;
+}
+
+html.dark .hero-woods__ground {
+  opacity: 0.6;
+}
+
+/* Night soil: a cooler, deeper cross-section with pale roots so the band still
+   reads when it meets the next chapter. */
+html.dark .hero-soil {
+  --soil-1: #1c2a1a;
+  --soil-2: #263721;
+  --soil-3: #32462b;
+  --soil-4: #405738;
+  --soil-end: color-mix(in srgb, #2c3a33 42%, var(--surface));
+  --soil-stone: rgba(233, 227, 213, 0.13);
+  --soil-detail: #b9c4a8;
 }
 
 @keyframes heroDogPuff {

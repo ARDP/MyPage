@@ -27,12 +27,15 @@ test("poking the dachshund's rear makes it fart", async ({ page }) => {
   )
 
   await butt.click()
-  await page.waitForTimeout(120)
-
   await expect(wrap).toHaveClass(/is-farting/)
-  expect(
-    await puff.evaluate((element) => getComputedStyle(element).animationName),
-  ).toBe("heroDogPuff")
+  // The puff's length is randomised, so poll for it rather than assuming a
+  // fixed time window.
+  await expect
+    .poll(
+      () => puff.evaluate((element) => getComputedStyle(element).animationName),
+      { timeout: 2000 },
+    )
+    .toBe("heroDogPuff")
   // Only the puff reacts; the drawing itself must stay perfectly still.
   expect(
     await page
@@ -46,5 +49,6 @@ test("poking the dachshund's rear makes it fart", async ({ page }) => {
     ),
   ).toBeGreaterThan(0)
 
-  await expect(wrap).not.toHaveClass(/is-farting/, { timeout: 2000 })
+  // A rare long fart keeps the class on for up to ~5s, so allow for that.
+  await expect(wrap).not.toHaveClass(/is-farting/, { timeout: 9000 })
 })
