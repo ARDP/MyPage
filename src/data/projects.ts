@@ -8,6 +8,8 @@ export interface CaseStudy {
   solution: string[]
   outcome: string[]
   stat?: { value: string; label: string }
+  /** Overrides the case-file link label when the link is a live product. */
+  linkLabel?: string
 }
 
 export interface Project {
@@ -34,7 +36,7 @@ export const projects: Project[] = [
     slug: "daka",
     title: "Daka",
     description:
-      "Leading a refactor of the Medusa.js core to standardize API consumption, re-engineering the location hierarchy to parish-level granularity through custom ETL pipelines, and resolving 2,300+ linter and architectural issues across Next.js and NestJS codebases.",
+      "2,300+ architectural issues cleared from a live Medusa.js storefront, and delivery zones rebuilt to parish level.",
     cta: "View Case",
     accent: "#c81e1e",
     bgColor: "#fdeaea",
@@ -73,7 +75,7 @@ export const projects: Project[] = [
     slug: "hellofund",
     title: "HelloFund",
     description:
-      "Led migration to React/Next.js, integrating Salesforce and Stripe. Built a high-security donation pipeline, optimized transaction workflows, reduced platform downtime, and mentored junior developers to improve front-end quality.",
+      "Rebuilt a codebase that was capping growth into a full event-fundraising suite — auctions, raffles, mobile bidding and ticketing — and mentored the front-end team through it.",
     href: "https://www.capicua.com/work/hellofund",
     cta: "View Case",
     accent: "#0f766e",
@@ -104,7 +106,7 @@ export const projects: Project[] = [
     slug: "power-pickleball",
     title: "Power Pickleball",
     description:
-      "Architected tournament management tools and community profiles. Improved scheduling, engagement, and streamlined league operations.",
+      "Purpose-built league platform for players, organizers and clubs: invite-only leagues, fees and dual-approved results.",
     href: "https://www.capicua.com/work/power-pickleball",
     cta: "View Case",
     accent: "#008080",
@@ -136,7 +138,7 @@ export const projects: Project[] = [
     slug: "stacksource",
     title: "StackSource",
     description:
-      "Modernized real estate SaaS with TypeScript and modular React. Migrated to Google Cloud, improving performance and maintainability.",
+      "Broker-only tool moved to TypeScript and Google Cloud, opening the path from internal app to multi-tenant SaaS.",
     href: "https://www.capicua.com/work/stacksource",
     cta: "View Case",
     accent: "#0069d1",
@@ -167,7 +169,7 @@ export const projects: Project[] = [
     slug: "wurrlyedu",
     title: "WurrlyEdu",
     description:
-      "Integrated an LMS for music education and scaled architecture for a surge in active students. Optimized backend processes, reduced latency, improved UX, and enhanced front-end React/TypeScript interfaces.",
+      "COPPA-compliant music LMS adopted by K-12 districts, built for six-year-olds and audition prep alike.",
     href: "https://www.capicua.com/work/wurrlyedu",
     cta: "View Case",
     accent: "#a16207",
@@ -205,33 +207,90 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "metareport",
     title: "MetaReport",
     description:
-      "Delivered real-time dashboards with Next.js, GraphQL, and Recharts. Supervised a junior developer and enabled actionable insights.",
+      "Led the front end of a Web3 information hub — NFT mint feeds, collection rankings and wallet-native access on top of fragmented market APIs.",
     href: "https://metareport.io",
     cta: "View Project",
-    accent: "#111111",
-    bgColor: "#f9f9f9",
+    accent: "#7c3aed",
+    bgColor: "#eee9ff",
     span: "md:col-span-4",
     variant: "strip",
-    tags: ["Next.js", "GraphQL", "Recharts"],
+    tags: [
+      "Next.js",
+      "GraphQL",
+      "MetaMask",
+      "Factory Pattern",
+      "Web3",
+      "Team Lead",
+    ],
+    caseStudy: {
+      industry: "Web3",
+      tagline: "One hub for NFT data, news and the people behind the tokens.",
+      challenge:
+        "NFT information was scattered across marketplaces, indexers and analytics providers, and no single API covered mint activity, collection rankings, floor prices and metadata with the same accuracy. Each provider shipped its own schema, rate limits and gaps, while the product needed live mint feeds, trend tables and MetaMask wallet access in one fast dashboard. Without a shared data layer, every new widget would have meant another bespoke integration.",
+      solution: [
+        "Led the front-end team for the platform: set the component architecture, reviewed delivery and kept every dashboard surface consistent as the product grew.",
+        "Integrated MetaMask so visitors could connect a wallet, read account state and move through the hub with wallet-native identity.",
+        "Applied a factory pattern to the data layer, normalizing each marketplace and analytics API behind one provider interface so views never depended on a single vendor.",
+        "Audited the available NFT data APIs, mapped what each one actually covered and added fallbacks for missing mint events, collection stats and metadata.",
+        "Built the dashboard views — Now Minting, Fresh Mints, Top Projects and Trending Collections — with ranking, volume, floor price and creator data.",
+        "Implemented the Next.js and GraphQL front end with cached queries, loading skeletons and responsive layouts built for dense data.",
+      ],
+      outcome: [
+        "A single, resilient data layer over several imperfect third-party APIs.",
+        "The front-end team could ship new widgets against a stable contract instead of re-integrating a provider each time.",
+        "Wallet-native access through MetaMask, with one consistent identity across the hub.",
+        "A dashboard that turns scattered NFT activity into a readable daily overview.",
+        "A foundation designed to extend from NFTs into the wider Web3 ecosystem.",
+      ],
+      stat: {
+        value: "Front End",
+        label: "team led from architecture to delivery",
+      },
+      linkLabel: "Visit MetaReport ↗",
+    },
   },
   {
+    slug: "tipxy",
     title: "Tipxy",
     description:
-      "Built the Flavor Finder front end with React/TypeScript and AWS Lambda for serverless data handling, improving performance and scalability.",
+      "A 16-dimension Flavor Finder that turns taste preferences into bottle matches, built in React/TypeScript on AWS Lambda.",
     href: "https://tipxy.com/pages/flavor-finder",
     cta: "View Project",
     accent: "#c2410c",
     bgColor: "#fde6e1",
     span: "md:col-span-3",
     variant: "headline",
-    tags: ["React", "TypeScript", "AWS Lambda"],
+    tags: ["React", "TypeScript", "AWS Lambda", "Shopify"],
+    caseStudy: {
+      industry: "E-commerce",
+      tagline: "A guided taste test for a spirits and wine catalog.",
+      challenge:
+        "Tipxy's shelves hold hundreds of wines and spirits, but a shopper who knows the flavor they want still has to translate that into a category, a brand, and a bottle. Generic catalog filters do not capture taste, and building a bespoke tool directly into the Shopify theme risked slowing the storefront and tying product logic to the page builder.",
+      solution: [
+        "Built the Flavor Finder front end in React and TypeScript as a standalone app embedded in the Shopify storefront.",
+        "Designed a guided flow that starts with a category, then lets shoppers tune 16 flavor dimensions such as sweet, smoke, spice, citrus, floral, fruit, herbal, and wood.",
+        "Connected the interface to AWS Lambda so product matching runs serverless, independently of the storefront theme.",
+        "Added tailored product results with price sorting and out-of-stock states so recommendations stay usable as inventory moves.",
+        "Kept the front end decoupled from Shopify so the experience can be iterated and redeployed on its own.",
+      ],
+      outcome: [
+        "A fast, guided path from a flavor preference to a matching bottle.",
+        "Serverless data handling that scales with traffic without adding weight to the storefront.",
+        "A discovery experience that works across the full wine and spirits catalog.",
+        "A standalone front end the team can evolve without touching the shop theme.",
+      ],
+      stat: { value: "16", label: "flavor dimensions shoppers can tune" },
+      linkLabel: "See it live ↗",
+    },
   },
   {
+    slug: "swell",
     title: "Swell",
     description:
-      "Integrated HubSpot, Algolia, ShipStation, and Yotpo into the e-commerce platform. Streamlined workflows and improved customer experience.",
+      "HubSpot, Algolia, ShipStation and Yotpo wired into one commerce workflow.",
     href: "https://swell.is",
     cta: "View Project",
     accent: "#4f46e5",
@@ -239,5 +298,25 @@ export const projects: Project[] = [
     span: "md:col-span-1",
     variant: "compact",
     tags: ["HubSpot", "Algolia", "ShipStation", "Yotpo"],
+    caseStudy: {
+      industry: "E-commerce",
+      tagline: "Four systems, one commerce workflow.",
+      challenge:
+        "Swell gives merchants catalog, subscriptions, checkout, and fulfillment in one platform, but the marketing, search, shipping, and reviews tools that make a storefront competitive live outside it. Every integration brings its own data model, sync rules, and failure modes, and one missed event can mean a shipment without tracking, a review request that never sends, or a product shoppers cannot find.",
+      solution: [
+        "Integrated HubSpot so customer and order activity feeds CRM and marketing workflows.",
+        "Wired Algolia into the storefront for fast, relevance-tuned product search and discovery.",
+        "Connected ShipStation so orders become shipments with carrier labels, tracking, and fulfillment updates.",
+        "Added Yotpo so reviews and customer content sync back to the storefront.",
+        "Mapped catalog, customer, and order data across each service so changes stay consistent across the stack.",
+      ],
+      outcome: [
+        "One connected workflow across marketing, search, shipping, and reviews.",
+        "Less manual work and fewer gaps between the storefront and the systems behind it.",
+        "Faster product discovery through Algolia-powered search.",
+        "A repeatable integration pattern for adding future services to the platform.",
+      ],
+      stat: { value: "4", label: "platforms unified into one workflow" },
+    },
   },
 ]

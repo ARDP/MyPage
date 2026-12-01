@@ -4,14 +4,6 @@
    block opens with the same sticker / highlight / squiggle treatment.
 --------------------------------------------------------------------------- */
 .section-heading {
-  --pop-pink: #ff4fa3;
-  --pop-lime: #c8ff3d;
-  --pop-blue: #3b5bff;
-  --pop-yellow: #ffd84d;
-  --pop-purple: #8b5cf6;
-  --pop-orange: #ff8a3d;
-  --pop-teal: #2ee6c8;
-
   position: relative;
   display: flex;
   flex-direction: column;
@@ -34,12 +26,14 @@
   left: -4px;
   z-index: 2;
   padding: 3px 8px;
-  background: var(--pop-lime);
-  color: #111;
+  background: var(--sticker-bg, var(--accent-soft));
+  /* Fixed dark ink, never the themed --ink-strong: these stickers sit on pale
+     pastel paper in both editions, so cream lettering would vanish. */
+  color: #14100b;
   border: 2px solid var(--rule);
   box-shadow: 2px 2px 0 var(--shadow-ink);
   font-family: "Roboto Slab", serif;
-  font-size: 9px;
+  font-size: 0.65rem;
   font-weight: 900;
   letter-spacing: 0.16em;
   line-height: 1.1;
@@ -56,7 +50,7 @@
 
 .section-heading__amp {
   display: inline-block;
-  color: var(--pop-pink);
+  color: var(--squiggle-color, var(--accent));
   font-style: italic;
   transform: rotate(-7deg);
 }
@@ -65,8 +59,8 @@
   padding: 0 0.08em;
   background-image: linear-gradient(
     transparent 62%,
-    var(--pop-pink) 62%,
-    var(--pop-pink) 94%,
+    var(--highlight-color, var(--accent-soft)) 62%,
+    var(--highlight-color, var(--accent-soft)) 94%,
     transparent 94%
   );
   -webkit-box-decoration-break: clone;
@@ -78,7 +72,7 @@
   width: min(100%, 340px);
   height: 10px;
   margin-top: 0.25rem;
-  color: var(--pop-blue);
+  color: var(--squiggle-color, var(--accent));
   overflow: visible;
   animation: section-squiggle-drift 6s ease-in-out infinite;
 }
@@ -93,7 +87,7 @@
   margin: 0;
   color: var(--ink-muted);
   font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   line-height: 1.2;
   text-align: right;
   transform: rotate(-2deg);
@@ -106,7 +100,7 @@
 .section-heading__arrow {
   width: 54px;
   height: auto;
-  color: var(--pop-pink);
+  color: var(--squiggle-color, var(--accent));
   transform: rotate(6deg);
   animation: section-arrow-bob 3.4s ease-in-out infinite;
 }

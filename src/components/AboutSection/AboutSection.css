@@ -1,10 +1,9 @@
 @layer components {
   /* Cards */
+  /* About and career cards each get their own tape color. */
   .newspaper-card {
-    --card-tape: #ff4fa3;
-    --card-tilt: -0.25deg;
-    --card-pop: #ff4fa3;
-    --pop: var(--card-pop);
+    --card-tape: #d8ff5c;
+    --card-tilt: 0deg;
     background: var(--surface);
     border: 2px solid var(--rule);
     padding: 1.5rem;
@@ -14,9 +13,12 @@
   }
 
   .newspaper-card--career {
-    --card-tape: #3b5bff;
-    --card-pop: #3b5bff;
-    --card-tilt: 0.15deg;
+    --card-tape: #cdbbff;
+    --card-tilt: 0deg;
+    /* The ledger has no fill of its own, so it sits straight on the page.
+       --career-paper is kept only to tint the period chips and the foot. */
+    --career-paper: #f3e5c8;
+    background: transparent;
   }
 
   .newspaper-card::before {
@@ -42,9 +44,9 @@
     z-index: 0;
     width: 92px;
     height: 92px;
-    background-image: radial-gradient(var(--card-pop) 1.2px, transparent 1.3px);
+    background-image: radial-gradient(var(--rule) 1.2px, transparent 1.3px);
     background-size: 7px 7px;
-    opacity: 0.32;
+    opacity: 0.16;
     -webkit-mask-image: radial-gradient(
       circle at 0% 100%,
       #000 10%,
@@ -54,12 +56,12 @@
     pointer-events: none;
   }
 
-  .newspaper-card > :not(.project-doodle) {
+  .newspaper-card > :not(.project-doodle):not(.about-lock) {
     position: relative;
     z-index: 1;
   }
 
-  /* Badges */
+  /* Skills are color-coded stickers, each one slightly askew. */
   .newspaper-badge {
     position: relative;
     display: inline-flex;
@@ -67,23 +69,28 @@
     align-items: center;
     padding: 0.25rem 0.45rem;
     border: 2px solid var(--rule);
+    background: var(--tag-bg, var(--surface-mid));
+    color: var(--tag-fg, var(--ink-strong));
+    box-shadow: 2px 2px 0 var(--shadow-ink);
     font-family: "Roboto Slab", serif;
     font-weight: 900;
-    font-size: 11px;
+    font-size: 0.75rem;
     text-transform: uppercase;
     text-align: center;
     max-width: 100%;
-    color: #fff;
-    transition: transform 0.2s;
+    transform: rotate(-1.2deg);
+    transition:
+      transform 0.2s cubic-bezier(0.18, 1.5, 0.32, 1),
+      box-shadow 0.2s ease;
   }
 
-  .newspaper-badge::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(currentColor 0.8px, transparent 0.8px);
-    background-size: 3px 3px;
-    opacity: 0.25;
+  .skills-grid .newspaper-badge:nth-child(even) {
+    transform: rotate(1deg);
+  }
+
+  .newspaper-badge:hover {
+    transform: translate(-1px, -2px) rotate(0deg);
+    box-shadow: 4px 4px 0 var(--shadow-ink);
   }
 
   .newspaper-badge > span {
@@ -106,13 +113,6 @@
     width: 100%;
   }
 
-  .skills-grid .newspaper-badge:nth-child(odd) {
-    transform: rotate(-2deg);
-  }
-  .skills-grid .newspaper-badge:nth-child(even) {
-    transform: rotate(2deg);
-  }
-
   .classifieds-column {
     border: 1.5px dashed var(--rule);
     padding: 1rem;
@@ -128,9 +128,570 @@
   width: min(60%, 130px);
   height: 7px;
   margin-top: 1px;
-  color: var(--accent, var(--ink-strong));
+  color: var(--accent);
 }
 
 html.dark .career-scribble {
-  color: color-mix(in srgb, var(--accent, var(--ink-strong)) 40%, #ffffff);
+  color: color-mix(in srgb, var(--accent) 55%, #ffffff);
+}
+
+/* ---------------------------------------------------------------------------
+   Career ledger
+   Each role is a page in the ledger, with a stamped period and a warm paper
+   stock. The accents cycle the project swatches so the resume reads as part
+   of the same zine.
+--------------------------------------------------------------------------- */
+.career-entry {
+  --role-accent: #2f9fb6;
+  position: relative;
+  border-top: 1px dotted var(--rule-soft);
+  padding: 0.95rem 0;
+}
+
+.career-entry:nth-child(6n + 2) {
+  --role-accent: #d95d92;
+}
+
+.career-entry:nth-child(6n + 3) {
+  --role-accent: #b8860b;
+}
+
+.career-entry:nth-child(6n + 4) {
+  --role-accent: #7a5bd6;
+}
+
+.career-entry:nth-child(6n + 5) {
+  --role-accent: #cc6a35;
+}
+
+.career-entry:nth-child(6n + 6) {
+  --role-accent: #2f9168;
+}
+
+.career-entry__period {
+  justify-self: start;
+  align-self: start;
+  padding: 2px 5px;
+  background: color-mix(in srgb, var(--role-accent) 13%, var(--career-paper));
+  border: 1.5px solid var(--rule);
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+  font-size: 0.65rem;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-1.2deg);
+}
+
+/* Closing band: education and languages, separated by the rule alone. */
+.career-ledger__foot {
+  margin-top: 1.15rem;
+  padding: 0.85rem 1rem;
+  border-top: 2px solid var(--rule);
+  color: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.career-ledger__foot strong {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 640px) {
+  .career-entry__period {
+    justify-self: end;
+    transform: rotate(1deg);
+  }
+}
+
+html.dark .newspaper-card--career {
+  --career-paper: #221b11;
+}
+
+html.dark .career-entry__period {
+  background: color-mix(in srgb, var(--role-accent) 18%, var(--career-paper));
+}
+
+/* ---------------------------------------------------------------------------
+   Career mascot
+   Five entries in a two-column ledger leave the last cell of the grid empty.
+   The desk dachshund stands in that corner, cut out of her paper so she reads
+   as part of the ledger itself rather than a photograph pinned on top.
+--------------------------------------------------------------------------- */
+.career-mascot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.5rem 0 0;
+}
+
+.career-mascot__figure {
+  width: clamp(150px, 42vw, 176px);
+  margin: 0;
+  /* Tilt her from the base so the jar appears to rest on the ledger rule
+     instead of the whole cutout sliding sideways. */
+  transform-origin: bottom center;
+  transform: rotate(2.5deg);
+}
+
+.career-mascot__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 640px) {
+  .career-mascot__figure {
+    width: 190px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .career-mascot {
+    align-self: end;
+    padding-bottom: 0.1rem;
+  }
+
+  .career-mascot__figure {
+    width: 200px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   About: the first chamber on the trail. A faint halftone fills the paper,
+   the dog's paw prints climb the right edge, and the guide asks the question
+   the bio answers.
+--------------------------------------------------------------------------- */
+.about-section {
+  padding-top: clamp(1rem, 2.5vw, 2rem);
+  padding-inline: var(--spread-gutter);
+}
+
+/* The bio sits on aged paper with a brass lock at the corner, not on a plain
+   white panel. The lock is the "door" the résumé opens. */
+.about-panel {
+  --card-tape: #ffe86b;
+  position: relative;
+  background-color: var(--paper-warm);
+  background-image:
+    radial-gradient(
+      115% 78% at 26% 0%,
+      color-mix(in srgb, #fff 55%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(var(--texture-dot) 0.8px, transparent 0.9px);
+  background-size:
+    auto,
+    13px 13px;
+  box-shadow:
+    5px 5px 0 var(--shadow-ink),
+    inset 0 0 0 1px var(--rule-faint);
+}
+
+html.dark .about-panel {
+  background-image:
+    radial-gradient(
+      115% 78% at 26% 0%,
+      color-mix(in srgb, var(--ink) 7%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(var(--texture-dot) 0.8px, transparent 0.9px);
+  background-size:
+    auto,
+    13px 13px;
+}
+
+/* The bio leaves the center of the spread: it stays a readable column against
+   the left page while the card itself takes the full width of its zone. */
+.about-panel__body {
+  position: relative;
+  z-index: 2;
+  max-width: 58ch;
+  margin: 0;
+}
+
+/* Leave the top-right corner to the lock and key on wide cards. */
+@media (min-width: 1024px) {
+  .about-panel__body {
+    margin-right: clamp(0px, 12vw, 10rem);
+  }
+}
+
+/* A faint fold between the bio page and the skills post. */
+@media (min-width: 768px) {
+  .about-section__side {
+    border-left: 1px dashed var(--rule-soft);
+    padding-left: clamp(1rem, 2.5vw, 2.5rem);
+  }
+}
+
+.about-panel__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.about-panel__bubble {
+  flex: none;
+  margin-right: 0.35rem;
+}
+
+.about-panel__paw {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.about-panel__paw--big {
+  right: 10px;
+  bottom: -7px;
+  width: 28px;
+  height: 28px;
+  transform: rotate(17deg);
+}
+
+.about-panel__paw--small {
+  right: 42px;
+  bottom: 15px;
+  width: 18px;
+  height: 18px;
+  opacity: 0.6;
+  transform: rotate(-9deg);
+}
+
+/* ---------------------------------------------------------------------------
+   Skills: a crossroads signpost. One harlequin banner per rung, nailed either
+   side of the post, each pointing the way it sends you.
+--------------------------------------------------------------------------- */
+.skills-panel {
+  --skills-panel-pad-y: 1rem;
+  /* How far the pole runs past the signpost's layout edges. */
+  --post-overhang: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* No paper card around the signpost, so the panel stays as tall as its own
+     content instead of stretching to match the About card. */
+  flex: none;
+  padding: var(--skills-panel-pad-y) 0.6rem;
+}
+
+.skills-signpost {
+  /* Weathered oak for the post; the boards paint themselves from
+     signPaint.ts. The post keeps its own little tokens so the night edition
+     can dim it without touching the parchment. */
+  --bark: #a97441;
+  --bark-light: #d3a069;
+  --bark-dark: #6d4526;
+  --bark-knot: #45290f;
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 0 6px;
+}
+
+html.dark .skills-signpost {
+  --bark: #6b4a2d;
+  --bark-light: #8a623d;
+  --bark-dark: #3a2715;
+  --bark-knot: #211306;
+}
+
+.skills-signpost__post {
+  position: absolute;
+  /* The pole stands on the page itself: it runs a little past the layout box
+     at both ends while the boards keep their place in the column. */
+  top: calc(
+    -1 * (var(--skills-panel-pad-y, 1rem) + var(--post-overhang, 20px))
+  );
+  bottom: calc(
+    -1 * (var(--skills-panel-pad-y, 1rem) + var(--post-overhang, 20px))
+  );
+  left: 50%;
+  z-index: 0;
+  width: 14px;
+  background-color: var(--bark);
+  /* Bark furrows, a couple of knots, then a cylindrical light-to-dark wash so
+     the post reads as a squared-off trunk rather than a printed pole. */
+  background-image:
+    radial-gradient(
+      ellipse 3px 6px at 34% 16%,
+      var(--bark-knot) 0 36%,
+      var(--bark-light) 40% 60%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 2.2px 4.5px at 66% 58%,
+      var(--bark-knot) 0 36%,
+      var(--bark-light) 40% 60%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 1.8px 3.5px at 40% 84%,
+      var(--bark-knot) 0 38%,
+      transparent 60%
+    ),
+    repeating-linear-gradient(
+      89deg,
+      transparent 0 4px,
+      var(--bark-light) 4px 4.8px,
+      transparent 4.8px 9px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 2px,
+      var(--bark-dark) 2px 2.7px,
+      transparent 2.7px 6px
+    ),
+    linear-gradient(
+      90deg,
+      var(--bark-dark) 0 9%,
+      var(--bark) 34% 60%,
+      var(--bark-light) 88%,
+      var(--bark-dark) 100%
+    );
+  border: 2px solid #3c2413;
+  border-radius: 3px 3px 0 0;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.14),
+    3px 3px 0 rgba(60, 36, 19, 0.16);
+  transform: translateX(-50%);
+}
+
+/* The sawn top of the post peeks over the first board. */
+.skills-signpost__post::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 18px;
+  height: 8px;
+  background-color: var(--bark-light);
+  background-image: linear-gradient(
+    180deg,
+    var(--bark-light) 0,
+    var(--bark) 62%,
+    var(--bark-dark) 100%
+  );
+  border: 2px solid #3c2413;
+  border-radius: 3px 3px 2px 2px;
+  transform: translateX(-50%);
+}
+
+.skills-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+/* Boards shingle a little over one another, the way a real post is loaded up,
+   and each rung sits a hair closer or further from the one above. */
+.skills-row + .skills-row {
+  margin-top: var(--stack, -6px);
+}
+
+.skill-sign {
+  --sign-paper: var(--sign-paper-light);
+  --sign-tint: var(--sign-tint-light);
+  --sign-ink: var(--sign-ink-light);
+  --sign-edge: var(--sign-edge-light);
+  --sign-bg: var(--sign-paper);
+  --banner-shadow: rgba(60, 35, 15, 0.32);
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: var(--sign-w, 92%);
+  height: var(--sign-h, 44px);
+  /* The label sizes itself against the board so long words shrink to fit
+     instead of spilling over the post. */
+  container-type: inline-size;
+  filter: drop-shadow(2px 3px 0 var(--banner-shadow));
+  transform: rotate(var(--tilt));
+  transition:
+    transform 0.16s cubic-bezier(0.18, 1.4, 0.32, 1),
+    filter 0.16s ease;
+}
+
+html.dark .skill-sign {
+  --sign-paper: var(--sign-paper-dark);
+  --sign-tint: var(--sign-tint-dark);
+  --sign-ink: var(--sign-ink-dark);
+  --sign-edge: var(--sign-edge-dark);
+  --sign-bg: var(--sign-paper);
+  --banner-shadow: rgba(0, 0, 0, 0.55);
+}
+
+.skill-sign--left {
+  grid-column: 1;
+  justify-self: end;
+  margin-right: 7px;
+  transform-origin: 88% 50%;
+}
+
+.skill-sign--right {
+  grid-column: 2;
+  justify-self: start;
+  margin-left: 7px;
+  transform-origin: 12% 50%;
+}
+
+.skill-sign__shape {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.skill-sign__edge {
+  stroke: var(--sign-edge);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A tiny woodcut keeps the board from reading as pure signage: a teacup, a
+   mushroom, a pocket watch, the sort of trinket Alice would carry. */
+.skill-sign__motif {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  color: var(--sign-ink);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.skill-sign--left .skill-sign__motif {
+  left: 11px;
+  transform: translateY(-50%) rotate(-4deg);
+}
+
+.skill-sign--right .skill-sign__motif {
+  right: 11px;
+  transform: translateY(-50%) rotate(4deg);
+}
+
+.skill-sign__motif path,
+.skill-sign__motif circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skill-sign__label {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  color: var(--sign-ink);
+  font-family: var(--font-display, var(--font-serif));
+  font-size: clamp(
+    9px,
+    calc((100cqi - var(--label-gutter, 28px)) / var(--label-em, 4)),
+    19px
+  );
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.6);
+  white-space: nowrap;
+}
+
+html.dark .skill-sign__label {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.skill-sign--left .skill-sign__label {
+  padding-right: 14px;
+  padding-left: var(--pad-tip, 30px);
+}
+
+.skill-sign--right .skill-sign__label {
+  padding-right: var(--pad-tip, 30px);
+  padding-left: 14px;
+}
+
+/* Two screws high and low on the post end keep the label line clear of the
+   hardware, and read as boards someone actually nailed up. */
+.skill-sign__nail {
+  position: absolute;
+  top: 24%;
+  z-index: 3;
+  width: 6px;
+  height: 6px;
+  background:
+    radial-gradient(
+      circle at 34% 28%,
+      #fffdf4 0 14%,
+      rgba(255, 255, 255, 0.35) 20% 30%,
+      transparent 34%
+    ),
+    radial-gradient(circle at 50% 55%, #c9c2b4 0 38%, #8d8678 55%, #4a4234 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.4),
+    0 0 0 0.5px rgba(30, 20, 8, 0.55);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.skill-sign__nail--low {
+  top: 76%;
+}
+
+.skill-sign--left .skill-sign__nail {
+  right: 14px;
+}
+
+.skill-sign--right .skill-sign__nail {
+  left: 14px;
+}
+
+@media (hover: hover) {
+  .skill-sign:hover {
+    filter: drop-shadow(4px 4px 0 var(--banner-shadow));
+    transform: translateY(-2px) rotate(0deg);
+  }
+
+  .skills-row:hover {
+    z-index: 20;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-panel__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about-panel__bubble {
+    align-self: flex-end;
+    margin-top: 0.35rem;
+    margin-right: 0.6rem;
+  }
+}
+
+/* The paw art ships black; lift it on the night edition. */
+html.dark .about-panel__paw {
+  filter: invert(0.82);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-sign {
+    transition: none;
+  }
 }

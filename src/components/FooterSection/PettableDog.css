@@ -1,0 +1,247 @@
+@layer components {
+  .pet-dog {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pet-dog:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .pet-dog__stage {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+
+  .pet-dog__art {
+    position: relative;
+    display: block;
+    width: 100%;
+    /* The print stays inside the coupon's dashed frame on wide screens, even
+       though the button matches the hero dog's size. */
+    max-width: 284px;
+    margin-inline: auto;
+  }
+
+  .pet-dog__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The cutout still carries a little paper around the tunnel. Multiplying it
+     into the coupon lets that paper take the panel's own colour instead of
+     showing up as a pale square. The night edition keeps the cutout as-is so
+     the ink stays legible. */
+  html:not(.dark) .pet-dog__svg {
+    mix-blend-mode: multiply;
+  }
+
+  /* The cutout carries its own transparent paper, so it sits directly on the
+     coupon panel in either edition. */
+
+  /* The tongue is clipped from the same painted portrait, so its root stays
+     glued to the mouth while the tip licks out past the drawn tongue. The
+     pivot has to sit on the traced root in artwork units (viewBox
+     0 0 1021 992); anchoring it to the element box would swing the whole
+     tongue out of the mouth and leave the painted one behind. */
+  .pet-dog__tongue {
+    transform-box: view-box;
+    transform-origin: 467px 649px;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .pet-dog:hover .pet-dog__tongue {
+      animation: pet-dog-pant 2.4s ease-in-out infinite;
+    }
+  }
+
+  /* The head and body are painted as separate masked layers, but they are
+     moved together by the lean group: nudging only the head made it slide
+     down off the neck. The pivot sits on the rabbit hole (~82% of the
+     portrait), so a small scale-and-tilt reads as the dog leaning out of the
+     hole toward the viewer while the painted "circle" stays put. */
+  .pet-dog__lean {
+    transform-box: view-box;
+    transform-origin: 50% 82%;
+    will-change: transform;
+  }
+
+  .pet-dog__hint {
+    font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--ink-muted);
+    transform: rotate(-2deg);
+    transition: color 0.18s ease;
+  }
+
+  .pet-dog:hover .pet-dog__hint {
+    color: var(--accent);
+  }
+
+  .pet-dog__hearts {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .pet-dog__heart {
+    position: absolute;
+    width: 7%;
+    min-width: 11px;
+    max-width: 22px;
+    height: auto;
+    color: var(--accent);
+    fill: currentColor;
+    filter: drop-shadow(1px 1px 0 var(--shadow-ink));
+    opacity: 0;
+  }
+
+  .pet-dog__heart:nth-child(1) {
+    top: 46%;
+    left: 38%;
+    --dx: -18px;
+    --rot: -14deg;
+    --delay: 0ms;
+  }
+
+  .pet-dog__heart:nth-child(2) {
+    top: 39%;
+    left: 58%;
+    --dx: 14px;
+    --rot: 12deg;
+    --delay: 70ms;
+  }
+
+  .pet-dog__heart:nth-child(3) {
+    top: 55%;
+    left: 47%;
+    --dx: -30px;
+    --rot: -20deg;
+    --delay: 130ms;
+  }
+
+  .pet-dog__heart:nth-child(4) {
+    top: 58%;
+    left: 62%;
+    --dx: 24px;
+    --rot: 18deg;
+    --delay: 180ms;
+  }
+
+  .pet-dog__heart:nth-child(5) {
+    top: 34%;
+    left: 50%;
+    --dx: 2px;
+    --rot: 8deg;
+    --delay: 240ms;
+  }
+
+  .pet-dog.is-petting .pet-dog__lean {
+    animation: pet-dog-lean 900ms cubic-bezier(0.2, 1.1, 0.3, 1) both;
+  }
+
+  .pet-dog.is-petting .pet-dog__heart {
+    animation: pet-dog-heart 950ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  @keyframes pet-dog-lean {
+    0%,
+    100% {
+      transform: scale(1) rotate(0deg);
+    }
+    18% {
+      transform: scale(1.022) rotate(-0.45deg);
+    }
+    36% {
+      transform: scale(1.008) rotate(0.15deg);
+    }
+    56% {
+      transform: scale(1.016) rotate(-0.26deg);
+    }
+    76% {
+      transform: scale(1.004) rotate(0.08deg);
+    }
+  }
+
+  /* A thirsty dachshund: quick, shallow licks. The root never moves, so the
+     tip only flicks a couple of pixels past the painted tongue and the two
+     copies of the artwork stay visually merged. */
+  @keyframes pet-dog-pant {
+    0%,
+    100% {
+      transform: scaleY(1) skewX(0deg);
+    }
+    8% {
+      transform: scaleY(1.055) skewX(0.45deg);
+    }
+    16% {
+      transform: scaleY(1.022) skewX(0.18deg);
+    }
+    25% {
+      transform: scaleY(1.038) skewX(-0.32deg);
+    }
+    34% {
+      transform: scaleY(1) skewX(0deg);
+    }
+    58% {
+      transform: scaleY(1.034) skewX(-0.28deg);
+    }
+    68% {
+      transform: scaleY(1.012) skewX(0deg);
+    }
+    78% {
+      transform: scaleY(1.048) skewX(0.36deg);
+    }
+    88% {
+      transform: scaleY(1.014) skewX(0.12deg);
+    }
+  }
+
+  @keyframes pet-dog-heart {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(0.25) rotate(0deg);
+    }
+    18% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx, 0), -70px) scale(1.15)
+        rotate(var(--rot, 0deg));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pet-dog__lean,
+    .pet-dog__hint {
+      transition: none;
+    }
+
+    .pet-dog.is-petting .pet-dog__lean {
+      transform: none;
+      animation: none;
+    }
+
+    .pet-dog.is-petting .pet-dog__heart {
+      animation: none;
+    }
+  }
+}

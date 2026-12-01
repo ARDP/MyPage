@@ -1,4 +1,5 @@
 ---
+import ContactGarden from "./ContactGarden.astro"
 import { useI18n } from "../../i18n"
 
 const { t } = useI18n(Astro)
@@ -6,42 +7,19 @@ const { t } = useI18n(Astro)
 // Create a free Web3Forms access key for your inbox at https://web3forms.com
 // and expose it as PUBLIC_WEB3FORMS_KEY at build time. The key is public by
 // design, which is why Web3Forms lets you restrict it to this domain.
-// Without a key the strip is not rendered and the email link stays the only
-// route, so a missing env var never ships a broken form.
+// Without a key the strip falls back to a mailto card so the footer still
+// offers a way to say hello instead of rendering nothing.
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
+const email = "alexandreirdp@gmail.com"
 ---
 
-{accessKey && (
+{accessKey ? (
   <section class="contact-strip" aria-labelledby="contact-form-heading">
     <div class="contact-strip__intro">
       <h2 id="contact-form-heading" class="contact-strip__title">
         {t("contact.form.label")}
       </h2>
       <p class="contact-strip__hint">{t("contact.form.hint")}</p>
-
-      <div class="contact-strip__pal" aria-hidden="true">
-        <svg
-          class="contact-strip__robot"
-          viewBox="0 0 64 64"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          focusable="false"
-        >
-          <path d="M32 5v7" />
-          <circle cx="32" cy="3.5" r="2" fill="currentColor" stroke="none" />
-          <rect x="10" y="12" width="44" height="33" rx="7" />
-          <rect x="17" y="20" width="12" height="10" rx="3" />
-          <rect x="35" y="20" width="12" height="10" rx="3" />
-          <circle cx="23" cy="25" r="1.7" fill="currentColor" stroke="none" />
-          <circle cx="41" cy="25" r="1.7" fill="currentColor" stroke="none" />
-          <path d="M22 35c3.5 4.5 7.5 4.5 10 0s6.5-4.5 10 0" />
-          <path d="M21 45v6M43 45v6M16 51h32" />
-        </svg>
-        <span class="contact-strip__bubble">{t("contact.form.doodle")}</span>
-      </div>
     </div>
 
     <form
@@ -53,12 +31,17 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
       data-msg-success={t("contact.form.success")}
       data-msg-error={t("contact.form.error")}
       data-msg-rate={t("contact.form.rate")}
+      data-msg-wait={t("contact.form.wait")}
       data-msg-name={t("contact.form.invalidName")}
       data-msg-email={t("contact.form.invalidEmail")}
       data-msg-message={t("contact.form.invalidMessage")}
     >
       <input type="hidden" name="access_key" value={accessKey} />
       <input type="hidden" name="subject" value={t("contact.form.subject")} />
+
+      {/* Text-only by design: there is no file input, and the client script
+          rejects anything that looks like an upload (data URLs, base64 blobs,
+          image/embed tags) before a request can leave the page. */}
 
       {/* Honeypot: off-screen, unfocusable, skipped by screen readers.
             Bots fill every input they find; people never see it. */}
@@ -150,6 +133,78 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
         data-contact-status
       ></p>
     </form>
+
+    <ContactGarden />
+  </section>
+) : (
+  <section
+    class="contact-strip contact-strip--fallback"
+    aria-labelledby="contact-form-heading"
+  >
+    <div class="contact-strip__intro">
+      <h2 id="contact-form-heading" class="contact-strip__title">
+        {t("contact.form.label")}
+      </h2>
+      <p class="contact-strip__hint">{t("contact.form.hint")}</p>
+    </div>
+
+    <div class="contact-fallback">
+      <p class="contact-fallback__note">{t("contact.form.fallbackNote")}</p>
+      <a
+        class="contact-submit contact-fallback__cta"
+        href={`mailto:${email}`}
+        data-track="contact_click"
+        data-track-channel="email"
+      >
+        {t("contact.form.fallbackCta")}
+        <svg
+          class="contact-submit__arrow"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M4 19c3-8 8-11 15-13"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M13 4l7 2-2 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </a>
+      <a class="contact-fallback__mail" href={`mailto:${email}`}>
+        {email}
+      </a>
+
+      <svg
+        class="contact-fallback__doodle"
+        viewBox="0 0 160 112"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect x="7" y="21" width="146" height="84" rx="5"></rect>
+        <path d="M7 26l73 48 73-48"></path>
+        <path d="M7 100l52-38M153 100l-52-38"></path>
+        <rect x="118" y="30" width="22" height="16" rx="2"></rect>
+        <circle cx="38" cy="92" r="12" opacity=".55"></circle>
+      </svg>
+    </div>
+
+    <ContactGarden />
   </section>
 )}
 
@@ -158,6 +213,9 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
   import {
     filledHoneypot,
     isRateLimited,
+    isTooSoon,
+    sanitizeDraft,
+    sanitizeSingleLine,
     submittedTooFast,
     validateDraft,
     withinWindow,
@@ -166,20 +224,28 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
 
   const STORAGE_KEY = "contact-submits"
 
-  /** localStorage can throw in private modes, so every access is guarded. */
+  /**
+   * localStorage can throw in private modes, so every access is guarded. The
+   * in-memory copy still enforces the cooldown and hourly cap for the current
+   * page even when storage is unavailable.
+   */
+  let sessionSubmissions: number[] = []
+
   function readSubmissions(): number[] {
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
       const parsed: unknown = raw ? JSON.parse(raw) : []
-      return Array.isArray(parsed)
+      const stored = Array.isArray(parsed)
         ? parsed.filter((value): value is number => typeof value === "number")
         : []
+      return Array.from(new Set([...stored, ...sessionSubmissions]))
     } catch {
-      return []
+      return [...sessionSubmissions]
     }
   }
 
   function writeSubmissions(timestamps: number[]) {
+    sessionSubmissions = timestamps
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(timestamps))
     } catch {
@@ -195,12 +261,16 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
     const button = form.querySelector<HTMLButtonElement>("button[type=submit]")
     const label = form.querySelector<HTMLElement>("[data-contact-label]")
     const sendLabel = label?.textContent ?? ""
+    // Belt and braces with the disabled button: a second submit event must not
+    // start a second request while the first one is still on the wire.
+    let sending = false
 
     const copy = {
       sending: form.dataset.msgSending ?? "",
       success: form.dataset.msgSuccess ?? "",
       error: form.dataset.msgError ?? "",
       rate: form.dataset.msgRate ?? "",
+      wait: form.dataset.msgWait ?? "",
       name: form.dataset.msgName ?? "",
       email: form.dataset.msgEmail ?? "",
       message: form.dataset.msgMessage ?? "",
@@ -225,11 +295,22 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
     form.addEventListener("submit", async (event) => {
       event.preventDefault()
 
-      if (!button || button.disabled) return
+      if (!button || button.disabled || sending) return
 
       clearErrors()
 
       const data = new FormData(form)
+
+      // There is no file input, so any File object means something injected
+      // one. Drop it before the payload is built.
+      const hasFile = Array.from(data.values()).some(
+        (value) => typeof value !== "string",
+      )
+      if (hasFile) {
+        setStatus(copy.error, "error")
+        return
+      }
+
       const draft = {
         name: String(data.get("name") ?? ""),
         email: String(data.get("email") ?? ""),
@@ -254,8 +335,17 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
       }
 
       const previous = readSubmissions()
-      if (isRateLimited(previous, Date.now())) {
+      const now = Date.now()
+
+      if (isRateLimited(previous, now)) {
         setStatus(copy.rate, "error")
+        return
+      }
+
+      // A successful send starts a short cooldown, so holding Enter or
+      // double-clicking cannot turn the hourly quota into a burst.
+      if (isTooSoon(previous, now)) {
+        setStatus(copy.wait, "error")
         return
       }
 
@@ -267,6 +357,11 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
         return
       }
 
+      // Validate the raw draft, then send only the cleaned values. Control
+      // characters, invisible unicode, markup, and upload attempts are gone.
+      const clean = sanitizeDraft(draft)
+
+      sending = true
       button.disabled = true
       if (label) label.textContent = copy.sending
       form.setAttribute("aria-busy", "true")
@@ -284,11 +379,11 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
           },
           body: JSON.stringify({
             access_key: String(data.get("access_key") ?? ""),
-            subject: String(data.get("subject") ?? ""),
-            from_name: draft.name.trim(),
-            name: draft.name.trim(),
-            email: draft.email.trim(),
-            message: draft.message.trim(),
+            subject: sanitizeSingleLine(String(data.get("subject") ?? "")),
+            from_name: clean.name,
+            name: clean.name,
+            email: clean.email,
+            message: clean.message,
           }),
           signal: controller.signal,
         })
@@ -301,8 +396,8 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
           throw new Error("Web3Forms rejected the submission")
         }
 
-        const now = Date.now()
-        writeSubmissions(withinWindow([...previous, now], now))
+        const sentAt = Date.now()
+        writeSubmissions(withinWindow([...previous, sentAt], sentAt))
 
         form.reset()
         setStatus(copy.success, "ok")
@@ -311,6 +406,7 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
         setStatus(copy.error, "error")
       } finally {
         window.clearTimeout(timeout)
+        sending = false
         button.disabled = false
         if (label) label.textContent = sendLabel
         form.removeAttribute("aria-busy")

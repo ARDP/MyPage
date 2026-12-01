@@ -4,9 +4,9 @@ export interface TagColor {
 }
 
 /**
- * Color tokens shared with the Skills badges.
- * Keep the first block in sync with Skills.astro so matching technologies
- * read as the same badges wherever they appear on the page.
+ * Brand colors for technology metadata.
+ * The page renders quiet paper tags so one accent carries the hierarchy; this
+ * map stays as the canonical palette for exports and contrast checks.
  */
 export const TAG_COLORS: Record<string, TagColor> = {
   // Skills palette
@@ -38,6 +38,13 @@ export const TAG_COLORS: Record<string, TagColor> = {
   Yotpo: { bg: "#24265D", fg: "#FFFFFF" },
   "Medusa.js": { bg: "#7B61FF", fg: "#000000" },
   Microservices: { bg: "#334155", fg: "#FFFFFF" },
+  Shopify: { bg: "#95BF47", fg: "#000000" },
+
+  // Web3 platform work
+  MetaMask: { bg: "#F6851B", fg: "#000000" },
+  "Factory Pattern": { bg: "#7C3AED", fg: "#FFFFFF" },
+  Web3: { bg: "#0EA5E9", fg: "#000000" },
+  "Team Lead": { bg: "#0F766E", fg: "#FFFFFF" },
 
   // Scope labels reuse the Power Pickleball accent
   "Multi-role UX": { bg: "#008080", fg: "#FFFFFF" },

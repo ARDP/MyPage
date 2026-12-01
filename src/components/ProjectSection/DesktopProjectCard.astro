@@ -1,6 +1,7 @@
 ---
 import type { Project } from "../../data/projects"
 import { getTagColor } from "../../data/tagColors"
+import { panelClip, panelColor, panelShape } from "../../data/panelShapes"
 import { useI18n } from "../../i18n"
 import ProjectDoodle from "./ProjectDoodle.astro"
 import ProjectScribble from "./ProjectScribble.astro"
@@ -16,17 +17,19 @@ const {
   description,
   href,
   cta,
-  accent,
-  span,
   variant,
   tags = [],
   slug,
   caseStudy,
+  accent,
   index = 0,
 } = Astro.props
 
 const hasCase = Boolean(slug && caseStudy)
 const Tag = hasCase ? "button" : "a"
+const shape = panelShape(index)
+const clip = panelClip(shape)
+const panel = panelColor(index)
 const ctaLabel = hasCase
   ? variant === "compact" || variant === "tall"
     ? t("projects.readCase")
@@ -52,88 +55,54 @@ const attrs = hasCase
       "data-track": "project_open",
       "data-track-project": title,
     }
-
-const variantClasses: Record<Project["variant"], string> = {
-  headline: "p-6",
-  compact: "p-4",
-  tall: "p-4 border-t-8",
-  feature: "p-6 flex flex-col md:flex-row gap-6 items-center",
-  strip:
-    "p-4 border-dashed flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4",
-}
-
-const titleClasses: Record<Project["variant"], string> = {
-  headline: "text-4xl",
-  compact: "text-2xl",
-  tall: "text-xl",
-  feature: "text-3xl italic",
-  strip: "text-lg italic",
-}
-
-const textClasses: Record<Project["variant"], string> = {
-  headline: "text-sm leading-relaxed",
-  compact: "text-xs leading-snug",
-  tall: "text-xs leading-tight",
-  feature: "text-sm leading-tight",
-  strip: "text-[11px] opacity-80",
-}
-
-const buttonClasses: Record<Project["variant"], string> = {
-  headline: "px-6 py-2 text-xs",
-  compact: "px-4 py-2 text-[10px]",
-  tall: "px-4 py-2 text-[10px]",
-  feature: "px-6 py-2 text-xs",
-  strip: "px-4 py-2 text-[10px]",
-}
-
-const tagStyle = (tag: string) => {
-  const color = getTagColor(tag)
-  return `--tag-bg: ${color.bg}; --tag-fg: ${color.fg};`
-}
 ---
 
 <Tag
   {...attrs}
+  style={`--accent:${accent};--panel-bg:${panel};--panel-clip:${clip}`}
   class:list={[
-    "project-card group relative w-full text-left border-2 border-black bg-white transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4",
+    "project-card group relative flex w-full flex-col text-left transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4",
     `project-card--${variant}`,
     hasCase && "cursor-pointer",
-    variant !== "feature" && variant !== "strip" && "flex flex-col",
-    span,
-    variantClasses[variant],
+    "p-4",
   ]}
-  style={`--accent: ${accent};`}
 >
+  <svg
+    class="project-panel"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <polygon points={shape}></polygon>
+  </svg>
+  <span class="project-panel-dots" aria-hidden="true"></span>
+  <span class="project-panel-rays" aria-hidden="true"></span>
   <ProjectDoodle index={index} />
   <span class="project-card__index" aria-hidden="true">
     {String(index + 1).padStart(2, "0")}
   </span>
 
-  {variant === "strip" ? (
-    <>
-      <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
-        <h3
-          class:list={[
-            "project-card__title font-newspaper-title shrink-0 accent-text",
-            titleClasses[variant],
-          ]}
-        >
-          {title}
-        </h3>
-        <div class="min-w-0">
-          <p class:list={["font-newspaper-text", textClasses[variant]]}>
-            {description}
-          </p>
-          <span class="project-tags project-tags--tight">
-            {tags.map((tag) => (
-              <span class="project-tag" style={tagStyle(tag)}>
-                <span>{tag}</span>
-              </span>
-            ))}
-          </span>
-        </div>
-      </div>
-      <span class:list={["project-cta w-fit", buttonClasses[variant]]}>
+  <div class="flex flex-1 flex-col">
+    <div>
+      <h3 class="project-card__title font-newspaper-title mb-1 text-2xl accent-text">
+        {title}
+      </h3>
+      <ProjectScribble />
+      <p class="font-newspaper-text mt-2 text-sm leading-snug">{description}</p>
+      <ul class="project-tags">
+        {tags.map((tag) => {
+          const { bg, fg } = getTagColor(tag)
+          return (
+            <li class="project-tag" style={`--tag-bg:${bg};--tag-fg:${fg}`}>
+              <span>{tag}</span>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+    <div class="mt-auto border-t border-dotted border-black/20 pt-3">
+      <span class="project-cta px-4 py-2 text-[0.7rem]">
         <span>{ctaLabel}</span>
         <svg
           class="project-cta__arrow"
@@ -151,92 +120,6 @@ const tagStyle = (tag: string) => {
           ></path>
         </svg>
       </span>
-    </>
-  ) : variant === "feature" ? (
-    <div class="flex-1">
-      <h3
-        class:list={[
-          "project-card__title font-newspaper-title mb-1 accent-text",
-          titleClasses[variant],
-        ]}
-      >
-        {title}
-      </h3>
-      <ProjectScribble />
-      <p class:list={["font-newspaper-text mt-2", textClasses[variant]]}>
-        {description}
-      </p>
-      <span class="project-tags">
-        {tags.map((tag) => (
-          <span class="project-tag" style={tagStyle(tag)}>
-            <span>{tag}</span>
-          </span>
-        ))}
-      </span>
-      <div class="mt-4">
-        <span class:list={["project-cta", buttonClasses[variant]]}>
-          <span>{ctaLabel}</span>
-          <svg
-            class="project-cta__arrow"
-            viewBox="0 0 24 16"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path
-              d="M2 8h18M14 2l7 6-7 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-        </span>
-      </div>
     </div>
-  ) : (
-    <>
-      <div class="pb-4">
-        <h3
-          class:list={[
-            "project-card__title font-newspaper-title mb-1 accent-text",
-            titleClasses[variant],
-          ]}
-        >
-          {title}
-        </h3>
-        <ProjectScribble />
-        <p class:list={["font-newspaper-text mt-2", textClasses[variant]]}>
-          {description}
-        </p>
-        <span class="project-tags">
-          {tags.map((tag) => (
-            <span class="project-tag" style={tagStyle(tag)}>
-              <span>{tag}</span>
-            </span>
-          ))}
-        </span>
-      </div>
-      <div class="mt-auto border-t border-black border-dotted pt-4">
-        <span class:list={["project-cta", buttonClasses[variant]]}>
-          <span>{ctaLabel}</span>
-          <svg
-            class="project-cta__arrow"
-            viewBox="0 0 24 16"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path
-              d="M2 8h18M14 2l7 6-7 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-        </span>
-      </div>
-    </>
-  )}
+  </div>
 </Tag>

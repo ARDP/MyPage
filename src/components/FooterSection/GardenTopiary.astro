@@ -1,0 +1,131 @@
+---
+import GardenRose from "./GardenRose.astro"
+
+// A wobbly cloud of small arcs makes a clipped topiary canopy. The maths keeps
+// every tree slightly different instead of stamping the same circle twice.
+const blob = (
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  bumps: number,
+  seed: number,
+) => {
+  const round = (value: number) => value.toFixed(1)
+  const segments: string[] = []
+
+  for (let index = 0; index < bumps; index += 1) {
+    const start = (index / bumps) * Math.PI * 2
+    const end = ((index + 1) / bumps) * Math.PI * 2
+    const middle = (start + end) / 2
+    const edge = (angle: number) => 1 + 0.05 * Math.sin(angle * 2.3 + seed)
+    const swell = 1.12 + 0.05 * Math.sin(middle * 3.1 + seed)
+    const points = [
+      [
+        cx + Math.cos(start) * rx * edge(start),
+        cy + Math.sin(start) * ry * edge(start),
+      ],
+      [cx + Math.cos(middle) * rx * swell, cy + Math.sin(middle) * ry * swell],
+      [
+        cx + Math.cos(end) * rx * edge(end),
+        cy + Math.sin(end) * ry * edge(end),
+      ],
+    ]
+
+    if (index === 0) {
+      segments.push(`M${round(points[0][0])} ${round(points[0][1])}`)
+    }
+
+    segments.push(
+      `Q${round(points[1][0])} ${round(points[1][1])} ${round(points[2][0])} ${round(points[2][1])}`,
+    )
+  }
+
+  return `${segments.join(" ")} Z`
+}
+
+const canopyA = blob(94, 84, 52, 46, 11, 1.2)
+const canopyB = blob(198, 136, 42, 36, 9, 2.6)
+const canopyC = blob(198, 62, 34, 30, 8, 0.4)
+const shadeA = blob(102, 94, 38, 32, 9, 4.1)
+const shadeB = blob(204, 144, 30, 25, 8, 5.4)
+---
+
+<g>
+  <!-- slim trunk with two branches -->
+  <path
+    class="garden-line garden-line--bold"
+    d="M150 240 C 146 208 154 184 147 154 C 142 130 151 112 146 92"
+  ></path>
+  <path
+    class="garden-line"
+    d="M148 156 C 168 146 180 136 188 124 M146 114 C 164 104 178 92 184 80"
+  ></path>
+
+  <!-- clipped canopies -->
+  <path class="garden-fill--sage garden-line" d={canopyA}></path>
+  <path class="garden-shade" d={shadeA}></path>
+  <g class="garden-foliage">
+    <path d="M66 84 C 76 72 92 68 106 74"></path>
+    <path d="M80 108 C 92 98 108 96 122 102"></path>
+    <path d="M108 62 C 118 58 128 60 136 66"></path>
+    <path d="M66 100 C 74 92 84 88 94 90"></path>
+  </g>
+
+  <path class="garden-fill--sage garden-line" d={canopyB}></path>
+  <path class="garden-shade" d={shadeB}></path>
+  <g class="garden-foliage">
+    <path d="M172 132 C 182 122 198 120 210 126"></path>
+    <path d="M186 152 C 196 146 208 146 218 150"></path>
+    <path d="M176 144 C 182 138 190 134 198 136"></path>
+  </g>
+
+  <path class="garden-fill--sage garden-line" d={canopyC}></path>
+  <g class="garden-foliage">
+    <path d="M182 62 C 190 54 202 52 212 56"></path>
+    <path d="M188 76 C 194 70 204 68 212 72"></path>
+  </g>
+
+  <!-- roses tucked into the canopies -->
+  <g transform="translate(74 76) scale(1.02)">
+    <GardenRose tone="white" />
+  </g>
+  <g transform="translate(118 66) scale(0.94)">
+    <GardenRose tone="red" />
+  </g>
+  <g transform="translate(98 110) scale(1)">
+    <GardenRose tone="red" />
+  </g>
+  <g transform="translate(138 92) scale(0.96)">
+    <GardenRose tone="white" />
+  </g>
+  <g transform="translate(76 100) scale(0.8)">
+    <GardenRose tone="red" />
+  </g>
+  <g transform="translate(186 124) scale(0.98)">
+    <GardenRose tone="red" />
+  </g>
+  <g transform="translate(216 142) scale(0.88)">
+    <GardenRose tone="white" />
+  </g>
+  <g transform="translate(176 146) scale(0.74)">
+    <GardenRose tone="white" />
+  </g>
+  <g transform="translate(192 50) scale(0.9)">
+    <GardenRose tone="white" />
+  </g>
+  <g transform="translate(214 72) scale(0.84)">
+    <GardenRose tone="red" />
+  </g>
+
+  <!-- clipped hedge at the foot of the tree -->
+  <path
+    class="garden-fill--deep garden-line"
+    d="M16 240 C 22 218 44 208 64 218 C 72 200 100 194 118 208 C 132 194 158 194 172 210 C 190 196 220 200 230 218 C 252 206 278 214 286 240 Z"
+  ></path>
+  <g class="garden-tufts">
+    <path d="M40 240 C 42 228 46 222 52 218 M48 240 C 50 230 54 226 60 224"></path>
+    <path d="M154 240 C 156 228 160 222 166 218 M162 240 C 164 232 168 228 174 226"></path>
+    <path d="M248 240 C 250 228 254 222 260 218 M256 240 C 258 232 262 228 268 226"></path>
+  </g>
+</g>

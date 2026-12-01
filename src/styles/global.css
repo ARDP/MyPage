@@ -4,6 +4,8 @@
 @theme {
   --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: "Roboto Slab", ui-serif, Georgia, serif;
+  /* Storybook display face, reserved for the crossroads banners. */
+  --font-display: "Metamorphous", "Roboto Slab", ui-serif, Georgia, serif;
 }
 
 /* ---------------------------------------------------------------------------
@@ -27,13 +29,26 @@
   --rule-faint: rgba(0, 0, 0, 0.1);
   --shadow-ink: #000000;
   --shadow-soft: #999999;
-  --note-bg: #fff9d6;
-  --contact-accent: #0f766e;
-  --selection-bg: #ffee00;
-  --selection-ink: #000000;
-  /* Color of the active option in the chrome switches: sun yellow on the day
-     edition, moon blue on the night edition. */
-  --select-mark: #ffc400;
+  /* One brand accent for CTAs, active states, and key highlights. Everything
+     else is paper, ink, or a soft tint of the accent. */
+  --accent: #c8321f;
+  --accent-ink: #fffdf5;
+  --accent-soft: #f6ddd7;
+  --texture-dot: rgba(17, 17, 17, 0.08);
+  --note-bg: var(--accent-soft);
+  --contact-accent: var(--accent);
+  --selection-bg: var(--accent);
+  --selection-ink: var(--accent-ink);
+  /* Soft paper stock for the zine's quieter chambers. The Projects wall keeps
+     its colored swatches; these tints carry the same DNA without shouting. */
+  --paper-warm: #fdf7ea;
+  --paper-tint-cyan: #eefafc;
+  --paper-tint-yellow: #fdf8e2;
+  --paper-tint-lilac: #f3effc;
+  --paper-tint-lime: #f7fbe9;
+  /* Color of the active option in the chrome switches: a warm tint that reads
+     against the inverted ink block. */
+  --select-mark: #ffb6a8;
 }
 
 html.dark {
@@ -45,17 +60,27 @@ html.dark {
   --surface-deep: #29251e;
   --ink: #e9e3d5;
   --ink-strong: #f7f2e6;
-  --ink-muted: #b0a897;
+  /* Lifted from #b0a897: small captions need more light on the night paper. */
+  --ink-muted: #c6bfad;
   --rule: #d9d1be;
   --rule-soft: rgba(217, 209, 190, 0.3);
   --rule-faint: rgba(217, 209, 190, 0.16);
   --shadow-ink: #5d5546;
   --shadow-soft: #37322a;
-  --note-bg: #37301c;
-  --contact-accent: #5eead4;
-  --selection-bg: #f5d90a;
-  --selection-ink: #14120f;
-  --select-mark: #3b5bff;
+  --accent: #ff715b;
+  --accent-ink: #17100d;
+  --accent-soft: #3a231e;
+  --texture-dot: rgba(233, 227, 213, 0.07);
+  --note-bg: var(--accent-soft);
+  --contact-accent: var(--accent);
+  --selection-bg: var(--accent);
+  --selection-ink: var(--accent-ink);
+  --paper-warm: #191611;
+  --paper-tint-cyan: #142124;
+  --paper-tint-yellow: #221e12;
+  --paper-tint-lilac: #1b1723;
+  --paper-tint-lime: #1c2113;
+  --select-mark: #a82a17;
 }
 
 @layer base {
@@ -64,11 +89,17 @@ html.dark {
   }
 
   html {
+    /* One step up from the browser default (16px → 17px). Every rem-sized
+       bit of type and spacing grows with it, which lifts the whole
+       newspaper — especially the long-form body copy — without changing the
+       layout. Percentages keep the visitor's own font-size preference. */
+    font-size: 106.25%;
     scroll-behavior: smooth;
     scroll-padding-top: 1rem;
   }
 
   body {
+    position: relative;
     color: var(--ink);
     background-color: var(--page-bg);
     transition:
@@ -115,15 +146,20 @@ html.dark {
   .newspaper-body {
     font-family: var(--font-sans);
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.6;
     color: var(--ink);
   }
 
+  /* The magazine runs edge to edge; each section owns its own full-width band
+     and separates itself with its scene wash or rule. */
   .newspaper-main {
-    border: 3px double var(--rule);
-    box-shadow:
-      4px 4px 0 var(--shadow-soft),
-      inset 0 0 0 1px var(--rule-faint);
+    position: relative;
+  }
+
+  /* One shared gutter for every band: full-bleed backgrounds, wide readable
+     measure. Past 96rem the gutter grows so the columns stop widening. */
+  :root {
+    --spread-gutter: max(clamp(1.25rem, 5vw, 5rem), calc((100% - 96rem) / 2));
   }
 
   /* Paper tones */
@@ -137,9 +173,38 @@ html.dark {
     background: var(--surface-deep);
   }
 
-  /* Percentage blended brand accents stay legible on a dark page. */
   .accent-text {
-    color: var(--accent, var(--ink-strong));
+    color: var(--accent);
+  }
+
+  /* Per-project accents are dark brand hues; lift them on the night paper. */
+  html.dark .accent-text {
+    color: color-mix(in srgb, var(--accent) 45%, #ffffff);
+  }
+
+  /* Faint halftone field in the outer margins. The paper sits above it, so the
+     texture frames the broadsheet without competing with the content. */
+  .page-texture {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+      var(--texture-dot) 1px,
+      transparent 1.2px
+    );
+    background-size: 18px 18px;
+    background-position: center;
+  }
+
+  .page-shell {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Anchor targets should stop just below the viewport edge. */
+  [data-nav-section] {
+    scroll-margin-top: 1rem;
   }
 
   /* Language + theme switches, right-aligned above the paper. */
@@ -154,10 +219,70 @@ html.dark {
   .utility-bar .theme-bar {
     margin-bottom: 0;
   }
+
+  /* The cover leaves the broadsheet and fills the top of the page edge to edge. */
+  .page-hero {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-hero .hero-banner {
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-bottom: 0;
+    padding-top: 3.5rem;
+    padding-inline: clamp(1.25rem, 5vw, 5rem);
+    background-color: var(--surface);
+  }
+
+  .page-hero .hero-dateline,
+  .page-hero .hero-cover {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(0rem, 2.5vw, 3rem);
+  }
+
+  .page-hero__utility {
+    position: absolute;
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: max(0.75rem, env(safe-area-inset-right));
+    z-index: 30;
+    margin: 0;
+  }
 }
 
-html.dark .accent-text {
-  color: color-mix(in srgb, var(--accent, var(--ink-strong)) 40%, #ffffff);
+/* ---------------------------------------------------------------------------
+   Story progression on the broadsheet
+   A very soft vertical wash runs behind every chapter, so the paper between
+   scenes carries the next colour instead of snapping back to plain white.
+--------------------------------------------------------------------------- */
+.newspaper-main.paper-light {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, #a4bd9b 10%, transparent) 0%,
+    color-mix(in srgb, #e8b4a2 9%, transparent) 16%,
+    color-mix(in srgb, #9dbfd0 9%, transparent) 34%,
+    color-mix(in srgb, #7fb6c9 8%, transparent) 52%,
+    color-mix(in srgb, #b9aed8 10%, transparent) 68%,
+    color-mix(in srgb, #8f86bd 10%, transparent) 84%,
+    color-mix(in srgb, #d9a45f 12%, transparent) 94%,
+    color-mix(in srgb, #d98a7a 10%, transparent) 100%
+  );
+}
+
+html.dark .newspaper-main.paper-light {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, #2c3a33 42%, transparent) 0%,
+    color-mix(in srgb, #3b2c25 40%, transparent) 16%,
+    color-mix(in srgb, #23343b 42%, transparent) 34%,
+    color-mix(in srgb, #1f3540 42%, transparent) 52%,
+    color-mix(in srgb, #2c2a3f 44%, transparent) 68%,
+    color-mix(in srgb, #2a2233 44%, transparent) 84%,
+    color-mix(in srgb, #3d2c24 42%, transparent) 94%,
+    color-mix(in srgb, #3a2327 42%, transparent) 100%
+  );
 }
 
 /* Photos ship on white; frame them like clipped prints in the night edition. */

@@ -2,6 +2,7 @@
 import "@fontsource/roboto/latin-400.css"
 import "@fontsource/roboto/latin-500.css"
 import "@fontsource/roboto-slab/latin-700.css"
+import "@fontsource/metamorphous/latin-400.css"
 // Resolved to the same hashed files the fontsource CSS points at, so the
 // preloads hit the browser cache instead of fetching a duplicate.
 import roboto400Url from "@fontsource/roboto/files/roboto-latin-400-normal.woff2?url"
@@ -9,6 +10,9 @@ import slab700Url from "@fontsource/roboto-slab/files/roboto-slab-latin-700-norm
 import "../styles/global.css"
 import ThemeToggle from "../components/ThemeToggle/ThemeToggle.astro"
 import LanguageToggle from "../components/LanguageToggle/LanguageToggle.astro"
+import NextSection from "../components/NextSection/NextSection.astro"
+import PawTrail from "../components/PawTrail/PawTrail.astro"
+import { serializeJsonLd } from "../scripts/jsonLd"
 import { LOCALES, useI18n, type Lang } from "../i18n"
 
 interface Props {
@@ -19,6 +23,10 @@ interface Props {
 }
 
 const { t, lang, path } = useI18n(Astro)
+
+// The home pages hand the cover to the layout through a named slot so it can
+// break out of the broadsheet and fill the top of the page edge to edge.
+const hasHero = Astro.slots.has("hero")
 
 // GTM container (GTM-XXXXXXX). When set, GTM owns GA4 and the direct gtag tag is skipped.
 const gtmId = import.meta.env.PUBLIC_GTM_ID
@@ -226,7 +234,7 @@ const personSchema = {
 
     <script
       type="application/ld+json"
-      set:html={JSON.stringify(personSchema)}
+      set:html={serializeJsonLd(personSchema)}
     />
   </head>
 
@@ -250,15 +258,32 @@ const personSchema = {
       {t("base.skipLink")}
     </a>
 
-    <div class="max-w-4xl mx-auto px-3 py-6 sm:px-4 lg:py-12">
-      <div class="utility-bar">
-        <LanguageToggle />
-        <ThemeToggle />
+    <div class="page-texture" aria-hidden="true"></div>
+    <PawTrail />
+
+    {hasHero && (
+      <div class="page-hero">
+        <div class="utility-bar page-hero__utility">
+          <LanguageToggle />
+          <ThemeToggle />
+        </div>
+        <slot name="hero" />
       </div>
-      <div class="newspaper-main paper-light p-4 sm:p-8">
+    )}
+
+    <div class="page-shell w-full">
+      {!hasHero && (
+        <div class="utility-bar">
+          <LanguageToggle />
+          <ThemeToggle />
+        </div>
+      )}
+      <div class="newspaper-main paper-light w-full">
         <slot />
       </div>
     </div>
+
+    <NextSection />
 
     <script>
       import { initAnalytics } from "../scripts/analytics"

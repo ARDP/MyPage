@@ -1,0 +1,154 @@
+---
+import "./PettableDog.css"
+import { getImage } from "astro:assets"
+import dogArt from "../../assets/dog-footer.png"
+import { useI18n } from "../../i18n"
+
+const { t } = useI18n(Astro)
+const hearts = [0, 1, 2, 3, 4]
+
+const artWidth = dogArt.width
+const artHeight = dogArt.height
+
+// The portrait is painted at 1021px; 720 keeps the ink crisp at the footer's
+// 284px ceiling without shipping the full-resolution file.
+const footerArt = await getImage({
+  src: dogArt,
+  width: 720,
+  format: "webp",
+  quality: 82,
+})
+
+// Silhouette of the tongue in the footer portrait, traced in the artwork's own
+// coordinate space. The tongue is clipped out of the same image and stretched
+// from its root, so the painted detail travels with the lick instead of being
+// covered by a flat shape.
+const tonguePath =
+  "M414 650c26-10 76-8 106 2 6 38-4 68-15 93-13 30-35 50-63 54-32 1-60-11-68-34-8-23-12-50-4-75 7-24 24-35 44-40Z"
+---
+
+<button
+  type="button"
+  class="pet-dog relative z-20 w-[160px] sm:w-[200px] lg:w-[280px] xl:w-[360px] max-w-none"
+  data-pet-dog
+  data-track="pet_dog"
+  aria-label={t("coupon.pet")}
+  title={t("coupon.pet")}
+>
+  <span class="pet-dog__stage">
+    <span class="pet-dog__art" aria-hidden="true">
+      <svg
+        class="pet-dog__svg"
+        viewBox={`0 0 ${artWidth} ${artHeight}`}
+        role="presentation"
+        focusable="false"
+      >
+        <defs>
+          <!-- The portrait is split at ~70% so the head can carry its own
+               tongue overlay. Both halves sit inside the same "lean" group, so
+               they always move together; the masks just keep the tongue pivot
+               independent of the rest of the face. The band must end above the
+               hole ring (~77%) or the top arc of the "circle" gets caught in
+               the head layer. -->
+          <linearGradient id="pet-dog-body-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="70%" stop-color="#000000"></stop>
+            <stop offset="76%" stop-color="#ffffff"></stop>
+          </linearGradient>
+          <linearGradient id="pet-dog-head-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="70%" stop-color="#ffffff"></stop>
+            <stop offset="76%" stop-color="#000000"></stop>
+          </linearGradient>
+          <mask
+            id="pet-dog-body-mask"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width={artWidth}
+            height={artHeight}
+          >
+            <rect
+              width={artWidth}
+              height={artHeight}
+              fill="url(#pet-dog-body-fade)"
+            ></rect>
+          </mask>
+          <mask
+            id="pet-dog-head-mask"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width={artWidth}
+            height={artHeight}
+          >
+            <rect
+              width={artWidth}
+              height={artHeight}
+              fill="url(#pet-dog-head-fade)"
+            ></rect>
+          </mask>
+          <clipPath id="pet-dog-tongue-clip">
+            <path d={tonguePath}></path>
+          </clipPath>
+        </defs>
+
+        <g class="pet-dog__lean">
+          <g mask="url(#pet-dog-body-mask)">
+            <image
+              class="pet-dog__body"
+              href={footerArt.src}
+              width={artWidth}
+              height={artHeight}
+              preserveAspectRatio="xMidYMid slice"
+            />
+          </g>
+
+          <g mask="url(#pet-dog-head-mask)">
+            <image
+              class="pet-dog__head"
+              href={footerArt.src}
+              width={artWidth}
+              height={artHeight}
+              preserveAspectRatio="xMidYMid slice"
+            />
+          </g>
+
+          <g class="pet-dog__tongue-nod">
+            <g class="pet-dog__tongue" clip-path="url(#pet-dog-tongue-clip)">
+              <image
+                href={footerArt.src}
+                width={artWidth}
+                height={artHeight}
+                preserveAspectRatio="xMidYMid slice"
+              />
+            </g>
+          </g>
+        </g>
+      </svg>
+    </span>
+    <span class="pet-dog__hearts" aria-hidden="true">
+      {hearts.map(() => (
+        <svg class="pet-dog__heart" viewBox="0 0 24 24" focusable="false">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+        </svg>
+      ))}
+    </span>
+  </span>
+  <span class="pet-dog__hint">{t("coupon.petHint")}</span>
+</button>
+
+<script>
+  const dogs = document.querySelectorAll<HTMLElement>("[data-pet-dog]")
+
+  dogs.forEach((dog) => {
+    let timer: number | undefined
+
+    dog.addEventListener("click", () => {
+      window.clearTimeout(timer)
+      dog.classList.remove("is-petting")
+      // Force a reflow so a second click restarts the hearts.
+      void dog.offsetWidth
+      dog.classList.add("is-petting")
+      timer = window.setTimeout(() => dog.classList.remove("is-petting"), 980)
+    })
+  })
+</script>

@@ -1,19 +1,261 @@
 ---
-import { Image } from "astro:assets"
-import dog1 from "../../assets/dog1-cutout.png"
+import { getImage } from "astro:assets"
+import dogHero from "../../assets/dog-hero.svg"
+import dogHeroStill from "../../assets/dog1-cutout.png"
+import { useI18n } from "../../i18n"
+
+const { t } = useI18n(Astro)
+
+const still = await getImage({
+  src: dogHeroStill,
+  width: 720,
+  format: "webp",
+  quality: 72,
+})
 ---
 
 <div class="order-3 w-full md:w-auto flex justify-center">
-  <Image
-    src={dog1}
-    alt=""
-    width={130}
-    densities={[1, 2]}
-    quality={62}
-    format="webp"
-    class="hero-dog print-photo w-[130px] h-auto"
-    loading="eager"
-    decoding="async"
-    fetchpriority="high"
-  />
+  <div class="hero-dog-wrap relative inline-flex" data-dog-wrap>
+    <picture>
+      {/* The animated SVG sways its tail and paddles its paws; the still cutout
+          is served when the reader prefers reduced motion. */}
+      <source srcset={still.src} media="(prefers-reduced-motion: reduce)" />
+      <img
+        src={dogHero.src}
+        alt=""
+        width={dogHero.width}
+        height={dogHero.height}
+        class="hero-dog print-photo w-[160px] sm:w-[200px] lg:w-[280px] xl:w-[360px] h-auto"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
+    {/* Easter egg: a small, invisible hotspot over the dog's rear. */}
+    <button
+      type="button"
+      class="hero-dog-butt"
+      data-dog-butt
+      aria-label={t("hero.dogFart")}
+      title={t("hero.dogFart")}
+    ></button>
+    <span class="hero-dog-puff" aria-hidden="true">
+      {t("hero.dogFartPuff")}
+    </span>
+  </div>
 </div>
+
+<script>
+  const timers = new WeakMap<HTMLElement, number>()
+  let audioContext: AudioContext | null = null
+
+  function getAudioContext() {
+    if (audioContext) return audioContext
+    if (typeof window.AudioContext === "undefined") return null
+
+    try {
+      audioContext = new window.AudioContext()
+    } catch {
+      return null
+    }
+
+    return audioContext
+  }
+
+  const rand = (min: number, max: number) => min + Math.random() * (max - min)
+
+  let noiseBuffer: AudioBuffer | null = null
+  /** One second of white noise, reused as the breathy rasp in every fart. */
+  function getNoiseBuffer(ctx: AudioContext) {
+    if (noiseBuffer) return noiseBuffer
+
+    const length = Math.ceil(ctx.sampleRate)
+    noiseBuffer = ctx.createBuffer(1, length, ctx.sampleRate)
+    const data = noiseBuffer.getChannelData(0)
+    for (let i = 0; i < length; i += 1) data[i] = Math.random() * 2 - 1
+    return noiseBuffer
+  }
+
+  /**
+   * A short "poot" built from oscillators and noise, so there is no audio file
+   * to download. Every poke re-rolls the voice: how high it starts, how far it
+   * sags, how fast it flaps, how raspy it is, and how long it goes on, so no
+   * two farts come out the same. Roughly one poke in ten is an absurd 3-5
+   * second epic. Returns the sound's length in milliseconds so the puff can
+   * match it.
+   */
+  function playFart() {
+    const isEpic = Math.random() < 0.1
+    const duration = isEpic ? rand(3, 5) : rand(0.28, 0.62)
+    const ctx = getAudioContext()
+    if (!ctx) return duration * 1000
+    if (ctx.state === "suspended") void ctx.resume()
+
+    const now = ctx.currentTime
+    const end = now + duration
+
+    // Light and silly rather than heavy: a reedy sputter a little above the
+    // sub-bass, never so bright that it turns into a synth lead.
+    const basePitch = rand(110, 260)
+    const peak = rand(0.08, 0.14)
+
+    const master = ctx.createGain()
+    master.gain.setValueAtTime(0.0001, now)
+    master.gain.exponentialRampToValueAtTime(
+      peak,
+      now + Math.min(0.05, duration * 0.08),
+    )
+    if (isEpic) {
+      // Long ones hold their breath, wheeze down, then taper away.
+      master.gain.exponentialRampToValueAtTime(
+        peak * rand(0.7, 0.9),
+        now + duration * 0.45,
+      )
+      master.gain.exponentialRampToValueAtTime(
+        peak * rand(0.4, 0.6),
+        now + duration * 0.88,
+      )
+    } else {
+      master.gain.exponentialRampToValueAtTime(
+        peak * rand(0.65, 0.85),
+        now + duration * 0.6,
+      )
+    }
+    master.gain.exponentialRampToValueAtTime(0.0001, end)
+    master.connect(ctx.destination)
+
+    // A band-pass for the honk, then a gentle low-pass so the buzz stays
+    // papery instead of electronic.
+    const band = ctx.createBiquadFilter()
+    band.type = "bandpass"
+    band.frequency.setValueAtTime(basePitch * rand(2, 3.8), now)
+    band.frequency.exponentialRampToValueAtTime(basePitch * rand(1.3, 2.2), end)
+    band.Q.value = rand(1, 2.6)
+
+    const lowpass = ctx.createBiquadFilter()
+    lowpass.type = "lowpass"
+    lowpass.frequency.setValueAtTime(rand(1300, 2200), now)
+    lowpass.frequency.exponentialRampToValueAtTime(rand(700, 1200), end)
+    lowpass.Q.value = 0.6
+
+    band.connect(lowpass)
+    lowpass.connect(master)
+
+    // The buzz: a sawtooth that sags in pitch as the pressure drops.
+    const saw = ctx.createOscillator()
+    saw.type = "sawtooth"
+    saw.frequency.setValueAtTime(basePitch * rand(0.95, 1.1), now)
+    saw.frequency.exponentialRampToValueAtTime(
+      basePitch * rand(0.65, 0.9),
+      now + duration * 0.55,
+    )
+    saw.frequency.exponentialRampToValueAtTime(
+      basePitch * rand(0.45, 0.72),
+      end,
+    )
+    saw.connect(band)
+
+    // The flap: a slow wobble that shudders the pitch, scaled to the voice so
+    // it always reads as a flappy brrrt rather than a wild siren.
+    const wobble = ctx.createOscillator()
+    wobble.type = "sine"
+    const wobbleRate = rand(7, 20)
+    wobble.frequency.setValueAtTime(wobbleRate, now)
+    wobble.frequency.linearRampToValueAtTime(wobbleRate * rand(0.7, 1.1), end)
+    const wobbleDepth = ctx.createGain()
+    const depth = basePitch * rand(0.1, 0.26)
+    wobbleDepth.gain.setValueAtTime(depth, now)
+    wobbleDepth.gain.linearRampToValueAtTime(depth * rand(0.5, 0.85), end)
+    wobble.connect(wobbleDepth)
+    wobbleDepth.connect(saw.frequency)
+
+    // The rasp: filtered white noise under the tone gives it the airy,
+    // escaping-gas texture that a bare oscillator can't. Looped so the epic
+    // ones can wheeze for several seconds.
+    const noise = ctx.createBufferSource()
+    noise.buffer = getNoiseBuffer(ctx)
+    noise.loop = true
+    const noiseGain = ctx.createGain()
+    noiseGain.gain.setValueAtTime(0.0001, now)
+    noiseGain.gain.exponentialRampToValueAtTime(
+      rand(0.02, 0.045),
+      now + Math.min(duration * 0.08, 0.05),
+    )
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, end)
+    noise.connect(noiseGain)
+    noiseGain.connect(band)
+
+    saw.start(now)
+    wobble.start(now)
+    // Start the noise at a random offset so the rasp differs each time too.
+    noise.start(now, rand(0, 0.3))
+    saw.stop(end)
+    wobble.stop(end)
+    noise.stop(end)
+
+    if (isEpic) {
+      // A slow puff-puff-puff on the volume and a lazy pitch wander make the
+      // long one sound like it is running out of gas and finding more.
+      const pulse = ctx.createOscillator()
+      pulse.type = "sine"
+      pulse.frequency.setValueAtTime(rand(2.5, 4.5), now)
+      const pulseDepth = ctx.createGain()
+      const pulseAmount = peak * rand(0.25, 0.4)
+      pulseDepth.gain.setValueAtTime(pulseAmount, now)
+      pulseDepth.gain.linearRampToValueAtTime(pulseAmount, now + duration * 0.7)
+      pulseDepth.gain.linearRampToValueAtTime(0, end)
+      pulse.connect(pulseDepth)
+      pulseDepth.connect(master.gain)
+
+      const wander = ctx.createOscillator()
+      wander.type = "sine"
+      wander.frequency.setValueAtTime(rand(0.8, 1.8), now)
+      const wanderDepth = ctx.createGain()
+      const wanderAmount = basePitch * rand(0.12, 0.25)
+      wanderDepth.gain.setValueAtTime(wanderAmount, now)
+      wanderDepth.gain.linearRampToValueAtTime(0, end)
+      wander.connect(wanderDepth)
+      wanderDepth.connect(saw.frequency)
+
+      pulse.start(now)
+      wander.start(now)
+      pulse.stop(end)
+      wander.stop(end)
+    }
+
+    return duration * 1000
+  }
+
+  for (const wrap of document.querySelectorAll<HTMLElement>(
+    "[data-dog-wrap]",
+  )) {
+    const butt = wrap.querySelector<HTMLButtonElement>("[data-dog-butt]")
+    if (!butt) continue
+
+    butt.addEventListener("click", () => {
+      const current = timers.get(wrap)
+      if (current) window.clearTimeout(current)
+
+      const duration = Math.round(playFart())
+
+      // The puff animation matches the sound, but the rare 3-5s epic gets a
+      // quicker pop of text so "Pffft!" doesn't hang on screen the whole time.
+      wrap.style.setProperty("--fart-duration", `${Math.min(duration, 1400)}ms`)
+      wrap.classList.remove("is-farting")
+      // Force a reflow so a second poke restarts the puff.
+      void wrap.offsetWidth
+      wrap.classList.add("is-farting")
+
+      timers.set(
+        wrap,
+        window.setTimeout(
+          () => {
+            wrap.classList.remove("is-farting")
+            timers.delete(wrap)
+          },
+          Math.max(duration + 120, 900),
+        ),
+      )
+    })
+  }
+</script>

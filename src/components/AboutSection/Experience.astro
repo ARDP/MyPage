@@ -1,7 +1,10 @@
 ---
+import { getImage } from "astro:assets"
 import SectionHeading from "../SectionHeading/SectionHeading.astro"
 import ProjectDoodle from "../ProjectSection/ProjectDoodle.astro"
 import ProjectScribble from "../ProjectSection/ProjectScribble.astro"
+import StoryScene from "../StoryScene/StoryScene.astro"
+import dogAlice from "../../assets/dog-alice-jar.png"
 import { experienceRoles } from "../../data/experience"
 import { getTagColor } from "../../data/tagColors"
 import { useI18n } from "../../i18n"
@@ -9,30 +12,36 @@ import { useI18n } from "../../i18n"
 const { lang, t } = useI18n(Astro)
 const roles = experienceRoles[lang]
 
-const tagStyle = (tag: string) => {
-  const color = getTagColor(tag)
-  return `--tag-bg: ${color.bg}; --tag-fg: ${color.fg};`
-}
+// The ledger leaves the last cell of the two-column grid empty; the
+// dachshund in her glass jar keeps that corner from going blank.
+const alice = await getImage({
+  src: dogAlice,
+  width: 480,
+  format: "webp",
+  quality: 78,
+})
 ---
 
-<section class="mb-12" data-analytics-section="experience">
+<section
+  id="experience"
+  class="scene mb-12"
+  data-analytics-section="experience"
+  data-nav-section
+  data-nav-label={t("nav.experience")}
+>
+  <StoryScene scene="sea" />
   <SectionHeading
     sticker={t("experience.sticker")}
     lead={t("experience.headingA")}
     highlight={t("experience.headingB")}
     hint={[t("experience.hintA"), t("experience.hintB")]}
+    tone="purple"
   />
-  <div class="newspaper-card newspaper-card--career paper-light p-6 border-2 border-black">
+  <div class="newspaper-card newspaper-card--career p-6 border-2 border-black">
     <ProjectDoodle index={1} />
-    <ol class="flex flex-col">
-      {roles.map((role, index) => (
-        <li
-          class:list={[
-            "grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-1 sm:gap-6 py-4",
-            index > 0 && "border-t border-dotted border-black/20",
-          ]}
-          style={`--accent: ${role.accent};`}
-        >
+    <ol class="grid grid-cols-1 gap-x-10 lg:grid-cols-2">
+      {roles.map((role) => (
+        <li class="career-entry grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-1 sm:gap-4">
           <div>
             <h3 class="font-newspaper-title text-base leading-tight accent-text">
               {role.company}{" "}
@@ -45,20 +54,37 @@ const tagStyle = (tag: string) => {
               {role.summary}
             </p>
             <ul class="project-tags">
-              {role.tags.map((tag) => (
-                <li class="project-tag" style={tagStyle(tag)}>
-                  <span>{tag}</span>
-                </li>
-              ))}
+              {role.tags.map((tag) => {
+                const { bg, fg } = getTagColor(tag)
+                return (
+                  <li
+                    class="project-tag"
+                    style={`--tag-bg:${bg};--tag-fg:${fg}`}
+                  >
+                    <span>{tag}</span>
+                  </li>
+                )
+              })}
             </ul>
           </div>
-          <span class="text-[10px] font-black uppercase tracking-widest whitespace-nowrap text-black/70 sm:text-right sm:pt-1">
-            {role.period}
-          </span>
+          <span class="career-entry__period">{role.period}</span>
         </li>
       ))}
+      <li class="career-mascot" aria-hidden="true">
+        <figure class="career-mascot__figure">
+          <img
+            src={alice.src}
+            alt=""
+            width={alice.attributes.width}
+            height={alice.attributes.height}
+            class="career-mascot__photo"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </li>
     </ol>
-    <div class="mt-4 border-t-2 border-black pt-3 flex flex-col sm:flex-row sm:justify-between gap-2 text-[11px]">
+    <div class="career-ledger__foot flex flex-col sm:flex-row sm:justify-between gap-3">
       <p>
         <strong>{t("experience.educationLabel")}</strong>{" "}
         {t("experience.education")}

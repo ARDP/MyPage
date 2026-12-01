@@ -29,7 +29,21 @@ const en = {
   "chrome.night": "Night theme",
 
   "hero.role": "Full Stack Developer",
+  "hero.scroll": "Keep scrolling",
+  "hero.contents": "In this issue",
   "hero.stack": "React · Node · .NET",
+  "hero.dogFart": "Poke the dachshund — it might surprise you",
+  "hero.dogFartPuff": "Pffft!",
+
+  "nav.next": "Next",
+  "nav.top": "Top",
+  "nav.nextAria": "Go to the next section: {section}",
+  "nav.topAria": "Back to top",
+  "nav.hero": "Cover",
+  "nav.about": "About & Skills",
+  "nav.experience": "Work Experience",
+  "nav.projects": "Projects",
+  "nav.contact": "Contact",
 
   "hire.title": "AVAILABLE FOR HIRE",
   "hire.cta": "Contact Me ↗",
@@ -45,11 +59,10 @@ const en = {
   "about.body":
     "Information Engineer with 11 years of experience designing, building, and maintaining scalable full-stack web applications. Specialized in React.js, TypeScript, Node.js, and .NET/C# with advanced hands-on experience in AWS cloud environments. Proven track record leading front-end architecture, mentoring developers, and collaborating with international remote teams in English and Spanish.",
 
+  "about.bubble": "Who are you?",
+
   "skills.sticker": "The Stack ✦",
   "skills.heading": "Skills",
-  "skills.also": "Also:",
-  "skills.list":
-    "Angular, Blazor, C#, SQL Server, MongoDB, MySQL, Azure, GCP, Docker, Hasura, Prisma, Python.",
 
   "experience.sticker": "The Record ✦",
   "experience.heading": "Career Ledger",
@@ -71,6 +84,11 @@ const en = {
   "projects.readCase": "Read Case",
   "projects.readCaseStudy": "Read Case Study",
   "projects.readCaseAria": "Read the {title} case study. Technologies: {tags}.",
+  "projects.endKicker": "To be continued ✦",
+  "projects.endHeading": "The End",
+  "projects.endBody":
+    "That's the wall. Every panel hides a full case file — or just ask me.",
+  "projects.endCta": "Get in touch",
 
   "modal.dialog": "Project case study",
   "modal.dialogFor": "{title} case study",
@@ -85,14 +103,17 @@ const en = {
   "modal.tech": "Tech & Scope",
   "modal.original": "Open original case study ↗",
   "modal.back": "Back to projects",
+  "modal.loading": "Opening the case file…",
+  "modal.error": "That case file could not be loaded. Try again.",
 
   "contact.heading": "Contact",
   "contact.direct": "// Direct Line",
   "contact.network": "// Network",
+  "contact.kettle": "the kettle's on.",
+  "contact.ps": "p.s. email is the fastest way in.",
   "contact.form.label": "// Send a Message",
   "contact.form.hint":
     "I read every message and reply within a couple of days.",
-  "contact.form.doodle": "beep. say hi.",
   "contact.form.name": "Name",
   "contact.form.email": "Email",
   "contact.form.message": "Message",
@@ -102,17 +123,26 @@ const en = {
   "contact.form.error": "Couldn't send that. Email me directly instead.",
   "contact.form.rate":
     "Too many messages from this browser. Try later or email me directly.",
+  "contact.form.wait":
+    "Just a moment — wait a few seconds before sending another message.",
   "contact.form.invalidName": "Add your name (at least 2 characters).",
   "contact.form.invalidEmail": "That email address doesn't look right.",
   "contact.form.invalidMessage":
-    "Message should be 10–2000 characters with at most one link.",
+    "Message should be 10–2000 characters of plain text with at most one link.",
   "contact.form.subject": "New message from your portfolio",
+  "contact.form.fallbackNote": "The form is off duty — email still works.",
+  "contact.form.fallbackCta": "Email me",
 
   "laugh.heading": "Daily Laugh",
+  "laugh.wordSearch": "Word Search",
+  "laugh.wordSearchHint": "Drag across a word to find it.",
+  "laugh.wordSearchSolved": "You found them all!",
 
   "coupon.limited": "Limited time",
   "coupon.title": "TECH CONSULT",
   "coupon.session": "30 MIN SESSION",
+  "coupon.pet": "Pet the dachshund",
+  "coupon.petHint": "Pet me ✦",
 
   "footer.location": "Valencia, VE",
   "footer.volume": "Vol. 1 · 11-Year Edition",
@@ -144,7 +174,21 @@ const es: Dictionary = {
   "chrome.night": "Tema de noche",
 
   "hero.role": "Desarrollador Full Stack",
+  "hero.scroll": "Sigue bajando",
+  "hero.contents": "En esta edición",
   "hero.stack": "React · Node · .NET",
+  "hero.dogFart": "Toca al perro salchicha — puede sorprenderte",
+  "hero.dogFartPuff": "¡Pfff!",
+
+  "nav.next": "Siguiente",
+  "nav.top": "Arriba",
+  "nav.nextAria": "Ir a la siguiente sección: {section}",
+  "nav.topAria": "Volver arriba",
+  "nav.hero": "Portada",
+  "nav.about": "Sobre mí y habilidades",
+  "nav.experience": "Experiencia laboral",
+  "nav.projects": "Proyectos",
+  "nav.contact": "Contacto",
 
   "hire.title": "DISPONIBLE PARA CONTRATAR",
   "hire.cta": "Contáctame ↗",
@@ -160,11 +204,10 @@ const es: Dictionary = {
   "about.body":
     "Ingeniero en Informática con 11 años de experiencia diseñando, construyendo y manteniendo aplicaciones web full stack escalables. Especializado en React.js, TypeScript, Node.js y .NET/C#, con experiencia práctica avanzada en entornos cloud de AWS. Trayectoria comprobada liderando arquitectura front-end, mentorizando desarrolladores y colaborando con equipos remotos internacionales en inglés y español.",
 
+  "about.bubble": "¿Quién eres tú?",
+
   "skills.sticker": "El Stack ✦",
   "skills.heading": "Habilidades",
-  "skills.also": "También:",
-  "skills.list":
-    "Angular, Blazor, C#, SQL Server, MongoDB, MySQL, Azure, GCP, Docker, Hasura, Prisma, Python.",
 
   "experience.sticker": "La Trayectoria ✦",
   "experience.heading": "Trayectoria Profesional",
@@ -186,6 +229,11 @@ const es: Dictionary = {
   "projects.readCase": "Ver Caso",
   "projects.readCaseStudy": "Ver Caso Completo",
   "projects.readCaseAria": "Leer el caso de {title}. Tecnologías: {tags}.",
+  "projects.endKicker": "Continuará ✦",
+  "projects.endHeading": "Fin",
+  "projects.endBody":
+    "Ese es el muro. Cada panel esconde un caso completo — o pregúntame.",
+  "projects.endCta": "Hablemos",
 
   "modal.dialog": "Caso de proyecto",
   "modal.dialogFor": "Caso de {title}",
@@ -200,12 +248,15 @@ const es: Dictionary = {
   "modal.tech": "Tecnología y Alcance",
   "modal.original": "Abrir el caso original ↗",
   "modal.back": "Volver a los proyectos",
+  "modal.loading": "Abriendo el expediente…",
+  "modal.error": "No se pudo cargar el expediente. Inténtalo de nuevo.",
 
   "contact.heading": "Contacto",
   "contact.direct": "// Línea Directa",
   "contact.network": "// Red",
+  "contact.kettle": "la tetera está puesta.",
+  "contact.ps": "p.s. el correo es la vía más rápida.",
   "contact.form.label": "// Enviar un Mensaje",
-  "contact.form.doodle": "bip. di hola.",
   "contact.form.hint": "Leo cada mensaje y respondo en un par de días.",
   "contact.form.name": "Nombre",
   "contact.form.email": "Correo",
@@ -216,17 +267,27 @@ const es: Dictionary = {
   "contact.form.error": "No se pudo enviar. Escríbeme directo por correo.",
   "contact.form.rate":
     "Demasiados mensajes desde este navegador. Intenta más tarde o escríbeme directo.",
+  "contact.form.wait":
+    "Un momento — espera unos segundos antes de enviar otro mensaje.",
   "contact.form.invalidName": "Escribe tu nombre (mínimo 2 caracteres).",
   "contact.form.invalidEmail": "Ese correo no parece válido.",
   "contact.form.invalidMessage":
-    "El mensaje debe tener entre 10 y 2000 caracteres y como máximo un enlace.",
+    "El mensaje debe tener entre 10 y 2000 caracteres de texto plano y como máximo un enlace.",
   "contact.form.subject": "Nuevo mensaje desde tu portafolio",
+  "contact.form.fallbackNote":
+    "El formulario está descansando — el correo sigue funcionando.",
+  "contact.form.fallbackCta": "Escríbeme",
 
   "laugh.heading": "Chiste del Día",
+  "laugh.wordSearch": "Sopa de letras",
+  "laugh.wordSearchHint": "Arrastra sobre una palabra para encontrarla.",
+  "laugh.wordSearchSolved": "¡Encontraste todas!",
 
   "coupon.limited": "Tiempo limitado",
   "coupon.title": "CONSULTA TECH",
   "coupon.session": "SESIÓN DE 30 MIN",
+  "coupon.pet": "Acaricia al perro salchicha",
+  "coupon.petHint": "Acaríciame ✦",
 
   "footer.location": "Valencia, VE",
   "footer.volume": "Vol. 1 · Edición 11 Años",

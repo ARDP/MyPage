@@ -1,0 +1,29 @@
+---
+interface Props {
+  transform?: string
+}
+
+const { transform } = Astro.props
+---
+
+<g transform={transform}>
+  <path
+    class="woods-leaf woods-leaf--sage"
+    d="M 0 0 C 9 2 15 11 13 23 C 5 20 0 11 0 0 Z"
+  />
+  <path
+    class="woods-leaf woods-leaf--sage"
+    d="M 0 0 C 9 2 15 11 13 23 C 5 20 0 11 0 0 Z"
+    transform="translate(-3 14) rotate(-38)"
+  />
+  <path
+    class="woods-leaf woods-leaf--blue"
+    d="M 0 0 C 9 2 15 11 13 23 C 5 20 0 11 0 0 Z"
+    transform="translate(6 22) rotate(46)"
+  />
+  <path
+    class="woods-leaf woods-leaf--sage"
+    d="M 0 0 C 9 2 15 11 13 23 C 5 20 0 11 0 0 Z"
+    transform="translate(-4 32) rotate(-70)"
+  />
+</g>

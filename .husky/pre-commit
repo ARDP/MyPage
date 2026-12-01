@@ -1,1 +1,15 @@
+# Block env files and private keys from being committed by mistake.
+# Runs before lint-staged so the failure message is the only thing shown.
+staged=$(git diff --cached --name-only --diff-filter=ACMR) || true
+blocked=$(printf '%s\n' "$staged" \
+	| grep -E '(^|/)\.env($|\.)|\.(pem|key|p12|pfx)$' \
+	| grep -vE '(^|/)\.env\.example$') || true
+
+if [ -n "$blocked" ]; then
+	echo "husky - refusing to commit env/secret files:" >&2
+	printf '%s\n' "$blocked" | sed 's/^/  /' >&2
+	echo "husky - unstage them with: git restore --staged <file>" >&2
+	exit 1
+fi
+
 npx lint-staged

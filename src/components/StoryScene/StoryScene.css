@@ -1,0 +1,686 @@
+/* ---------------------------------------------------------------------------
+   Storybook chapter backdrops
+   Each major section gets its own watercolor stage, faded at the top and bottom
+   so it dissolves into the printed paper. Foreground content always sits in a
+   higher stacking context, and every card keeps its own opaque stock.
+--------------------------------------------------------------------------- */
+
+@layer components {
+  .scene {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Every chapter runs the full width of the page; only its content takes the
+     shared gutter. */
+  #experience.scene {
+    padding-inline: var(--spread-gutter);
+  }
+
+  .scene > .scene-art {
+    position: absolute;
+    inset: -1.25rem 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: 2px;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        120% 75% at 50% -8%,
+        color-mix(in srgb, var(--wash-top) 55%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        95% 75% at 102% 30%,
+        color-mix(in srgb, var(--wash-side) 42%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        110% 70% at -2% 92%,
+        color-mix(in srgb, var(--wash-low) 38%, transparent),
+        transparent 72%
+      );
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 11%,
+      #000 89%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 11%,
+      #000 89%,
+      transparent 100%
+    );
+  }
+
+  .scene-art .scene-ink {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .scene-art .scene-ink--thin {
+    stroke-width: 1.2;
+  }
+
+  .scene-art .scene-ink--faint {
+    opacity: 0.3;
+  }
+
+  .scene-art .scene-ink--wave {
+    opacity: 0.34;
+  }
+
+  /* --- The room with the key & bottle ----------------------------------- */
+  .scene-art--room {
+    --wash-top: #f7d9a8;
+    --wash-side: #e8b4c4;
+    --wash-low: #d9b98a;
+    background:
+      radial-gradient(
+        120% 80% at 50% -10%,
+        color-mix(in srgb, #f7d9a8 66%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        90% 80% at 100% 30%,
+        color-mix(in srgb, #e8b4c4 48%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        100% 70% at 0% 94%,
+        color-mix(in srgb, #d9b98a 44%, transparent),
+        transparent 74%
+      );
+  }
+
+  .scene-room__light {
+    position: absolute;
+    inset: -12% 8% 18% 42%;
+    background: linear-gradient(
+      118deg,
+      transparent 22%,
+      color-mix(in srgb, #ffe4ae 44%, transparent) 48%,
+      transparent 72%
+    );
+    transform: rotate(-7deg);
+    opacity: 0.7;
+  }
+
+  .scene-room__arches {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .scene-room__floor {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 15%;
+    background: repeating-conic-gradient(
+        from 0deg,
+        color-mix(in srgb, var(--ink) 16%, transparent) 0 25%,
+        transparent 0 50%
+      )
+      0 0 / 34px 34px;
+    -webkit-mask-image: linear-gradient(to top, #000, transparent);
+    mask-image: linear-gradient(to top, #000, transparent);
+    opacity: 0.6;
+  }
+
+  .scene-key {
+    position: absolute;
+    top: 0.3rem;
+    left: 82%;
+    width: clamp(100px, 12vw, 160px);
+    height: auto;
+    transform: rotate(-9deg);
+    opacity: 0.4;
+  }
+
+  .scene-bottle {
+    position: absolute;
+    top: 0.35rem;
+    left: 34%;
+    width: clamp(34px, 4vw, 52px);
+    height: auto;
+    transform: rotate(6deg);
+    opacity: 0.3;
+  }
+
+  /* --- The sea ----------------------------------------------------------- */
+  .scene-art--sea {
+    --wash-top: #a9cfe0;
+    --wash-side: #7fb6c9;
+    --wash-low: #e6d3a8;
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, #a9cfe0 34%, transparent) 0%,
+        color-mix(in srgb, #8fc0d0 24%, transparent) 46%,
+        color-mix(in srgb, #e6d3a8 26%, transparent) 100%
+      ),
+      radial-gradient(
+        90% 65% at 82% 16%,
+        color-mix(in srgb, #ffe3a8 38%, transparent),
+        transparent 70%
+      );
+  }
+
+  .scene-sea__sun {
+    position: absolute;
+    top: 10%;
+    right: 18%;
+    width: clamp(90px, 13vw, 170px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, #fff0c2 55%, transparent),
+      transparent 70%
+    );
+    opacity: 0.6;
+  }
+
+  .scene-sea__waves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .scene-fill--sea-deep {
+    fill: color-mix(in srgb, #6fa8bd 26%, transparent);
+  }
+
+  .scene-fill--sea-mid {
+    fill: color-mix(in srgb, #8fc0d0 24%, transparent);
+  }
+
+  .scene-sea__horizon {
+    position: absolute;
+    right: 0;
+    left: 0;
+    top: 54%;
+    height: 2px;
+    background: color-mix(in srgb, var(--ink) 16%, transparent);
+    opacity: 0.7;
+  }
+
+  .scene-sea__boat {
+    opacity: 0.34;
+  }
+
+  /* --- The woods & Cheshire cat ----------------------------------------- */
+  .project-section.scene {
+    padding: 0.4rem var(--spread-gutter) 1.5rem;
+  }
+
+  .scene-art--night {
+    --wash-top: #c4b7e0;
+    --wash-side: #93aacb;
+    --wash-low: #dcb2cd;
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, #b9aed8 46%, transparent) 0%,
+        color-mix(in srgb, #93aacb 32%, transparent) 48%,
+        color-mix(in srgb, #dcb2cd 38%, transparent) 100%
+      ),
+      radial-gradient(
+        55% 48% at 64% 30%,
+        color-mix(in srgb, #e1c2ff 48%, transparent),
+        transparent 74%
+      );
+  }
+
+  .scene-night__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      46% 38% at 68% 30%,
+      color-mix(in srgb, #f6d9ff 34%, transparent),
+      transparent 74%
+    );
+    opacity: 0.75;
+  }
+
+  .scene-night__trees {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .scene-fill--night-tree {
+    fill: color-mix(in srgb, var(--ink) 16%, transparent);
+  }
+
+  .scene-cat {
+    position: absolute;
+    top: 3.4rem;
+    right: 0.75rem;
+    width: clamp(160px, 20vw, 240px);
+    height: auto;
+    opacity: 0.34;
+  }
+
+  .scene-cat__grin {
+    fill: none;
+    stroke: #d9a52f;
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+
+  .scene-cat__teeth {
+    fill: none;
+    stroke: #d9a52f;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+
+  .scene-cat__eye {
+    fill: none;
+    stroke: #d9a52f;
+    stroke-width: 3;
+  }
+
+  .scene-cat__pupil {
+    fill: #d9a52f;
+  }
+
+  .scene-night__stars {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--ink) 26%, transparent) 1px,
+      transparent 1.2px
+    );
+    background-size: 46px 44px;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent,
+      #000 22%,
+      #000 78%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent,
+      #000 22%,
+      #000 78%,
+      transparent
+    );
+    opacity: 0.34;
+  }
+
+  /* --- The Queen's castle ------------------------------------------------ */
+  .scene-art--castle {
+    --wash-top: #f0c89b;
+    --wash-side: #d98a7a;
+    --wash-low: #c9a0b8;
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, #f0c89b 44%, transparent) 0%,
+        color-mix(in srgb, #d98a7a 30%, transparent) 55%,
+        color-mix(in srgb, #c9a0b8 36%, transparent) 100%
+      ),
+      radial-gradient(
+        70% 55% at 50% 0%,
+        color-mix(in srgb, #ffe0a8 52%, transparent),
+        transparent 72%
+      );
+  }
+
+  .scene-castle__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      55% 45% at 50% 4%,
+      color-mix(in srgb, #ffe6b1 42%, transparent),
+      transparent 74%
+    );
+  }
+
+  .scene-castle__wall {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    opacity: 0.85;
+  }
+
+  .scene-fill--castle {
+    fill: color-mix(in srgb, #c98a6a 22%, transparent);
+  }
+
+  .scene-crown {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    width: clamp(96px, 14vw, 168px);
+    height: auto;
+    transform: translateX(-50%) rotate(-2deg);
+    opacity: 0.5;
+  }
+
+  .scene-heart {
+    position: absolute;
+    top: 1rem;
+    width: clamp(26px, 3.4vw, 42px);
+    height: auto;
+    opacity: 0.34;
+  }
+
+  .scene-heart--a {
+    left: 8%;
+    transform: rotate(-12deg);
+  }
+
+  .scene-heart--b {
+    right: 8%;
+    transform: rotate(10deg);
+  }
+
+  .scene-crown__jewel {
+    fill: color-mix(in srgb, #d98a7a 60%, transparent);
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .scene-rose {
+    position: absolute;
+    width: clamp(58px, 8vw, 96px);
+    height: auto;
+    opacity: 0.3;
+  }
+
+  .scene-rose--a {
+    top: 22%;
+    left: 2.5%;
+    transform: rotate(-12deg);
+  }
+
+  .scene-rose--b {
+    top: 10%;
+    right: 3%;
+    transform: rotate(14deg) scale(0.82);
+  }
+
+  .scene-castle__battlement {
+    position: absolute;
+    top: 3.6rem;
+    right: 0;
+    left: 0;
+    height: 13px;
+    background: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ink) 20%, transparent) 0 26px,
+      transparent 26px 42px
+    );
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+    opacity: 0.4;
+  }
+
+  .scene-castle__floor {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 9%;
+    background: repeating-conic-gradient(
+        from 0deg,
+        color-mix(in srgb, var(--ink) 14%, transparent) 0 25%,
+        transparent 0 50%
+      )
+      0 0 / 30px 30px;
+    -webkit-mask-image: linear-gradient(to top, #000, transparent);
+    mask-image: linear-gradient(to top, #000, transparent);
+    opacity: 0.55;
+  }
+
+  /* The room's props live in the heading band, so the top fade is shorter. */
+  .scene--room > .scene-art {
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 5%,
+      #000 92%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 5%,
+      #000 92%,
+      transparent 100%
+    );
+  }
+
+  .scene--night > .scene-art {
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 5%,
+      #000 93%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 5%,
+      #000 93%,
+      transparent 100%
+    );
+  }
+
+  /* The footer opens with a little breathing room so the crown and skyline
+     can frame the card instead of hiding behind it. */
+  .scene--castle {
+    padding-top: 4.25rem;
+    padding-inline: var(--spread-gutter);
+  }
+
+  .scene--castle > .scene-art {
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 3%,
+      #000 94%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 3%,
+      #000 94%,
+      transparent 100%
+    );
+  }
+
+  @media (max-width: 640px) {
+    .scene > .scene-art {
+      inset: -0.75rem 0;
+    }
+
+    .project-section.scene {
+      padding: 0.35rem var(--spread-gutter) 0.75rem;
+    }
+
+    .scene-key,
+    .scene-bottle {
+      opacity: 0.22;
+    }
+
+    .scene-key {
+      top: 0.2rem;
+      right: 1%;
+      left: auto;
+      width: 96px;
+    }
+
+    .scene-bottle {
+      top: 0.15rem;
+      left: 29%;
+      width: 34px;
+    }
+
+    .scene-cat {
+      top: 2.7rem;
+      right: 0.2rem;
+      width: 150px;
+      opacity: 0.28;
+    }
+
+    .scene--castle {
+      padding-top: 3.25rem;
+    }
+
+    .scene-castle__battlement {
+      top: 2.9rem;
+    }
+  }
+}
+
+/* Night edition: deeper watercolor stock and chalk linework. */
+html.dark .scene-art {
+  --wash-top: #2c3a33;
+  --wash-side: #24333c;
+  --wash-low: #3a2f28;
+}
+
+html.dark .scene-art .scene-ink {
+  stroke: var(--ink);
+}
+
+html.dark .scene-art--room {
+  --wash-top: #3b2c21;
+  --wash-side: #3a2530;
+  --wash-low: #33291f;
+}
+
+html.dark .scene-room__light {
+  background: linear-gradient(
+    118deg,
+    transparent 22%,
+    color-mix(in srgb, #6b5433 34%, transparent) 48%,
+    transparent 72%
+  );
+}
+
+html.dark .scene-art--sea {
+  --wash-top: #23343b;
+  --wash-side: #1f3540;
+  --wash-low: #3a3123;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #24404c 55%, transparent) 0%,
+      color-mix(in srgb, #1d333d 46%, transparent) 46%,
+      color-mix(in srgb, #3a3123 40%, transparent) 100%
+    ),
+    radial-gradient(
+      90% 65% at 82% 16%,
+      color-mix(in srgb, #6b5a33 34%, transparent),
+      transparent 70%
+    );
+}
+
+html.dark .scene-fill--sea-deep {
+  fill: color-mix(in srgb, #2d4f5c 55%, transparent);
+}
+
+html.dark .scene-fill--sea-mid {
+  fill: color-mix(in srgb, #365c69 52%, transparent);
+}
+
+html.dark .scene-art--night {
+  --wash-top: #2c2a3f;
+  --wash-side: #233342;
+  --wash-low: #382636;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #2e2b44 62%, transparent) 0%,
+      color-mix(in srgb, #233342 48%, transparent) 48%,
+      color-mix(in srgb, #382636 52%, transparent) 100%
+    ),
+    radial-gradient(
+      55% 45% at 64% 34%,
+      color-mix(in srgb, #4b3f66 44%, transparent),
+      transparent 72%
+    );
+}
+
+html.dark .scene-fill--night-tree {
+  fill: color-mix(in srgb, #0a0908 62%, transparent);
+}
+
+html.dark .scene-cat {
+  opacity: 0.3;
+}
+
+html.dark .scene-cat__grin,
+html.dark .scene-cat__teeth {
+  stroke: #e8c06a;
+}
+
+html.dark .scene-cat__eye {
+  stroke: #e8c06a;
+}
+
+html.dark .scene-cat__pupil {
+  fill: #e8c06a;
+}
+
+html.dark .scene-art--castle {
+  --wash-top: #3d2c24;
+  --wash-side: #3a2327;
+  --wash-low: #332532;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #4a3325 55%, transparent) 0%,
+      color-mix(in srgb, #3a2327 44%, transparent) 55%,
+      color-mix(in srgb, #332532 52%, transparent) 100%
+    ),
+    radial-gradient(
+      70% 55% at 50% 0%,
+      color-mix(in srgb, #6b4c2a 40%, transparent),
+      transparent 72%
+    );
+}
+
+html.dark .scene-fill--castle {
+  fill: color-mix(in srgb, #5e3a2c 50%, transparent);
+}
+
+html.dark .scene-crown__jewel {
+  fill: color-mix(in srgb, #8a5246 70%, transparent);
+}

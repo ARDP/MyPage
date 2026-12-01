@@ -3,12 +3,20 @@ import "./AboutSection.css"
 import About from "./About.astro"
 import Skills from "./Skills.astro"
 import Experience from "./Experience.astro"
+import StoryScene from "../StoryScene/StoryScene.astro"
+import { useI18n } from "../../i18n"
+
+const { t } = useI18n(Astro)
 ---
 
 <section
-  class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12 border-b-4 border-black pb-10 items-stretch"
+  id="about"
+  class="scene scene--room about-section grid grid-cols-1 md:grid-cols-12 md:gap-x-8 lg:gap-x-12 gap-y-6 mb-12 border-b-4 border-black pb-10 items-stretch"
   data-analytics-section="about"
+  data-nav-section
+  data-nav-label={t("nav.about")}
 >
+  <StoryScene scene="room" />
   <About />
   <Skills />
 </section>

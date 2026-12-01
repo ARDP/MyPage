@@ -1,0 +1,98 @@
+---
+import GardenFlamingo from "./GardenFlamingo.astro"
+import GardenGate from "./GardenGate.astro"
+import GardenRose from "./GardenRose.astro"
+import GardenTopiary from "./GardenTopiary.astro"
+
+// A clipped hedge line that wobbles across the strip. Alternate scallop
+// heights keep it hand-drawn instead of machine-stamped.
+const hedgeScallops = Array.from({ length: 20 }, (_, index) => {
+  const x = index * 60
+  const lift = 90 + (index % 4) * 5
+  return `Q ${x + 30} ${lift} ${x + 60} 116`
+}).join(" ")
+---
+
+<div class="contact-strip__garden" aria-hidden="true">
+  <svg
+    class="contact-garden__hedge"
+    viewBox="0 0 1200 140"
+    preserveAspectRatio="xMidYMax slice"
+    focusable="false"
+  >
+    <path
+      class="garden-fill--deep garden-line"
+      d="M0 140 L0 100 C 60 74 120 82 180 98 C 240 68 310 66 380 88 C 450 60 520 62 590 86 C 660 58 730 62 800 88 C 870 62 940 60 1010 86 C 1080 62 1140 64 1200 92 L1200 140 Z"
+    ></path>
+    <path
+      class="garden-fill--sage garden-line"
+      d={`M0 140 L0 116 ${hedgeScallops} L1200 140 Z`}
+    ></path>
+    <g class="garden-tufts">
+      <path d="M96 140 C 98 128 102 122 108 118 M104 140 C 106 132 110 128 116 126"></path>
+      <path d="M312 140 C 314 128 318 122 324 118 M320 140 C 322 132 326 128 332 126"></path>
+      <path d="M420 140 C 422 130 426 124 432 120 M428 140 C 430 133 434 129 440 127"></path>
+      <path d="M552 140 C 554 128 558 122 564 118 M560 140 C 562 132 566 128 572 126"></path>
+      <path d="M690 140 C 692 130 696 124 702 120 M698 140 C 700 133 704 129 710 127"></path>
+      <path d="M812 140 C 814 128 818 122 824 118 M820 140 C 822 132 826 128 832 126"></path>
+      <path d="M930 140 C 932 130 936 124 942 120 M938 140 C 940 133 944 129 950 127"></path>
+      <path d="M1064 140 C 1066 128 1070 122 1076 118 M1072 140 C 1074 132 1078 128 1084 126"></path>
+    </g>
+    <g transform="translate(150 120) scale(0.54)">
+      <GardenRose tone="red" />
+    </g>
+    <g transform="translate(206 108) scale(0.72)">
+      <GardenRose tone="white" />
+    </g>
+    <g transform="translate(468 104) scale(0.6)">
+      <GardenRose tone="red" />
+    </g>
+    <g transform="translate(736 106) scale(0.7)">
+      <GardenRose tone="white" />
+    </g>
+    <g transform="translate(870 120) scale(0.52)">
+      <GardenRose tone="white" />
+    </g>
+    <g transform="translate(998 104) scale(0.62)">
+      <GardenRose tone="red" />
+    </g>
+  </svg>
+
+  <svg
+    class="contact-garden__topiary contact-garden__topiary--left"
+    viewBox="0 0 300 240"
+    focusable="false"
+  >
+    <GardenTopiary />
+  </svg>
+
+  <svg
+    class="contact-garden__topiary contact-garden__topiary--right"
+    viewBox="0 0 300 240"
+    focusable="false"
+  >
+    <GardenTopiary />
+  </svg>
+
+  <svg class="contact-garden__gate" viewBox="0 0 240 170" focusable="false">
+    <GardenGate />
+  </svg>
+
+  <svg
+    class="contact-garden__flamingo contact-garden__flamingo--left"
+    viewBox="0 0 140 232"
+    focusable="false"
+  >
+    <GardenFlamingo />
+  </svg>
+
+  <svg
+    class="contact-garden__flamingo contact-garden__flamingo--right"
+    viewBox="0 0 140 232"
+    focusable="false"
+  >
+    <GardenFlamingo />
+  </svg>
+
+  <div class="contact-garden__floor"></div>
+</div>

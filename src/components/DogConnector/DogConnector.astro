@@ -1,0 +1,12 @@
+---
+import "./DogConnector.css"
+import bodyTile from "../../assets/dog-body-tile.svg?url"
+
+// The inlined SVG uses single quotes in its XML attributes; encode them so the
+// url('…') wrapper stays valid.
+const tileUrl = bodyTile.replace(/'/g, "%27")
+---
+
+<div class="dog-rail" aria-hidden="true" style={`--dog-body:url('${tileUrl}')`}>
+  <span class="dog-rail__body"></span>
+</div>

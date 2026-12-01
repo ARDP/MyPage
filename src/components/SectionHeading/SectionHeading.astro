@@ -1,13 +1,28 @@
 ---
 import "./SectionHeading.css"
 
+type Tone = "red" | "lime" | "cyan" | "pink" | "yellow" | "purple" | "orange"
+
 interface Props {
   sticker: string
   lead: string
   accent?: string
   highlight?: string
   hint?: string[]
+  tone?: Tone
   class?: string
+}
+
+// Pastel sticker + saturated squiggle. Stickers always carry dark ink so the
+// handwriting stays legible on every color, in both editions.
+const TONES: Record<Tone, { sticker: string; pop: string }> = {
+  red: { sticker: "var(--accent-soft)", pop: "var(--accent)" },
+  lime: { sticker: "#d8ff5c", pop: "#6f9e00" },
+  cyan: { sticker: "#9beeff", pop: "#0087a8" },
+  pink: { sticker: "#ffb3d1", pop: "#d6116b" },
+  yellow: { sticker: "#ffe86b", pop: "#b07e00" },
+  purple: { sticker: "#cdbbff", pop: "#6d3be0" },
+  orange: { sticker: "#ffb27a", pop: "#c24a00" },
 }
 
 const {
@@ -16,11 +31,15 @@ const {
   accent,
   highlight,
   hint = [],
+  tone = "red",
   class: className,
 } = Astro.props
+
+const { sticker: stickerBg, pop } = TONES[tone]
+const toneStyle = `--sticker-bg:${stickerBg};--squiggle-color:${pop};--highlight-color:${stickerBg}`
 ---
 
-<div class:list={["section-heading", className]}>
+<div class:list={["section-heading", className]} style={toneStyle}>
   <div class="section-heading__main">
     <span class="section-heading__sticker" aria-hidden="true">
       {sticker}

@@ -19,36 +19,39 @@ for (const width of WIDTHS) {
   })
 }
 
-test("the AWS skill badge is not clipped", async ({ page }) => {
+test("the AWS skill sign is not clipped", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 })
   await page.goto("/")
 
   const result = await page.evaluate(() => {
-    const badge = [...document.querySelectorAll(".newspaper-badge")].find(
+    const sign = [...document.querySelectorAll(".skill-sign")].find(
       (element) => element.textContent?.trim() === "AWS",
     )
-    const column = document.querySelector(".classifieds-column")
-    const grid = document.querySelector(".skills-grid")
+    const panel = document.querySelector(".skills-panel")
 
-    if (!badge || !column || !grid) return null
+    if (!sign || !panel) return null
 
-    const badgeRect = badge.getBoundingClientRect()
-    const columnRect = column.getBoundingClientRect()
+    const signRect = sign.getBoundingClientRect()
+    const panelRect = panel.getBoundingClientRect()
 
     return {
       found: true,
-      overflow: getComputedStyle(grid).overflow,
-      badgeBottom: badgeRect.bottom,
-      columnBottom: columnRect.bottom,
-      hasWidth: badgeRect.width > 0,
+      signRight: signRect.right,
+      signBottom: signRect.bottom,
+      panelRight: panelRect.right,
+      panelBottom: panelRect.bottom,
+      hasWidth: signRect.width > 0,
     }
   })
 
   expect(result).not.toBeNull()
   expect(result?.hasWidth).toBe(true)
-  expect(result?.overflow).toBe("visible")
   expect(
-    (result?.badgeBottom ?? Infinity) <= (result?.columnBottom ?? 0) + 0.5,
-    "AWS badge extends past the skills column",
+    (result?.signRight ?? Infinity) <= (result?.panelRight ?? 0) + 0.5,
+    "AWS sign extends past the skills panel",
+  ).toBe(true)
+  expect(
+    (result?.signBottom ?? Infinity) <= (result?.panelBottom ?? 0) + 0.5,
+    "AWS sign extends past the skills panel",
   ).toBe(true)
 })

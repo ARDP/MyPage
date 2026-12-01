@@ -1,5 +1,10 @@
 ---
 import { fallbackJokes } from "../../data/jokes"
+import {
+  createWordSearch,
+  wordSearchColors,
+  wordSearchPool,
+} from "../../data/wordSearch"
 import { useI18n } from "../../i18n"
 
 const { lang, t } = useI18n(Astro)
@@ -30,23 +35,346 @@ if (lang === "en") {
     // The joke API is best-effort: keep the local fallback so the build never fails.
   }
 }
+
+// Server-rendered fallback; the client script shuffles in a fresh set of words
+// as soon as the page loads and again after the board is solved.
+const puzzle = createWordSearch(
+  wordSearchPool[lang].slice(0, 4),
+  7,
+  Math.floor(Date.now() / 86_400_000),
+)
 ---
 
 <!-- DAILY LAUGH -->
 <div
-  class="p-4 md:border-r border-black flex flex-col md:items-center items-start md:text-center text-left paper-mid mb-6 md:mb-0"
+  class="laugh-panel p-4 md:border-r border-black flex flex-col items-start text-left mb-6 md:mb-0"
   data-analytics-section="daily_laugh"
 >
-  <div class="relative mb-6 inline-block">
-    <div
-      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[115%] h-[110%] bg-[#FFEE00] -rotate-1 z-0"
-      style="clip-path: polygon(1% 20%, 99% 10%, 98% 80%, 2% 90%);"
-    ></div>
-    <h2 class="text-2xl font-newspaper-title relative z-10 px-1 uppercase tracking-tight text-black">
-      {t("laugh.heading")}
-    </h2>
+  <div class="laugh-panel__head relative z-10">
+    <div class="relative mb-3 inline-block">
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[115%] h-[110%] bg-[var(--accent-soft)] -rotate-1 z-0"
+        style="clip-path: polygon(1% 20%, 99% 10%, 98% 80%, 2% 90%);"
+      ></div>
+      <h2 class="text-2xl font-newspaper-title relative z-10 px-1 uppercase tracking-tight text-[var(--ink-strong)]">
+        {t("laugh.heading")}
+      </h2>
+    </div>
   </div>
-  <div class="font-newspaper-text text-sm italic leading-snug halftone border-l-2 border-black p-2 md:pl-4 pl-2 w-full">
+
+  <div class="laugh-panel__joke font-newspaper-text text-sm italic leading-snug halftone border-l-2 border-black p-2 md:pl-4 pl-2 w-full relative z-10">
     {jokeText}
   </div>
+
+  <div
+    class="word-search"
+    data-word-search
+    data-lang={lang}
+    data-solved-label={t("laugh.wordSearchSolved")}
+  >
+    <div class="word-search__head">
+      <p class="word-search__title">{t("laugh.wordSearch")}</p>
+      <p class="word-search__progress" data-word-search-progress>
+        0 / {puzzle.words.length}
+      </p>
+    </div>
+    <p class="word-search__hint">{t("laugh.wordSearchHint")}</p>
+
+    <div
+      class="word-search__grid"
+      data-word-search-grid
+      style={`--grid-size:${puzzle.size}`}
+      role="group"
+      aria-label={t("laugh.wordSearch")}
+    >
+      {puzzle.grid.flatMap((row, rowIndex) =>
+        row.map((letter, colIndex) => (
+          <button
+            type="button"
+            class="word-search__cell"
+            data-row={rowIndex}
+            data-col={colIndex}
+            tabindex="-1"
+          >
+            {letter}
+          </button>
+        )),
+      )}
+    </div>
+
+    <ul class="word-search__words" data-word-search-words>
+      {puzzle.words.map((word, index) => {
+        const color = wordSearchColors[index % wordSearchColors.length]
+        return (
+          <li data-word={word} data-bg={color.bg} data-ink={color.ink}>
+            {word}
+          </li>
+        )
+      })}
+    </ul>
+
+    <p class="sr-only" aria-live="polite" data-word-search-status></p>
+  </div>
+
+  <svg
+    class="laugh-panel__cup"
+    viewBox="0 0 92 86"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M31 20c-4-5 4-8 0-14"></path>
+    <path d="M43 20c-4-5 4-8 0-14"></path>
+    <path d="M55 20c-4-5 4-8 0-14"></path>
+    <path d="M16 34h44v11c0 13-10 23-22 23S16 58 16 45V34Z"></path>
+    <path d="M60 38h5a9 9 0 0 1 0 18h-5"></path>
+    <path d="M12 76h56"></path>
+  </svg>
 </div>
+
+<script>
+  import {
+    createWordSearch,
+    wordSearchColors,
+    wordSearchPool,
+    type WordSearchPuzzle,
+  } from "../../data/wordSearch"
+
+  type Point = { row: number; col: number }
+  type Lang = keyof typeof wordSearchPool
+
+  const pickWords = (lang: Lang): string[] => {
+    const pool = [...wordSearchPool[lang]]
+
+    for (let index = pool.length - 1; index > 0; index--) {
+      const swap = Math.floor(Math.random() * (index + 1))
+      const current = pool[index]
+      pool[index] = pool[swap]
+      pool[swap] = current
+    }
+
+    return pool.slice(0, 4)
+  }
+
+  for (const puzzle of document.querySelectorAll<HTMLElement>(
+    "[data-word-search]",
+  )) {
+    const grid = puzzle.querySelector<HTMLElement>("[data-word-search-grid]")
+    const wordList = puzzle.querySelector<HTMLElement>(
+      "[data-word-search-words]",
+    )
+    const progress = puzzle.querySelector<HTMLElement>(
+      "[data-word-search-progress]",
+    )
+    const status = puzzle.querySelector<HTMLElement>(
+      "[data-word-search-status]",
+    )
+    if (!grid || !wordList) continue
+
+    const lang: Lang = puzzle.dataset.lang === "es" ? "es" : "en"
+    const solvedLabel = puzzle.dataset.solvedLabel ?? "You found them all!"
+
+    let byPoint = new Map<string, HTMLButtonElement>()
+    let remaining = new Set<string>()
+    let total = 0
+    let found = 0
+    let anchor: Point | null = null
+    let picked: HTMLButtonElement[] = []
+    let dragging = false
+    let lastPoint = ""
+    let restart = 0
+
+    const pointOf = (cell: HTMLButtonElement): Point => ({
+      row: Number(cell.dataset.row),
+      col: Number(cell.dataset.col),
+    })
+    const keyOf = (point: Point) => `${point.row}:${point.col}`
+
+    const lineBetween = (from: Point, to: Point): Point[] => {
+      const dr = to.row - from.row
+      const dc = to.col - from.col
+      if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return []
+
+      const steps = Math.max(Math.abs(dr), Math.abs(dc))
+      const stepRow = Math.sign(dr)
+      const stepCol = Math.sign(dc)
+      return Array.from({ length: steps + 1 }, (_, index) => ({
+        row: from.row + stepRow * index,
+        col: from.col + stepCol * index,
+      }))
+    }
+
+    const clearPick = () => {
+      for (const cell of picked) cell.classList.remove("is-picked")
+      picked = []
+    }
+
+    const pick = (points: Point[]) => {
+      clearPick()
+      picked = points
+        .map((point) => byPoint.get(keyOf(point)))
+        .filter((cell): cell is HTMLButtonElement => Boolean(cell))
+      for (const cell of picked) cell.classList.add("is-picked")
+    }
+
+    const cellUnder = (event: PointerEvent): HTMLButtonElement | null => {
+      const element = document.elementFromPoint(event.clientX, event.clientY)
+      const cell = element?.closest<HTMLButtonElement>(".word-search__cell")
+      return cell && grid.contains(cell) ? cell : null
+    }
+
+    const finish = () => {
+      dragging = false
+      anchor = null
+      clearPick()
+    }
+
+    const render = (board: WordSearchPuzzle) => {
+      finish()
+      grid.style.setProperty("--grid-size", String(board.size))
+      grid.replaceChildren(
+        ...board.grid.flatMap((row, rowIndex) =>
+          row.map((letter, colIndex) => {
+            const cell = document.createElement("button")
+            cell.type = "button"
+            cell.className = "word-search__cell"
+            cell.dataset.row = String(rowIndex)
+            cell.dataset.col = String(colIndex)
+            cell.tabIndex = -1
+            cell.textContent = letter
+            return cell
+          }),
+        ),
+      )
+
+      wordList.replaceChildren(
+        ...board.words.map((word, index) => {
+          const color = wordSearchColors[index % wordSearchColors.length]
+          const item = document.createElement("li")
+          item.dataset.word = word
+          item.dataset.bg = color.bg
+          item.dataset.ink = color.ink
+          item.textContent = word
+          return item
+        }),
+      )
+
+      byPoint = new Map(
+        Array.from(
+          grid.querySelectorAll<HTMLButtonElement>(".word-search__cell"),
+        ).map((cell) => [`${cell.dataset.row}:${cell.dataset.col}`, cell]),
+      )
+      remaining = new Set(board.words)
+      total = board.words.length
+      found = 0
+
+      puzzle.classList.remove("is-solved")
+      if (progress) progress.textContent = `0 / ${total}`
+      if (status) status.textContent = ""
+    }
+
+    const startNewBoard = () => {
+      window.clearTimeout(restart)
+      render(
+        createWordSearch(
+          pickWords(lang),
+          7,
+          Math.floor(Math.random() * 2 ** 31),
+        ),
+      )
+    }
+
+    grid.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return
+      const cell = (event.target as Element | null)?.closest<HTMLButtonElement>(
+        ".word-search__cell",
+      )
+      if (!cell) return
+
+      event.preventDefault()
+      dragging = true
+      anchor = pointOf(cell)
+      lastPoint = keyOf(anchor)
+      picked = [cell]
+      cell.classList.add("is-picked")
+      grid.setPointerCapture(event.pointerId)
+    })
+
+    grid.addEventListener("pointermove", (event) => {
+      if (!dragging || !anchor) return
+      const cell = cellUnder(event)
+      if (!cell) return
+
+      const point = pointOf(cell)
+      const key = keyOf(point)
+      if (key === lastPoint) return
+      lastPoint = key
+
+      const line = lineBetween(anchor, point)
+      if (line.length) pick(line)
+    })
+
+    grid.addEventListener("pointerup", () => {
+      if (!dragging) return
+
+      const word = picked
+        .map(
+          (cell) =>
+            byPoint.get(keyOf(pointOf(cell)))?.textContent?.trim() ?? "",
+        )
+        .join("")
+      const reversed = Array.from(word).reverse().join("")
+      const match = remaining.has(word)
+        ? word
+        : remaining.has(reversed)
+          ? reversed
+          : null
+
+      if (match) {
+        remaining.delete(match)
+        found += 1
+        const entry = wordList.querySelector<HTMLElement>(
+          `[data-word="${match}"]`,
+        )
+        const wordBg = entry?.dataset.bg ?? ""
+        const wordInk = entry?.dataset.ink ?? ""
+
+        for (const cell of picked) {
+          cell.style.setProperty("--word-bg", wordBg)
+          cell.style.setProperty("--word-ink", wordInk)
+          cell.classList.add("is-found")
+          cell.classList.remove("is-picked")
+        }
+
+        if (entry) {
+          entry.style.setProperty("--word-bg", wordBg)
+          entry.style.setProperty("--word-ink", wordInk)
+          entry.classList.add("is-found")
+        }
+
+        if (found === total) {
+          if (progress) progress.textContent = solvedLabel
+          if (status) status.textContent = solvedLabel
+          puzzle.classList.add("is-solved")
+          restart = window.setTimeout(startNewBoard, 2200)
+        } else {
+          if (progress) progress.textContent = `${found} / ${total}`
+          if (status) status.textContent = `${match} — ${found} / ${total}`
+        }
+      } else {
+        clearPick()
+      }
+
+      finish()
+    })
+
+    grid.addEventListener("pointercancel", finish)
+    window.addEventListener("blur", finish)
+
+    startNewBoard()
+  }
+</script>
