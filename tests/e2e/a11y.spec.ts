@@ -65,7 +65,7 @@ const collectContrastFailures = (): ContrastFailure[] => {
   }
 
   const failures: ContrastFailure[] = []
-  const targets = document.querySelectorAll(".newspaper-badge, .project-tag")
+  const targets = document.querySelectorAll(".project-tag")
 
   for (const element of targets) {
     const rect = element.getBoundingClientRect()
@@ -91,11 +91,51 @@ const collectContrastFailures = (): ContrastFailure[] => {
     }
   }
 
+  // The signpost paints its fills with CSS custom properties, so the shape
+  // background is not the computed background-color the loop above reads.
+  const parseCssColor = (value: string): [number, number, number, number] => {
+    const probe = document.createElement("span")
+    probe.style.color = value
+    probe.style.display = "none"
+    document.body.append(probe)
+    const computed = getComputedStyle(probe).color
+    probe.remove()
+    return parse(computed)
+  }
+
+  for (const sign of document.querySelectorAll(".skill-sign")) {
+    const label = sign.querySelector<HTMLElement>(".skill-sign__label")
+    if (!label) continue
+
+    const rect = sign.getBoundingClientRect()
+    if (!rect.width || !rect.height) continue
+
+    const background = parseCssColor(
+      getComputedStyle(sign).getPropertyValue("--sign-bg"),
+    )
+    const foreground = composite(
+      parse(getComputedStyle(label).color),
+      background,
+    )
+    const ratio =
+      (Math.max(luminance(foreground), luminance(background)) + 0.05) /
+      (Math.min(luminance(foreground), luminance(background)) + 0.05)
+
+    if (ratio < 4.5) {
+      failures.push({
+        text: label.textContent?.trim() ?? "",
+        ratio: Math.round(ratio * 100) / 100,
+        color: getComputedStyle(label).color,
+        background: getComputedStyle(sign).getPropertyValue("--sign-bg"),
+      })
+    }
+  }
+
   return failures
 }
 
 for (const theme of ["light", "dark"] as const) {
-  test(`skill badges and project tags meet WCAG AA in ${theme} mode`, async ({
+  test(`skill signs and project tags meet WCAG AA in ${theme} mode`, async ({
     page,
   }) => {
     await page.goto("/")

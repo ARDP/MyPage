@@ -1,19 +1,21 @@
 /**
  * Comic-panel silhouettes for the project wall. Points are percentages, so the
- * SVG stretches to any card size. Kept shallow enough that the text padding
- * never crosses a cut edge.
+ * SVG stretches to any card size. Cuts stay inside the outer padding of the
+ * card so the text never crosses a cut edge.
  */
 export const PANEL_SHAPES = [
-  // top and bottom slope up to the right
-  "0,4 100,0 100,96 0,100",
+  // gentle slope up to the right
+  "0,3 100,0 100,97 0,100",
   // opposite slope
-  "0,0 100,4 100,100 0,96",
+  "0,0 100,3 100,100 0,97",
   // clipped top-right corner
-  "0,0 88,0 100,12 100,100 0,100",
+  "0,0 91,0 100,9 100,100 0,100",
   // clipped bottom-right corner
-  "0,0 100,0 100,88 88,100 0,100",
+  "0,0 100,0 100,91 91,100 0,100",
   // clipped top-left corner
-  "0,12 12,0 100,0 100,100 0,100",
+  "0,9 9,0 100,0 100,100 0,100",
+  // both right corners clipped
+  "0,0 91,0 100,9 100,91 91,100 0,100",
 ] as const
 
 export const panelShape = (index: number): string =>

@@ -149,13 +149,60 @@ export const projectTranslationsEs: Record<string, ProjectTranslation> = {
 
   Tipxy: {
     description:
-      "Front-end de Flavor Finder en React/TypeScript sobre AWS Lambda: búsqueda de productos rápida y serverless.",
+      "Un Flavor Finder de 16 dimensiones que convierte preferencias de sabor en botellas recomendadas, construido en React/TypeScript sobre AWS Lambda.",
     cta: "Ver Proyecto",
+    caseStudy: {
+      industry: "E-commerce",
+      tagline:
+        "Una prueba de sabor guiada para un catálogo de vinos y destilados.",
+      challenge:
+        "Los estantes de Tipxy reúnen cientos de vinos y destilados, pero quien sabe qué sabor busca todavía tiene que traducirlo a una categoría, una marca y una botella. Los filtros genéricos del catálogo no capturan el gusto, y construir una herramienta a medida directamente en el tema de Shopify podía ralentizar la tienda y atar la lógica de productos al maquetador.",
+      solution: [
+        "Construí el front-end del Flavor Finder en React y TypeScript como una app independiente embebida en la tienda de Shopify.",
+        "Diseñé un flujo guiado que empieza por una categoría y luego permite ajustar 16 dimensiones de sabor como dulce, ahumado, especiado, cítrico, floral, frutal, herbal y madera.",
+        "Conecté la interfaz a AWS Lambda para que el emparejamiento de productos se ejecute sin servidor, de forma independiente del tema de la tienda.",
+        "Añadí resultados de productos a medida con orden por precio y estados de agotado para que las recomendaciones sigan siendo útiles a medida que cambia el inventario.",
+        "Mantuve el front-end desacoplado de Shopify para poder iterar y desplegar la experiencia por separado.",
+      ],
+      outcome: [
+        "Un camino rápido y guiado desde la preferencia de sabor hasta la botella adecuada.",
+        "Procesamiento de datos sin servidor que escala con el tráfico sin añadir peso a la tienda.",
+        "Una experiencia de descubrimiento que funciona en todo el catálogo de vinos y destilados.",
+        "Un front-end independiente que el equipo puede evolucionar sin tocar el tema de la tienda.",
+      ],
+      stat: {
+        value: "16",
+        label: "dimensiones de sabor que el cliente puede ajustar",
+      },
+    },
   },
 
   Swell: {
     description:
       "HubSpot, Algolia, ShipStation y Yotpo integrados en un único flujo de comercio.",
     cta: "Ver Proyecto",
+    caseStudy: {
+      industry: "E-commerce",
+      tagline: "Cuatro sistemas, un solo flujo de comercio.",
+      challenge:
+        "Swell ofrece catálogo, suscripciones, checkout y logística en una sola plataforma, pero las herramientas de marketing, búsqueda, envíos y reseñas que hacen competitiva a una tienda viven fuera de ella. Cada integración trae su propio modelo de datos, reglas de sincronización y puntos de fallo, y un solo evento perdido puede significar un envío sin seguimiento, una solicitud de reseña que nunca sale o un producto que los compradores no encuentran.",
+      solution: [
+        "Integré HubSpot para que la actividad de clientes y pedidos alimente el CRM y los flujos de marketing.",
+        "Conecté Algolia a la tienda para una búsqueda y un descubrimiento de productos rápidos y ajustados a la relevancia.",
+        "Conecté ShipStation para convertir pedidos en envíos con etiquetas de transportista, seguimiento y actualizaciones de fulfillment.",
+        "Añadí Yotpo para que las reseñas y el contenido de clientes se sincronicen de vuelta con la tienda.",
+        "Mapeé los datos de catálogo, clientes y pedidos entre cada servicio para que los cambios se mantengan consistentes en todo el stack.",
+      ],
+      outcome: [
+        "Un flujo conectado entre marketing, búsqueda, envíos y reseñas.",
+        "Menos trabajo manual y menos brechas entre la tienda y los sistemas que la sostienen.",
+        "Descubrimiento de productos más rápido gracias a la búsqueda de Algolia.",
+        "Un patrón de integración repetible para sumar futuros servicios a la plataforma.",
+      ],
+      stat: {
+        value: "4",
+        label: "plataformas unificadas en un solo flujo",
+      },
+    },
   },
 }

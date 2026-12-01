@@ -33,11 +33,44 @@ const projects = getProjects(lang)
     ))}
   </div>
 
-  <!-- Desktop cards: an uneven six-column magazine wall. -->
-  <div class="project-grid hidden md:grid md:grid-cols-2 lg:grid-cols-6 gap-6">
+  <!-- Desktop cards: one square comic panel per cell, three to a row. -->
+  <div class="project-grid hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
     {projects.map((project, index) => (
-      <DesktopProjectCard {...project} index={index} wide={index === 0} />
+      <DesktopProjectCard {...project} index={index} />
     ))}
+
+    {projects.length % 3 !== 0 && (
+      <a
+        href="#footer"
+        class="project-end"
+        data-track="contact_click"
+        data-track-channel="projects_end"
+      >
+        <span class="project-end__kicker">{t("projects.endKicker")}</span>
+        <span class="project-end__title font-newspaper-title">
+          {t("projects.endHeading")}
+        </span>
+        <span class="project-end__body">{t("projects.endBody")}</span>
+        <span class="project-cta project-end__cta px-4 py-2 text-[10px]">
+          <span>{t("projects.endCta")}</span>
+          <svg
+            class="project-cta__arrow"
+            viewBox="0 0 24 16"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M2 8h18M14 2l7 6-7 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      </a>
+    )}
   </div>
 
   <!-- Case study modal. Panels are filled from /case-studies/{lang}.json the

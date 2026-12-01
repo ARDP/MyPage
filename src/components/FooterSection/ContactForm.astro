@@ -1,4 +1,5 @@
 ---
+import ContactRobot from "./ContactRobot.astro"
 import { useI18n } from "../../i18n"
 
 const { t } = useI18n(Astro)
@@ -6,12 +7,13 @@ const { t } = useI18n(Astro)
 // Create a free Web3Forms access key for your inbox at https://web3forms.com
 // and expose it as PUBLIC_WEB3FORMS_KEY at build time. The key is public by
 // design, which is why Web3Forms lets you restrict it to this domain.
-// Without a key the strip is not rendered and the email link stays the only
-// route, so a missing env var never ships a broken form.
+// Without a key the strip falls back to a mailto card so the footer still
+// offers a way to say hello instead of rendering nothing.
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
+const email = "alexandreirdp@gmail.com"
 ---
 
-{accessKey && (
+{accessKey ? (
   <section class="contact-strip" aria-labelledby="contact-form-heading">
     <div class="contact-strip__intro">
       <h2 id="contact-form-heading" class="contact-strip__title">
@@ -19,29 +21,7 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
       </h2>
       <p class="contact-strip__hint">{t("contact.form.hint")}</p>
 
-      <div class="contact-strip__pal" aria-hidden="true">
-        <svg
-          class="contact-strip__robot"
-          viewBox="0 0 64 64"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          focusable="false"
-        >
-          <path d="M32 5v7" />
-          <circle cx="32" cy="3.5" r="2" fill="currentColor" stroke="none" />
-          <rect x="10" y="12" width="44" height="33" rx="7" />
-          <rect x="17" y="20" width="12" height="10" rx="3" />
-          <rect x="35" y="20" width="12" height="10" rx="3" />
-          <circle cx="23" cy="25" r="1.7" fill="currentColor" stroke="none" />
-          <circle cx="41" cy="25" r="1.7" fill="currentColor" stroke="none" />
-          <path d="M22 35c3.5 4.5 7.5 4.5 10 0s6.5-4.5 10 0" />
-          <path d="M21 45v6M43 45v6M16 51h32" />
-        </svg>
-        <span class="contact-strip__bubble">{t("contact.form.doodle")}</span>
-      </div>
+      <ContactRobot />
     </div>
 
     <form
@@ -150,6 +130,76 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY
         data-contact-status
       ></p>
     </form>
+  </section>
+) : (
+  <section
+    class="contact-strip contact-strip--fallback"
+    aria-labelledby="contact-form-heading"
+  >
+    <div class="contact-strip__intro">
+      <h2 id="contact-form-heading" class="contact-strip__title">
+        {t("contact.form.label")}
+      </h2>
+      <p class="contact-strip__hint">{t("contact.form.hint")}</p>
+
+      <ContactRobot />
+    </div>
+
+    <div class="contact-fallback">
+      <p class="contact-fallback__note">{t("contact.form.fallbackNote")}</p>
+      <a
+        class="contact-submit contact-fallback__cta"
+        href={`mailto:${email}`}
+        data-track="contact_click"
+        data-track-channel="email"
+      >
+        {t("contact.form.fallbackCta")}
+        <svg
+          class="contact-submit__arrow"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M4 19c3-8 8-11 15-13"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M13 4l7 2-2 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </a>
+      <a class="contact-fallback__mail" href={`mailto:${email}`}>
+        {email}
+      </a>
+
+      <svg
+        class="contact-fallback__doodle"
+        viewBox="0 0 160 112"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect x="7" y="21" width="146" height="84" rx="5"></rect>
+        <path d="M7 26l73 48 73-48"></path>
+        <path d="M7 100l52-38M153 100l-52-38"></path>
+        <rect x="118" y="30" width="22" height="16" rx="2"></rect>
+        <circle cx="38" cy="92" r="12" opacity=".55"></circle>
+      </svg>
+    </div>
   </section>
 )}
 

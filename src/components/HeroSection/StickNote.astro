@@ -2,6 +2,9 @@
 import { getImage } from "astro:assets"
 import dogHero from "../../assets/dog-hero.svg"
 import dogHeroStill from "../../assets/dog1-cutout.png"
+import { useI18n } from "../../i18n"
+
+const { t } = useI18n(Astro)
 
 const still = await getImage({
   src: dogHeroStill,
@@ -12,19 +15,128 @@ const still = await getImage({
 ---
 
 <div class="order-3 w-full md:w-auto flex justify-center">
-  <picture>
-    {/* The animated SVG sways its tail and paddles its paws; the still cutout
-        is served when the reader prefers reduced motion. */}
-    <source srcset={still.src} media="(prefers-reduced-motion: reduce)" />
-    <img
-      src={dogHero.src}
-      alt=""
-      width={dogHero.width}
-      height={dogHero.height}
-      class="hero-dog print-photo w-[160px] sm:w-[200px] lg:w-[280px] xl:w-[360px] h-auto"
-      loading="eager"
-      decoding="async"
-      fetchpriority="high"
-    />
-  </picture>
+  <div class="hero-dog-wrap relative inline-flex" data-dog-wrap>
+    <picture>
+      {/* The animated SVG sways its tail and paddles its paws; the still cutout
+          is served when the reader prefers reduced motion. */}
+      <source srcset={still.src} media="(prefers-reduced-motion: reduce)" />
+      <img
+        src={dogHero.src}
+        alt=""
+        width={dogHero.width}
+        height={dogHero.height}
+        class="hero-dog print-photo w-[160px] sm:w-[200px] lg:w-[280px] xl:w-[360px] h-auto"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
+    {/* Easter egg: a small, invisible hotspot over the dog's rear. */}
+    <button
+      type="button"
+      class="hero-dog-butt"
+      data-dog-butt
+      aria-label={t("hero.dogFart")}
+      title={t("hero.dogFart")}
+    ></button>
+    <span class="hero-dog-puff" aria-hidden="true">
+      {t("hero.dogFartPuff")}
+    </span>
+  </div>
 </div>
+
+<script>
+  const timers = new WeakMap<HTMLElement, number>()
+  let audioContext: AudioContext | null = null
+
+  function getAudioContext() {
+    if (audioContext) return audioContext
+    if (typeof window.AudioContext === "undefined") return null
+
+    try {
+      audioContext = new window.AudioContext()
+    } catch {
+      return null
+    }
+
+    return audioContext
+  }
+
+  /**
+   * A short, high "poot": a breathy sawtooth slips up and down a little while
+   * a band-pass filter keeps it light and toy-like. No audio file to download,
+   * and it only ever runs after a real tap.
+   */
+  function playFart() {
+    const ctx = getAudioContext()
+    if (!ctx) return
+    if (ctx.state === "suspended") void ctx.resume()
+
+    const now = ctx.currentTime
+
+    const master = ctx.createGain()
+    master.gain.setValueAtTime(0.0001, now)
+    master.gain.exponentialRampToValueAtTime(0.1, now + 0.02)
+    master.gain.exponentialRampToValueAtTime(0.07, now + 0.1)
+    master.gain.exponentialRampToValueAtTime(0.09, now + 0.14)
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 0.34)
+    master.connect(ctx.destination)
+
+    const filter = ctx.createBiquadFilter()
+    filter.type = "bandpass"
+    filter.frequency.setValueAtTime(1100, now)
+    filter.frequency.exponentialRampToValueAtTime(750, now + 0.3)
+    filter.Q.value = 2.5
+    filter.connect(master)
+
+    const saw = ctx.createOscillator()
+    saw.type = "sawtooth"
+    saw.frequency.setValueAtTime(320, now)
+    saw.frequency.exponentialRampToValueAtTime(250, now + 0.09)
+    saw.frequency.exponentialRampToValueAtTime(360, now + 0.16)
+    saw.frequency.exponentialRampToValueAtTime(240, now + 0.32)
+    saw.connect(filter)
+
+    const wobble = ctx.createOscillator()
+    wobble.type = "sine"
+    wobble.frequency.setValueAtTime(24, now)
+    wobble.frequency.linearRampToValueAtTime(16, now + 0.3)
+    const wobbleDepth = ctx.createGain()
+    wobbleDepth.gain.setValueAtTime(12, now)
+    wobbleDepth.gain.linearRampToValueAtTime(6, now + 0.3)
+    wobble.connect(wobbleDepth)
+    wobbleDepth.connect(saw.frequency)
+
+    saw.start(now)
+    wobble.start(now)
+    saw.stop(now + 0.36)
+    wobble.stop(now + 0.36)
+  }
+
+  for (const wrap of document.querySelectorAll<HTMLElement>(
+    "[data-dog-wrap]",
+  )) {
+    const butt = wrap.querySelector<HTMLButtonElement>("[data-dog-butt]")
+    if (!butt) continue
+
+    butt.addEventListener("click", () => {
+      const current = timers.get(wrap)
+      if (current) window.clearTimeout(current)
+
+      wrap.classList.remove("is-farting")
+      // Force a reflow so a second poke restarts the puff.
+      void wrap.offsetWidth
+      wrap.classList.add("is-farting")
+
+      timers.set(
+        wrap,
+        window.setTimeout(() => {
+          wrap.classList.remove("is-farting")
+          timers.delete(wrap)
+        }, 900),
+      )
+
+      playFart()
+    })
+  }
+</script>

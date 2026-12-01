@@ -1,0 +1,19 @@
+---
+import "./SpeechBubble.css"
+
+interface Props {
+  /** Where the tail leaves the bubble. Only bottom-right is used today. */
+  tail?: "bottom-right" | "bottom-left" | "top-right" | "top-left"
+  rotate?: number
+  class?: string
+}
+
+const { tail = "bottom-right", rotate = -1.5, class: className } = Astro.props
+---
+
+<div
+  class:list={["speech-bubble", `speech-bubble--${tail}`, className]}
+  style={`--bubble-rotate:${rotate}deg`}
+>
+  <slot />
+</div>

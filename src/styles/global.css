@@ -134,6 +134,7 @@ html.dark {
     box-shadow:
       4px 4px 0 var(--shadow-soft),
       inset 0 0 0 1px var(--rule-faint);
+    position: relative;
   }
 
   /* Paper tones */

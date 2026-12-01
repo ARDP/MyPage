@@ -32,6 +32,8 @@ const en = {
   "hero.scroll": "Keep scrolling",
   "hero.contents": "In this issue",
   "hero.stack": "React · Node · .NET",
+  "hero.dogFart": "Poke the dachshund — it might surprise you",
+  "hero.dogFartPuff": "Pffft!",
 
   "nav.next": "Next",
   "nav.top": "Top",
@@ -57,8 +59,12 @@ const en = {
   "about.body":
     "Information Engineer with 11 years of experience designing, building, and maintaining scalable full-stack web applications. Specialized in React.js, TypeScript, Node.js, and .NET/C# with advanced hands-on experience in AWS cloud environments. Proven track record leading front-end architecture, mentoring developers, and collaborating with international remote teams in English and Spanish.",
 
+  "about.bubble": "Who are you?",
+  "about.caption": "No. 11 — the author, in his natural habitat.",
+
   "skills.sticker": "The Stack ✦",
   "skills.heading": "Skills",
+  "skills.note": "the crossroads",
   "skills.also": "Also:",
   "skills.list":
     "Angular, Blazor, C#, SQL Server, MongoDB, MySQL, Azure, GCP, Docker, Hasura, Prisma, Python.",
@@ -83,6 +89,11 @@ const en = {
   "projects.readCase": "Read Case",
   "projects.readCaseStudy": "Read Case Study",
   "projects.readCaseAria": "Read the {title} case study. Technologies: {tags}.",
+  "projects.endKicker": "To be continued ✦",
+  "projects.endHeading": "The End",
+  "projects.endBody":
+    "That's the wall. Every panel hides a full case file — or just ask me.",
+  "projects.endCta": "Get in touch",
 
   "modal.dialog": "Project case study",
   "modal.dialogFor": "{title} case study",
@@ -103,6 +114,8 @@ const en = {
   "contact.heading": "Contact",
   "contact.direct": "// Direct Line",
   "contact.network": "// Network",
+  "contact.kettle": "the kettle's on.",
+  "contact.ps": "p.s. email is the fastest way in.",
   "contact.form.label": "// Send a Message",
   "contact.form.hint":
     "I read every message and reply within a couple of days.",
@@ -121,6 +134,8 @@ const en = {
   "contact.form.invalidMessage":
     "Message should be 10–2000 characters with at most one link.",
   "contact.form.subject": "New message from your portfolio",
+  "contact.form.fallbackNote": "The form is off duty — email still works.",
+  "contact.form.fallbackCta": "Email me",
 
   "laugh.heading": "Daily Laugh",
 
@@ -163,6 +178,8 @@ const es: Dictionary = {
   "hero.scroll": "Sigue bajando",
   "hero.contents": "En esta edición",
   "hero.stack": "React · Node · .NET",
+  "hero.dogFart": "Toca al perro salchicha — puede sorprenderte",
+  "hero.dogFartPuff": "¡Pfff!",
 
   "nav.next": "Siguiente",
   "nav.top": "Arriba",
@@ -188,8 +205,12 @@ const es: Dictionary = {
   "about.body":
     "Ingeniero en Informática con 11 años de experiencia diseñando, construyendo y manteniendo aplicaciones web full stack escalables. Especializado en React.js, TypeScript, Node.js y .NET/C#, con experiencia práctica avanzada en entornos cloud de AWS. Trayectoria comprobada liderando arquitectura front-end, mentorizando desarrolladores y colaborando con equipos remotos internacionales en inglés y español.",
 
+  "about.bubble": "¿Quién eres tú?",
+  "about.caption": "N.º 11 — el autor, en su hábitat natural.",
+
   "skills.sticker": "El Stack ✦",
   "skills.heading": "Habilidades",
+  "skills.note": "el cruce de caminos",
   "skills.also": "También:",
   "skills.list":
     "Angular, Blazor, C#, SQL Server, MongoDB, MySQL, Azure, GCP, Docker, Hasura, Prisma, Python.",
@@ -214,6 +235,11 @@ const es: Dictionary = {
   "projects.readCase": "Ver Caso",
   "projects.readCaseStudy": "Ver Caso Completo",
   "projects.readCaseAria": "Leer el caso de {title}. Tecnologías: {tags}.",
+  "projects.endKicker": "Continuará ✦",
+  "projects.endHeading": "Fin",
+  "projects.endBody":
+    "Ese es el muro. Cada panel esconde un caso completo — o pregúntame.",
+  "projects.endCta": "Hablemos",
 
   "modal.dialog": "Caso de proyecto",
   "modal.dialogFor": "Caso de {title}",
@@ -234,6 +260,8 @@ const es: Dictionary = {
   "contact.heading": "Contacto",
   "contact.direct": "// Línea Directa",
   "contact.network": "// Red",
+  "contact.kettle": "la tetera está puesta.",
+  "contact.ps": "p.s. el correo es la vía más rápida.",
   "contact.form.label": "// Enviar un Mensaje",
   "contact.form.doodle": "bip. di hola.",
   "contact.form.hint": "Leo cada mensaje y respondo en un par de días.",
@@ -251,6 +279,9 @@ const es: Dictionary = {
   "contact.form.invalidMessage":
     "El mensaje debe tener entre 10 y 2000 caracteres y como máximo un enlace.",
   "contact.form.subject": "Nuevo mensaje desde tu portafolio",
+  "contact.form.fallbackNote":
+    "El formulario está descansando — el correo sigue funcionando.",
+  "contact.form.fallbackCta": "Escríbeme",
 
   "laugh.heading": "Chiste del Día",
 

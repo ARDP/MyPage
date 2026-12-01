@@ -1,0 +1,67 @@
+/* ---------------------------------------------------------------------------
+   Hand-lettered comic bubble. The tail is a rotated square whose two outer
+   borders complete the bubble outline; its background hides the border it
+   sits on.
+--------------------------------------------------------------------------- */
+.speech-bubble {
+  position: relative;
+  display: inline-block;
+  padding: 0.45rem 0.7rem;
+  border: 2px solid var(--ink-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink-strong);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  transform: rotate(var(--bubble-rotate, -1.5deg));
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: inherit;
+}
+
+.speech-bubble--bottom-right::after {
+  right: 18px;
+  bottom: -7px;
+  border-right: 2px solid var(--ink-strong);
+  border-bottom: 2px solid var(--ink-strong);
+  transform: rotate(45deg);
+}
+
+.speech-bubble--bottom-left::after {
+  left: 18px;
+  bottom: -7px;
+  border-left: 2px solid var(--ink-strong);
+  border-bottom: 2px solid var(--ink-strong);
+  transform: rotate(-45deg);
+}
+
+.speech-bubble--top-right::after {
+  right: 18px;
+  top: -7px;
+  border-right: 2px solid var(--ink-strong);
+  border-top: 2px solid var(--ink-strong);
+  transform: rotate(-45deg);
+}
+
+.speech-bubble--top-left::after {
+  left: 18px;
+  top: -7px;
+  border-left: 2px solid var(--ink-strong);
+  border-top: 2px solid var(--ink-strong);
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speech-bubble {
+    transition: none;
+  }
+}

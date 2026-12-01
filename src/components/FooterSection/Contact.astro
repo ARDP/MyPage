@@ -1,16 +1,19 @@
 ---
+import SpeechBubble from "../SpeechBubble/SpeechBubble.astro"
 import { useI18n } from "../../i18n"
 
 const { t } = useI18n(Astro)
 ---
 
 <div
-  class="p-6 md:border-r border-black flex flex-col gap-4 mb-6 md:mb-0 bg-white shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05)]"
+  class="contact-column p-6 md:border-r border-black flex flex-col gap-4 mb-6 md:mb-0 bg-white shadow-[inset_2px_2px_4px_rgba(0,0,0,0.05)]"
   data-analytics-section="contact"
 >
-  <h2 class="text-3xl font-newspaper-title mb-1 text-[var(--contact-accent)] underline decoration-black/20 underline-offset-4">
-    {t("contact.heading")}
-  </h2>
+  <div class="contact-column__head">
+    <h2 class="contact-column__title text-3xl font-newspaper-title mb-1 text-[var(--contact-accent)] underline decoration-black/20 underline-offset-4">
+      {t("contact.heading")}
+    </h2>
+  </div>
 
   <div class="flex flex-col gap-5">
     <div class="flex flex-col gap-1">
@@ -25,6 +28,24 @@ const { t } = useI18n(Astro)
       >
         alexandreirdp@gmail.com
       </a>
+    </div>
+
+    <div class="contact-column__ps">
+      <p class="contact-column__ps-note">{t("contact.ps")}</p>
+      <svg
+        class="contact-column__ps-arrow"
+        viewBox="0 0 40 32"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M4 29c9-2 18-8 24-21"></path>
+        <path d="M22 9l7-2 2 8"></path>
+      </svg>
     </div>
 
     <div class="flex flex-col gap-2 border-t border-black/10 pt-3">
@@ -44,7 +65,7 @@ const { t } = useI18n(Astro)
             class="text-black/50 group-hover:text-[var(--contact-accent)]"
             aria-hidden="true"
           >
-            →
+            ↳
           </span>
           LinkedIn/alexandreidelgadillo
         </a>
@@ -60,11 +81,44 @@ const { t } = useI18n(Astro)
             class="text-black/50 group-hover:text-[var(--contact-accent)]"
             aria-hidden="true"
           >
-            →
+            ↳
           </span>
           GitHub/ARDP
         </a>
       </div>
     </div>
+  </div>
+
+  <div class="contact-kettle">
+    <svg
+      class="contact-kettle__cup"
+      viewBox="0 0 92 86"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        class="contact-kettle__steam contact-kettle__steam--a"
+        d="M31 20c-4-5 4-8 0-14"
+      ></path>
+      <path
+        class="contact-kettle__steam contact-kettle__steam--b"
+        d="M43 20c-4-5 4-8 0-14"
+      ></path>
+      <path
+        class="contact-kettle__steam contact-kettle__steam--c"
+        d="M55 20c-4-5 4-8 0-14"
+      ></path>
+      <path d="M16 34h44v11c0 13-10 23-22 23S16 58 16 45V34Z"></path>
+      <path d="M60 38h5a9 9 0 0 1 0 18h-5"></path>
+      <path d="M12 76h56"></path>
+    </svg>
+    <SpeechBubble tail="bottom-left" rotate={-2} class="contact-kettle__bubble">
+      {t("contact.kettle")}
+    </SpeechBubble>
   </div>
 </div>

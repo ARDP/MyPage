@@ -34,19 +34,41 @@ if (lang === "en") {
 
 <!-- DAILY LAUGH -->
 <div
-  class="p-4 md:border-r border-black flex flex-col md:items-center items-start md:text-center text-left paper-mid mb-6 md:mb-0"
+  class="laugh-panel p-4 md:border-r border-black flex flex-col md:items-center items-start md:text-center text-left paper-mid mb-6 md:mb-0"
   data-analytics-section="daily_laugh"
 >
-  <div class="relative mb-6 inline-block">
-    <div
-      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[115%] h-[110%] bg-[var(--accent-soft)] -rotate-1 z-0"
-      style="clip-path: polygon(1% 20%, 99% 10%, 98% 80%, 2% 90%);"
-    ></div>
-    <h2 class="text-2xl font-newspaper-title relative z-10 px-1 uppercase tracking-tight text-[var(--ink-strong)]">
-      {t("laugh.heading")}
-    </h2>
+  <div class="laugh-panel__head relative z-10">
+    <div class="relative mb-3 inline-block">
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[115%] h-[110%] bg-[var(--accent-soft)] -rotate-1 z-0"
+        style="clip-path: polygon(1% 20%, 99% 10%, 98% 80%, 2% 90%);"
+      ></div>
+      <h2 class="text-2xl font-newspaper-title relative z-10 px-1 uppercase tracking-tight text-[var(--ink-strong)]">
+        {t("laugh.heading")}
+      </h2>
+    </div>
   </div>
-  <div class="font-newspaper-text text-sm italic leading-snug halftone border-l-2 border-black p-2 md:pl-4 pl-2 w-full">
+
+  <div class="laugh-panel__joke font-newspaper-text text-sm italic leading-snug halftone border-l-2 border-black p-2 md:pl-4 pl-2 w-full relative z-10">
     {jokeText}
   </div>
+
+  <svg
+    class="laugh-panel__cup"
+    viewBox="0 0 92 86"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M31 20c-4-5 4-8 0-14"></path>
+    <path d="M43 20c-4-5 4-8 0-14"></path>
+    <path d="M55 20c-4-5 4-8 0-14"></path>
+    <path d="M16 34h44v11c0 13-10 23-22 23S16 58 16 45V34Z"></path>
+    <path d="M60 38h5a9 9 0 0 1 0 18h-5"></path>
+    <path d="M12 76h56"></path>
+  </svg>
 </div>

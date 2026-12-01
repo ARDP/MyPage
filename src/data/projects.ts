@@ -217,18 +217,40 @@ export const projects: Project[] = [
     tags: ["Next.js", "GraphQL", "Recharts"],
   },
   {
+    slug: "tipxy",
     title: "Tipxy",
     description:
-      "React/TypeScript Flavor Finder front end on AWS Lambda, keeping product search fast and serverless.",
+      "A 16-dimension Flavor Finder that turns taste preferences into bottle matches, built in React/TypeScript on AWS Lambda.",
     href: "https://tipxy.com/pages/flavor-finder",
     cta: "View Project",
     accent: "#c2410c",
     bgColor: "#fde6e1",
     span: "md:col-span-3",
     variant: "headline",
-    tags: ["React", "TypeScript", "AWS Lambda"],
+    tags: ["React", "TypeScript", "AWS Lambda", "Shopify"],
+    caseStudy: {
+      industry: "E-commerce",
+      tagline: "A guided taste test for a spirits and wine catalog.",
+      challenge:
+        "Tipxy's shelves hold hundreds of wines and spirits, but a shopper who knows the flavor they want still has to translate that into a category, a brand, and a bottle. Generic catalog filters do not capture taste, and building a bespoke tool directly into the Shopify theme risked slowing the storefront and tying product logic to the page builder.",
+      solution: [
+        "Built the Flavor Finder front end in React and TypeScript as a standalone app embedded in the Shopify storefront.",
+        "Designed a guided flow that starts with a category, then lets shoppers tune 16 flavor dimensions such as sweet, smoke, spice, citrus, floral, fruit, herbal, and wood.",
+        "Connected the interface to AWS Lambda so product matching runs serverless, independently of the storefront theme.",
+        "Added tailored product results with price sorting and out-of-stock states so recommendations stay usable as inventory moves.",
+        "Kept the front end decoupled from Shopify so the experience can be iterated and redeployed on its own.",
+      ],
+      outcome: [
+        "A fast, guided path from a flavor preference to a matching bottle.",
+        "Serverless data handling that scales with traffic without adding weight to the storefront.",
+        "A discovery experience that works across the full wine and spirits catalog.",
+        "A standalone front end the team can evolve without touching the shop theme.",
+      ],
+      stat: { value: "16", label: "flavor dimensions shoppers can tune" },
+    },
   },
   {
+    slug: "swell",
     title: "Swell",
     description:
       "HubSpot, Algolia, ShipStation and Yotpo wired into one commerce workflow.",
@@ -239,5 +261,25 @@ export const projects: Project[] = [
     span: "md:col-span-1",
     variant: "compact",
     tags: ["HubSpot", "Algolia", "ShipStation", "Yotpo"],
+    caseStudy: {
+      industry: "E-commerce",
+      tagline: "Four systems, one commerce workflow.",
+      challenge:
+        "Swell gives merchants catalog, subscriptions, checkout, and fulfillment in one platform, but the marketing, search, shipping, and reviews tools that make a storefront competitive live outside it. Every integration brings its own data model, sync rules, and failure modes, and one missed event can mean a shipment without tracking, a review request that never sends, or a product shoppers cannot find.",
+      solution: [
+        "Integrated HubSpot so customer and order activity feeds CRM and marketing workflows.",
+        "Wired Algolia into the storefront for fast, relevance-tuned product search and discovery.",
+        "Connected ShipStation so orders become shipments with carrier labels, tracking, and fulfillment updates.",
+        "Added Yotpo so reviews and customer content sync back to the storefront.",
+        "Mapped catalog, customer, and order data across each service so changes stay consistent across the stack.",
+      ],
+      outcome: [
+        "One connected workflow across marketing, search, shipping, and reviews.",
+        "Less manual work and fewer gaps between the storefront and the systems behind it.",
+        "Faster product discovery through Algolia-powered search.",
+        "A repeatable integration pattern for adding future services to the platform.",
+      ],
+      stat: { value: "4", label: "platforms unified into one workflow" },
+    },
   },
 ]

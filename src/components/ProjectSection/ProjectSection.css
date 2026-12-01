@@ -53,7 +53,7 @@
 .project-card:hover,
 .project-card:focus-visible {
   z-index: 4;
-  transform: translate(-2px, -5px) scale(1.008);
+  transform: translate(-2px, -3px) scale(1.004);
 }
 
 /* The panel is an SVG silhouette so the tape and doodles can overhang it. */
@@ -157,25 +157,19 @@
 .project-card__index {
   position: absolute;
   right: 14px;
-  bottom: 0;
+  bottom: 2px;
   z-index: 0;
   color: transparent;
   -webkit-text-stroke: 1.5px color-mix(in srgb, var(--rule) 38%, transparent);
-  opacity: 0.6;
+  opacity: 0.55;
   font-family: "Roboto Slab", serif;
-  font-size: 5.4rem;
+  font-size: 4.2rem;
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.06em;
   transform: rotate(-6deg);
   pointer-events: none;
   user-select: none;
-}
-
-.project-card--compact .project-card__index,
-.project-card--tall .project-card__index,
-.project-card--strip .project-card__index {
-  display: none;
 }
 
 /* Doodle sticker */
@@ -227,13 +221,6 @@
 
 .project-doodle--s2 .project-doodle__shape {
   fill: #9beeff;
-}
-
-/* The small cards are already busy; keep the doodles for the big stories. */
-.project-card--compact .project-doodle,
-.project-card--tall .project-doodle,
-.project-card--strip .project-doodle {
-  display: none;
 }
 
 /* Title scribble */
@@ -341,120 +328,170 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Magazine wall (desktop)
-   Uneven spans + a hand-pasted tilt. Cards overlap their neighbours only at
-   the corners, and the sticker/tape overhang carries across the gutter.
+   Comic-page grid (desktop)
+   Every panel owns one square cell, laid out with a clean gutter like a comic
+   page. The hand-cut silhouettes, tape and stickers stay; nothing crosses into
+   a neighbour's panel.
 --------------------------------------------------------------------------- */
-@media (min-width: 1024px) {
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(1) {
-    grid-column: span 4;
+@media (min-width: 768px) {
+  .project-grid:not(.project-grid--mobile) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Squares are sized by aspect-ratio, not by the row's tallest card. */
+    align-items: start;
   }
 
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(2) {
-    grid-column: span 2;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(3) {
-    grid-column: span 3;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(4) {
-    grid-column: span 3;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(5) {
-    grid-column: span 2;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(6) {
-    grid-column: span 4;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(7) {
-    grid-column: span 3;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(8) {
-    grid-column: span 3;
+  .project-grid:not(.project-grid--mobile) > .project-card,
+  .project-grid:not(.project-grid--mobile) > .project-end {
+    aspect-ratio: 1 / 1;
   }
 
   .project-grid:not(.project-grid--mobile) > .project-card {
-    --tilt: -0.5deg;
-    --lift: -6px;
-    --nudge: 0px;
-    z-index: 1;
-    transform: translate(var(--nudge), var(--lift)) rotate(var(--tilt));
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(2) {
-    --tilt: 0.7deg;
-    --lift: 8px;
-    --nudge: 6px;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(3) {
-    --tilt: -0.7deg;
-    --lift: -44px;
-    --nudge: -6px;
-    z-index: 3;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(4) {
-    --tilt: 0.5deg;
-    --lift: 6px;
-    --nudge: 4px;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(5) {
-    --tilt: 0.9deg;
-    --lift: 10px;
-    --nudge: -4px;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(6) {
-    --tilt: -0.4deg;
-    --lift: -8px;
-    --nudge: 0px;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(7) {
-    --tilt: 0.6deg;
-    --lift: -22px;
-    --nudge: 6px;
-    z-index: 3;
-  }
-
-  .project-grid:not(.project-grid--mobile) > .project-card:nth-child(8) {
-    --tilt: -0.7deg;
-    --lift: -6px;
-    --nudge: -6px;
+    transform: none;
   }
 
   .project-grid:not(.project-grid--mobile) > .project-card:hover,
   .project-grid:not(.project-grid--mobile) > .project-card:focus-visible {
     z-index: 6;
-    transform: translate(calc(var(--nudge) - 2px), calc(var(--lift) - 6px))
-      rotate(var(--tilt)) scale(1.008);
+    transform: translate(-2px, -3px) scale(1.004);
   }
 
-  /* Bigger stickers so they cross into the gutter on every side. */
+  /* Stickers live inside the gutter, so they never touch the next panel. */
   .project-grid:not(.project-grid--mobile) .project-doodle {
-    width: 64px;
-    height: 64px;
-    top: -26px;
-    right: -24px;
+    width: 60px;
+    height: 60px;
+    top: -18px;
+    right: -16px;
   }
 
   .project-grid:not(.project-grid--mobile) .project-card::before {
-    top: -14px;
+    top: -12px;
     left: 18px;
-    width: 82px;
-    height: 22px;
+    width: 78px;
+    height: 20px;
   }
+}
+
+@media (min-width: 1024px) {
+  .project-grid:not(.project-grid--mobile) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The closing panel fills the last square, like the end page of a story. */
+.project-end {
+  position: relative;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  overflow: hidden;
+  padding: 1.35rem;
+  color: #fffdf5;
+  background-color: #111111;
+  background-image:
+    linear-gradient(to top, #111 42%, rgba(17, 17, 17, 0) 100%),
+    radial-gradient(rgba(255, 253, 245, 0.22) 1.1px, transparent 1.3px);
+  background-size:
+    100% 100%,
+    8px 8px;
+  border: 3px solid #111111;
+  box-shadow: 6px 6px 0 #111111;
+  text-decoration: none;
+  transition:
+    transform 0.28s cubic-bezier(0.18, 1.35, 0.32, 1),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease;
+}
+
+.project-end::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: -8px;
+  width: 66px;
+  height: 18px;
+  background: #d8ff5c;
+  border: 2px solid #fffdf5;
+  box-shadow: 2px 2px 0 rgba(255, 253, 245, 0.35);
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.project-end:hover,
+.project-end:focus-visible {
+  z-index: 6;
+  border-color: #d8ff5c;
+  transform: translate(-2px, -3px);
+  box-shadow: 9px 9px 0 #111111;
+}
+
+.project-end:focus-visible {
+  outline: 3px solid #d8ff5c;
+  outline-offset: 4px;
+}
+
+.project-end__kicker {
+  position: relative;
+  z-index: 1;
+  font-family: "Roboto Slab", serif;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d8ff5c;
+}
+
+.project-end__title {
+  position: relative;
+  z-index: 1;
+  font-size: 2.4rem;
+  line-height: 0.95;
+  color: #fffdf5;
+}
+
+.project-end__body {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.4rem;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(255, 253, 245, 0.8);
+}
+
+.project-end__cta {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .project-end {
+    display: flex;
+  }
+}
+
+/* The night edition needs a paper edge so the ink panel still reads. */
+html.dark .project-end,
+html.dark .project-end:hover,
+html.dark .project-end:focus-visible {
+  border-color: var(--ink);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
+}
+
+html.dark .project-end:hover,
+html.dark .project-end:focus-visible {
+  border-color: #d8ff5c;
+  box-shadow: 9px 9px 0 var(--shadow-ink);
+}
+
+html.dark .project-end::before {
+  border-color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .project-card,
+  .project-end,
   .project-doodle,
   .project-doodle svg,
   .project-title-scribble,
@@ -464,7 +501,11 @@
   }
 
   .project-card:hover,
-  .project-card:focus-visible {
+  .project-card:focus-visible,
+  .project-grid:not(.project-grid--mobile) > .project-card:hover,
+  .project-grid:not(.project-grid--mobile) > .project-card:focus-visible,
+  .project-end:hover,
+  .project-end:focus-visible {
     transform: none;
   }
 

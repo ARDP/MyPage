@@ -38,6 +38,7 @@ export const TAG_COLORS: Record<string, TagColor> = {
   Yotpo: { bg: "#24265D", fg: "#FFFFFF" },
   "Medusa.js": { bg: "#7B61FF", fg: "#000000" },
   Microservices: { bg: "#334155", fg: "#FFFFFF" },
+  Shopify: { bg: "#95BF47", fg: "#000000" },
 
   // Scope labels reuse the Power Pickleball accent
   "Multi-role UX": { bg: "#008080", fg: "#FFFFFF" },

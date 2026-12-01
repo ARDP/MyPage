@@ -1,0 +1,72 @@
+/* ---------------------------------------------------------------------------
+   The dog's route between sections. Decorative only: screen readers skip the
+   whole trail, and the dotted line fades out before it reaches the page edge.
+--------------------------------------------------------------------------- */
+.paw-trail {
+  position: relative;
+  height: 46px;
+  margin-block: -0.5rem 0.25rem;
+  color: var(--ink-muted);
+  opacity: 0.6;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+}
+
+.paw-trail--flip {
+  transform: scaleX(-1);
+}
+
+.paw-trail__path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.paw-trail__paw {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%) rotate(var(--rotate)) scale(var(--scale));
+  transform-origin: center;
+}
+
+.paw-trail__paw svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 640px) {
+  .paw-trail {
+    height: 38px;
+    opacity: 0.5;
+  }
+
+  .paw-trail__paw {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* The long dog takes over as the connector on wide screens. */
+@media (min-width: 1200px) {
+  .paw-trail {
+    display: none;
+  }
+}
