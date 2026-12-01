@@ -1,0 +1,227 @@
+/* ---------------------------------------------------------------------------
+   The night edition's proscenium.
+   A fixed velvet ground, a damask flock, thorn vines at the margins and a
+   pocket watch that never quite tells the right time. Everything here is
+   decorative and pointer-transparent; the daylight edition hides it whole.
+--------------------------------------------------------------------------- */
+
+.madness-frame {
+  display: none;
+}
+
+html.dark .madness-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The paper's own dot texture is replaced by a deeper velvet grain. */
+html.dark .page-texture {
+  background-image:
+    radial-gradient(var(--texture-dot) 0.7px, transparent 0.9px),
+    radial-gradient(
+      120% 80% at 50% -10%,
+      color-mix(in srgb, #123236 34%, transparent),
+      transparent 68%
+    );
+  background-size:
+    17px 17px,
+    100% 100%;
+  opacity: 0.9;
+}
+
+.madness-frame__damask,
+.madness-frame__vignette {
+  position: absolute;
+  inset: 0;
+}
+
+/* A faint flock wallpaper, the sort peeling from the walls of the Hatter's
+   house. Kept at the edges so long-form copy never sits on a busy ground. */
+.madness-frame__damask {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='160' viewBox='0 0 140 160'%3E%3Cg fill='none' stroke='%23c8a663' stroke-width='1' stroke-opacity='.55'%3E%3Cpath d='M70 8c20 16 20 40 0 56-20-16-20-40 0-56z'/%3E%3Cpath d='M70 64c-28 12-42 32-40 56 14-8 26-22 40-38 14 16 26 30 40 38 2-24-12-44-40-56z'/%3E%3Cpath d='M70 20c8 8 8 18 0 26-8-8-8-18 0-26z'/%3E%3Cpath d='M0 152h140M70 120v24'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 160px;
+  opacity: 0.09;
+  -webkit-mask-image: radial-gradient(
+    120% 90% at 50% 30%,
+    transparent 24%,
+    #000 72%
+  );
+  mask-image: radial-gradient(120% 90% at 50% 30%, transparent 24%, #000 72%);
+}
+
+.madness-frame__vignette {
+  background:
+    radial-gradient(
+      120% 90% at 50% 8%,
+      transparent 34%,
+      color-mix(in srgb, #020405 62%, transparent) 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #020405 30%, transparent),
+      transparent 16%,
+      transparent 84%,
+      color-mix(in srgb, #020405 38%, transparent)
+    );
+}
+
+/* --- Thorns -------------------------------------------------------------- */
+.madness-frame__thorn {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  width: clamp(58px, 8vw, 132px);
+  height: 104%;
+  opacity: 0.32;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+}
+
+.madness-frame__thorn--left {
+  left: 0;
+}
+
+.madness-frame__thorn--right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.madness-frame__thorn .thorn-stem,
+.madness-frame__thorn .thorn-branch {
+  fill: none;
+  stroke: var(--brass-deep);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.madness-frame__thorn .thorn-branch {
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.madness-frame__thorn .thorn-spikes path {
+  fill: color-mix(in srgb, var(--brass-deep) 80%, #000);
+  opacity: 0.85;
+}
+
+.madness-frame__thorn .thorn-leaves path {
+  fill: color-mix(in srgb, #1d3230 78%, transparent);
+  stroke: var(--brass-deep);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* --- The hanging watch ---------------------------------------------------- */
+.madness-frame__watch {
+  position: absolute;
+  top: 3.4rem;
+  right: max(1.2rem, 2.5vw);
+  width: clamp(74px, 7vw, 118px);
+  height: auto;
+  opacity: 0.5;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+  transform-origin: 50% 0;
+  animation: amr-watch-sway 11s ease-in-out infinite;
+}
+
+.madness-frame__watch .watch-chain {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.madness-frame__watch .watch-chain--thin {
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.madness-frame__watch .watch-case {
+  fill: #0a1012;
+  stroke: var(--brass);
+  stroke-width: 2.4;
+}
+
+.madness-frame__watch .watch-bezel {
+  fill: none;
+  stroke: var(--brass-deep);
+  stroke-width: 1.4;
+}
+
+.madness-frame__watch .watch-crown {
+  fill: var(--brass-deep);
+  stroke: #050809;
+  stroke-width: 1;
+}
+
+.madness-frame__watch .watch-ticks path,
+.madness-frame__watch .watch-hand {
+  fill: none;
+  stroke: var(--porcelain);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.82;
+}
+
+.madness-frame__watch .watch-hand--short {
+  stroke: var(--blood-bright);
+}
+
+.madness-frame__watch .watch-pin {
+  fill: var(--porcelain);
+}
+
+.madness-frame__watch .watch-glint {
+  fill: none;
+  stroke: color-mix(in srgb, var(--porcelain) 70%, transparent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+@keyframes amr-watch-sway {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@media (max-width: 1023px) {
+  .madness-frame__watch {
+    top: 1rem;
+    right: 0.75rem;
+    width: 58px;
+    opacity: 0.28;
+  }
+
+  .madness-frame__thorn {
+    opacity: 0.22;
+    width: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .madness-frame__watch {
+    animation: none;
+  }
+}

@@ -90,16 +90,17 @@ const clamp = (value: number, min: number, max: number): number =>
   Math.min(Math.max(value, min), max)
 
 // Parchment, wine, and walnut. These are fixed across signs so the set feels
-// printed by one hand rather than coloured one plank at a time.
+// printed by one hand rather than coloured one plank at a time. After dark the
+// boards are cut from black thornwood and edged in tarnished brass.
 const LIGHT = {
   paper: "#f8eeda",
   ink: "#4a1524",
   edge: "#4a2a1a",
 }
 const DARK = {
-  paper: "#2b2118",
-  ink: "#f7e9cd",
-  edge: "#836341",
+  paper: "#101a1c",
+  ink: "#f1e9d6",
+  edge: "#8a6a35",
 }
 
 export const paintBanner = (brand: string): BannerPaint => {
@@ -112,7 +113,7 @@ export const paintBanner = (brand: string): BannerPaint => {
     },
     dark: {
       ...DARK,
-      tint: fromHsl([hue, clamp(saturation, 0.3, 0.6), 0.34]),
+      tint: fromHsl([hue, clamp(saturation, 0.22, 0.48), 0.27]),
     },
   }
 }

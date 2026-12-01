@@ -1,0 +1,65 @@
+---
+import GardenRose from "./GardenRose.astro"
+---
+
+<g>
+  <!-- A tall, loose tree to frame the garden the way the woods frame the hero. -->
+  <path
+    class="garden-line garden-line--bold"
+    d="M 160 520 C 152 436 168 366 158 300 C 150 244 162 198 154 150"
+  ></path>
+  <path
+    class="garden-line"
+    d="M 158 326 C 196 296 220 260 238 222 M 156 264 C 120 236 102 204 90 172"
+  ></path>
+
+  <circle
+    class="garden-fill--sage garden-line"
+    cx="150"
+    cy="88"
+    r="64"
+  ></circle>
+  <circle
+    class="garden-fill--sage garden-line"
+    cx="88"
+    cy="134"
+    r="46"
+  ></circle>
+  <circle
+    class="garden-fill--sage garden-line"
+    cx="214"
+    cy="128"
+    r="50"
+  ></circle>
+  <circle
+    class="garden-fill--sage garden-line"
+    cx="160"
+    cy="152"
+    r="42"
+  ></circle>
+
+  <path
+    class="garden-shade"
+    d="M 112 96 C 132 74 170 68 194 84 C 174 104 140 110 112 96 Z"
+  ></path>
+  <g class="garden-foliage">
+    <path d="M 100 100 C 114 84 134 78 150 84"></path>
+    <path d="M 124 144 C 140 130 162 128 178 136"></path>
+    <path d="M 178 104 C 192 94 210 94 222 102"></path>
+    <path d="M 78 128 C 90 118 104 114 116 118"></path>
+    <path d="M 150 166 C 160 158 172 158 182 162"></path>
+  </g>
+
+  <g transform="translate(86 116) scale(0.94)">
+    <GardenRose tone="red" />
+  </g>
+  <g transform="translate(202 104) scale(0.9)">
+    <GardenRose tone="white" />
+  </g>
+  <g transform="translate(146 76) scale(0.8)">
+    <GardenRose tone="white" />
+  </g>
+  <g transform="translate(214 148) scale(0.76)">
+    <GardenRose tone="red" />
+  </g>
+</g>

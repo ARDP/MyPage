@@ -59,11 +59,25 @@ const LABEL_EM: Record<string, number> = {
   AWS: 2.531,
 }
 
-// The board is a ribbon: a swallowtail bite at the post end and a point at the
-// far end. Edges bow a little so it reads as cut timber, not a vector chip.
-const SHAPE = {
-  left: "M118 4C74 2.5 40 5.5 17 4L2 20L17 36C40 34.5 74 37.5 118 36L106 20Z",
-  right: "M2 4C46 2.5 80 5.5 103 4L118 20L103 36C80 34.5 46 37.5 2 36L14 20Z",
+// Each board is a ribbon that runs right up to the post: no swallowtail bite,
+// so the timber presses against the pole and the two nails read as holding it
+// there. Four silhouettes keep the set from looking like a printed ladder — a
+// double-bowed plank, one whose belly sags, one with a rounded nose, and one
+// that bows along its top edge. The post end stays slightly concave so each
+// board looks bent around the pole rather than stamped flat against it.
+const SHAPES = {
+  left: [
+    "M120 4C86 2.4 50 5.6 18 4L2 20L18 36C50 34.4 86 37.6 120 36C118 30 118 10 120 4Z",
+    "M120 4C90 3 58 4.4 30 4.2L2 20L18 36C56 38.4 90 37.6 120 35.2C117.6 28.8 117.8 10.4 120 4Z",
+    "M120 4C86 2.4 52 5.6 24 5.4C12 5 2 12 2 20C2 28 12 35 24 34.6C52 34.4 86 37.6 120 36C118 30 118 10 120 4Z",
+    "M120 4C92 1.6 62 2.4 38 4.2L2 20L18 36C54 35.4 92 34.6 120 36C118 30 118 10 120 4Z",
+  ],
+  right: [
+    "M0 4C34 2.4 70 5.6 102 4L118 20L102 36C70 34.4 34 37.6 0 36C2 30 2 10 0 4Z",
+    "M0 4C30 3 62 4.4 90 4.2L118 20L102 36C64 38.4 30 37.6 0 35.2C2.4 28.8 2.2 10.4 0 4Z",
+    "M0 4C34 2.4 68 5.6 96 5.4C108 5 118 12 118 20C118 28 108 35 96 34.6C68 34.4 34 37.6 0 36C2 30 2 10 0 4Z",
+    "M0 4C28 1.6 58 2.4 82 4.2L118 20L102 36C66 35.4 28 34.6 0 36C2 30 2 10 0 4Z",
+  ],
 }
 
 // Small woodcut trinkets printed at the pointed end of a board, in the spirit
@@ -96,6 +110,9 @@ const signs = skills.map((skill, index) => {
   // letters; short ones get a little woodcut at the point.
   const showMotif = skill.length <= 6
   const labelEm = LABEL_EM[skill] ?? skill.length * 0.7
+  // Every other board on a side picks the next silhouette, so both faces of
+  // the post show all four cuts.
+  const shape = SHAPES[side][Math.floor(index / 2) % SHAPES[side].length]
 
   const signVars = [
     `--sign-paper-light:${paint.light.paper}`,
@@ -123,7 +140,7 @@ const signs = skills.map((skill, index) => {
     signVars,
     motif,
     showMotif,
-    shape: SHAPE[side],
+    shape,
   }
 })
 ---

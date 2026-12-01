@@ -15,10 +15,12 @@
   .newspaper-card--career {
     --card-tape: #cdbbff;
     --card-tilt: 0deg;
-    /* The ledger has no fill of its own, so it sits straight on the page.
-       --career-paper is kept only to tint the period chips and the foot. */
+    /* The ledger has no fill or frame of its own, so it sits straight on the
+       page. --career-paper is kept only to tint the period chips and the foot. */
     --career-paper: #f3e5c8;
+    border: 0;
     background: transparent;
+    box-shadow: none;
   }
 
   .newspaper-card::before {
@@ -144,7 +146,6 @@ html.dark .career-scribble {
 .career-entry {
   --role-accent: #2f9fb6;
   position: relative;
-  border-top: 1px dotted var(--rule-soft);
   padding: 0.95rem 0;
 }
 
@@ -217,8 +218,8 @@ html.dark .career-entry__period {
 /* ---------------------------------------------------------------------------
    Career mascot
    Five entries in a two-column ledger leave the last cell of the grid empty.
-   The desk dachshund stands in that corner, cut out of her paper so she reads
-   as part of the ledger itself rather than a photograph pinned on top.
+   The dachshund dressed as Alice keeps that corner as a cutout that sits
+   directly on the page: in her glass jar by day, knife in paw after dark.
 --------------------------------------------------------------------------- */
 .career-mascot {
   display: flex;
@@ -228,10 +229,10 @@ html.dark .career-entry__period {
 }
 
 .career-mascot__figure {
-  width: clamp(150px, 42vw, 176px);
+  width: clamp(170px, 46vw, 210px);
   margin: 0;
-  /* Tilt her from the base so the jar appears to rest on the ledger rule
-     instead of the whole cutout sliding sideways. */
+  /* Tilt her from the base so the cutout rests on the ledger rule instead of
+     the whole figure sliding sideways. */
   transform-origin: bottom center;
   transform: rotate(2.5deg);
 }
@@ -240,11 +241,25 @@ html.dark .career-entry__period {
   display: block;
   width: 100%;
   height: auto;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.18));
+}
+
+/* One mascot per edition: the jar belongs to daylight, the knife to the night. */
+.career-mascot__photo--night {
+  display: none;
+}
+
+html.dark .career-mascot__photo--day {
+  display: none;
+}
+
+html.dark .career-mascot__photo--night {
+  display: block;
 }
 
 @media (min-width: 640px) {
   .career-mascot__figure {
-    width: 190px;
+    width: 230px;
   }
 }
 
@@ -255,14 +270,13 @@ html.dark .career-entry__period {
   }
 
   .career-mascot__figure {
-    width: 200px;
+    width: 250px;
   }
 }
 
 /* ---------------------------------------------------------------------------
    About: the first chamber on the trail. A faint halftone fills the paper,
-   the dog's paw prints climb the right edge, and the guide asks the question
-   the bio answers.
+   and the guide's bio answers the reader.
 --------------------------------------------------------------------------- */
 .about-section {
   padding-top: clamp(1rem, 2.5vw, 2rem);
@@ -273,34 +287,51 @@ html.dark .career-entry__period {
    white panel. The lock is the "door" the résumé opens. */
 .about-panel {
   --card-tape: #ffe86b;
+  --about-paper: #e7d9fb;
   position: relative;
-  background-color: var(--paper-warm);
+  background-color: var(--about-paper);
   background-image:
     radial-gradient(
-      115% 78% at 26% 0%,
-      color-mix(in srgb, #fff 55%, transparent),
+      120% 85% at 24% 0%,
+      color-mix(in srgb, #fff 60%, transparent),
       transparent 62%
+    ),
+    radial-gradient(
+      100% 100% at 82% 100%,
+      color-mix(in srgb, #8a6bc4 18%, transparent),
+      transparent 72%
     ),
     radial-gradient(var(--texture-dot) 0.8px, transparent 0.9px);
   background-size:
+    auto,
     auto,
     13px 13px;
   box-shadow:
     5px 5px 0 var(--shadow-ink),
-    inset 0 0 0 1px var(--rule-faint);
+    inset 0 0 70px color-mix(in srgb, #6f52a8 13%, transparent);
 }
 
 html.dark .about-panel {
+  --about-paper: #241d33;
   background-image:
     radial-gradient(
-      115% 78% at 26% 0%,
-      color-mix(in srgb, var(--ink) 7%, transparent),
+      120% 85% at 24% 0%,
+      color-mix(in srgb, var(--ink) 8%, transparent),
       transparent 62%
+    ),
+    radial-gradient(
+      100% 100% at 82% 100%,
+      color-mix(in srgb, #000 35%, transparent),
+      transparent 72%
     ),
     radial-gradient(var(--texture-dot) 0.8px, transparent 0.9px);
   background-size:
     auto,
+    auto,
     13px 13px;
+  box-shadow:
+    5px 5px 0 var(--shadow-ink),
+    inset 0 0 70px color-mix(in srgb, #6f52a8 22%, transparent);
 }
 
 /* The bio leaves the center of the spread: it stays a readable column against
@@ -325,44 +356,6 @@ html.dark .about-panel {
     border-left: 1px dashed var(--rule-soft);
     padding-left: clamp(1rem, 2.5vw, 2.5rem);
   }
-}
-
-.about-panel__foot {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  gap: 1rem;
-  margin-top: 1.25rem;
-}
-
-.about-panel__bubble {
-  flex: none;
-  margin-right: 0.35rem;
-}
-
-.about-panel__paw {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.about-panel__paw--big {
-  right: 10px;
-  bottom: -7px;
-  width: 28px;
-  height: 28px;
-  transform: rotate(17deg);
-}
-
-.about-panel__paw--small {
-  right: 42px;
-  bottom: 15px;
-  width: 18px;
-  height: 18px;
-  opacity: 0.6;
-  transform: rotate(-9deg);
 }
 
 /* ---------------------------------------------------------------------------
@@ -533,14 +526,16 @@ html.dark .skill-sign {
 .skill-sign--left {
   grid-column: 1;
   justify-self: end;
-  margin-right: 7px;
+  /* Tuck the board a few pixels under the pole so the timber visibly meets
+     it instead of floating at its edge. */
+  margin-right: 3px;
   transform-origin: 88% 50%;
 }
 
 .skill-sign--right {
   grid-column: 2;
   justify-self: start;
-  margin-left: 7px;
+  margin-left: 3px;
   transform-origin: 12% 50%;
 }
 
@@ -612,7 +607,10 @@ html.dark .skill-sign {
 }
 
 html.dark .skill-sign__label {
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  /* Lift the letters to a crisp white so they stay legible on the dark
+     banners, with a soft ground shadow to separate them from the grain. */
+  color: #fffef8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .skill-sign--left .skill-sign__label {
@@ -670,24 +668,6 @@ html.dark .skill-sign__label {
   .skills-row:hover {
     z-index: 20;
   }
-}
-
-@media (max-width: 480px) {
-  .about-panel__foot {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .about-panel__bubble {
-    align-self: flex-end;
-    margin-top: 0.35rem;
-    margin-right: 0.6rem;
-  }
-}
-
-/* The paw art ships black; lift it on the night edition. */
-html.dark .about-panel__paw {
-  filter: invert(0.82);
 }
 
 @media (prefers-reduced-motion: reduce) {

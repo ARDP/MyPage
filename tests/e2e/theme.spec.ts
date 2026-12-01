@@ -16,7 +16,7 @@ test("night edition toggles, updates theme-color, and persists", async ({
 
   await page.getByRole("button", { name: "Night theme" }).click()
   await expect(html).toHaveClass(/dark/)
-  await expect(themeColor).toHaveAttribute("content", "#0d0c0a")
+  await expect(themeColor).toHaveAttribute("content", "#070b0d")
   expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("dark")
 
   await page.reload()
@@ -24,7 +24,7 @@ test("night edition toggles, updates theme-color, and persists", async ({
 
   await page.getByRole("button", { name: "Day theme" }).click()
   await expect(html).not.toHaveClass(/dark/)
-  await expect(themeColor).toHaveAttribute("content", "#fffdf5")
+  await expect(themeColor).toHaveAttribute("content", "#f7f0e2")
   expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light")
 })
 

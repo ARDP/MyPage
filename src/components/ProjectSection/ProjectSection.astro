@@ -13,7 +13,7 @@ const projects = getProjects(lang)
 
 <section
   id="projects"
-  class="scene scene--night project-section mb-10"
+  class="scene scene--night project-section"
   data-analytics-section="projects"
   data-nav-section
   data-nav-label={t("nav.projects")}
@@ -88,7 +88,7 @@ const projects = getProjects(lang)
           {t("projects.endHeading")}
         </span>
         <span class="project-end__body">{t("projects.endBody")}</span>
-        <span class="project-cta project-end__cta px-4 py-2 text-[0.7rem]">
+        <span class="project-cta project-end__cta">
           <span>{t("projects.endCta")}</span>
           <svg
             class="project-cta__arrow"
@@ -208,7 +208,6 @@ const projects = getProjects(lang)
 
 <script>
   import { trackEvent } from "../../scripts/analytics"
-  import { getTagColor } from "../../data/tagColors"
 
   interface CaseFile {
     slug: string
@@ -360,9 +359,6 @@ const projects = getProjects(lang)
       ...data.tags.map((tag) => {
         const li = document.createElement("li")
         li.className = "project-tag"
-        const color = getTagColor(tag)
-        li.style.setProperty("--tag-bg", color.bg)
-        li.style.setProperty("--tag-fg", color.fg)
         const span = document.createElement("span")
         span.textContent = tag
         li.append(span)

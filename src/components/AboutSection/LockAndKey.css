@@ -62,7 +62,7 @@
   }
 
   .about-lock__key-eye {
-    fill: var(--paper-warm);
+    fill: var(--about-paper, var(--paper-warm));
     stroke: var(--lock-ink);
     stroke-width: 2;
   }

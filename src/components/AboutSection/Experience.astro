@@ -4,7 +4,8 @@ import SectionHeading from "../SectionHeading/SectionHeading.astro"
 import ProjectDoodle from "../ProjectSection/ProjectDoodle.astro"
 import ProjectScribble from "../ProjectSection/ProjectScribble.astro"
 import StoryScene from "../StoryScene/StoryScene.astro"
-import dogAlice from "../../assets/dog-alice-jar.png"
+import dogAliceJar from "../../assets/dog-alice-jar.png"
+import dogAliceKnife from "../../assets/dog-alice-knife.png"
 import { experienceRoles } from "../../data/experience"
 import { getTagColor } from "../../data/tagColors"
 import { useI18n } from "../../i18n"
@@ -12,19 +13,27 @@ import { useI18n } from "../../i18n"
 const { lang, t } = useI18n(Astro)
 const roles = experienceRoles[lang]
 
-// The ledger leaves the last cell of the two-column grid empty; the
-// dachshund in her glass jar keeps that corner from going blank.
-const alice = await getImage({
-  src: dogAlice,
+// The ledger leaves the last cell of the two-column grid empty. The day edition
+// keeps the dachshund in her glass jar; after dark she climbs out with the
+// knife, so each edition gets its own mascot in the same corner.
+const aliceJar = await getImage({
+  src: dogAliceJar,
   width: 480,
   format: "webp",
-  quality: 78,
+  quality: 80,
+})
+
+const aliceKnife = await getImage({
+  src: dogAliceKnife,
+  width: 480,
+  format: "webp",
+  quality: 80,
 })
 ---
 
 <section
   id="experience"
-  class="scene mb-12"
+  class="scene pb-8"
   data-analytics-section="experience"
   data-nav-section
   data-nav-label={t("nav.experience")}
@@ -37,7 +46,7 @@ const alice = await getImage({
     hint={[t("experience.hintA"), t("experience.hintB")]}
     tone="purple"
   />
-  <div class="newspaper-card newspaper-card--career p-6 border-2 border-black">
+  <div class="newspaper-card newspaper-card--career py-6">
     <ProjectDoodle index={1} />
     <ol class="grid grid-cols-1 gap-x-10 lg:grid-cols-2">
       {roles.map((role) => (
@@ -73,11 +82,20 @@ const alice = await getImage({
       <li class="career-mascot" aria-hidden="true">
         <figure class="career-mascot__figure">
           <img
-            src={alice.src}
+            src={aliceJar.src}
             alt=""
-            width={alice.attributes.width}
-            height={alice.attributes.height}
-            class="career-mascot__photo"
+            width={aliceJar.attributes.width}
+            height={aliceJar.attributes.height}
+            class="career-mascot__photo career-mascot__photo--day"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src={aliceKnife.src}
+            alt=""
+            width={aliceKnife.attributes.width}
+            height={aliceKnife.attributes.height}
+            class="career-mascot__photo career-mascot__photo--night"
             loading="lazy"
             decoding="async"
           />

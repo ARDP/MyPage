@@ -1,0 +1,1749 @@
+/* ---------------------------------------------------------------------------
+   ALICE: MADNESS RETURNS — the night edition
+   ---------------------------------------------------------------------------
+   The daylight edition is a printed zine. After dark the same issue is rebound
+   as a gothic Wonderland: abyssal teal, cracked porcelain, tarnished brass,
+   dried blood, thorns and a pocket watch that keeps the wrong time.
+
+   This file is deliberately unlayered so it can win over component styles
+   without !important. It also carries the small refinements that keep the two
+   editions reading as one design system.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* A hairline crackle, used on porcelain panels and the hero cover. */
+  --amr-crackle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'%3E%3Cg fill='none' stroke='%23c8a663' stroke-width='1' stroke-opacity='.5'%3E%3Cpath d='M14 44l58 24 34-18 44 42 34-12 64 40'/%3E%3Cpath d='M72 68l-8 48 30 28-12 54'/%3E%3Cpath d='M106 50l18-28M150 92l48-8 22-36M230 152l36 16 32-8'/%3E%3Cpath d='M190 170l-8 56 26 32M208 226l38 22M172 194l-46 18-28 36'/%3E%3Cpath d='M98 198l-30 42 12 42M70 240l-34 10'/%3E%3Cpath d='M288 64l24 36-12 46'/%3E%3C/g%3E%3C/svg%3E");
+  --amr-crackle-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23c8a663' stroke-width='1' stroke-opacity='.22'%3E%3Cpath d='M18 54l70 28 42-22 54 50 42-14 78 48'/%3E%3Cpath d='M88 82l-10 58 36 34-14 64'/%3E%3Cpath d='M130 60l22-34M184 112l58-10 26-44M282 186l44 20 38-10'/%3E%3Cpath d='M232 208l-10 68 32 40M254 276l46 26M210 238l-56 22-34 44'/%3E%3Cpath d='M120 242l-36 52 14 52M86 294l-42 12'/%3E%3Cpath d='M354 78l30 44-14 56'/%3E%3C/g%3E%3C/svg%3E");
+  /* The flock wallpaper used behind the chapters. */
+  --amr-damask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='160' viewBox='0 0 140 160'%3E%3Cg fill='none' stroke='%23c8a663' stroke-width='1' stroke-opacity='.5'%3E%3Cpath d='M70 8c20 16 20 40 0 56-20-16-20-40 0-56z'/%3E%3Cpath d='M70 64c-28 12-42 32-40 56 14-8 26-22 40-38 14 16 26 30 40 38 2-24-12-44-40-56z'/%3E%3Cpath d='M70 20c8 8 8 18 0 26-8-8-8-18 0-26z'/%3E%3Cpath d='M0 152h140M70 120v24'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+   1. Type
+--------------------------------------------------------------------------- */
+html.dark body {
+  background-color: var(--page-bg);
+  background-image: radial-gradient(
+    120% 70% at 50% 0%,
+    color-mix(in srgb, #0f3033 42%, transparent),
+    transparent 70%
+  );
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark .font-newspaper-title {
+  font-family: var(--font-night-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  text-transform: none;
+  color: var(--ink-strong);
+}
+
+html.dark .font-newspaper-text {
+  line-height: 1.7;
+}
+
+html.dark .about-panel__body,
+html.dark .case-section p,
+html.dark .case-list li {
+  font-family: var(--font-literary);
+  font-weight: 400;
+}
+
+html.dark .about-panel__body {
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+  line-height: 1.52;
+  color: var(--porcelain);
+}
+
+/* A blood-red drop cap opens the author's confession. */
+html.dark .about-panel__body::first-letter {
+  float: left;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--blood-bright);
+  font-family: var(--font-night-display);
+  font-size: 3.1em;
+  line-height: 0.76;
+}
+
+html.dark .accent-text {
+  color: color-mix(in srgb, var(--accent) 52%, var(--porcelain));
+}
+
+html.dark .career-scribble,
+html.dark .project-title-scribble,
+html.dark .hero-scribble {
+  color: var(--blood-bright);
+}
+
+/* ---------------------------------------------------------------------------
+   2. Chrome
+--------------------------------------------------------------------------- */
+html.dark .theme-switch,
+html.dark .lang-switch {
+  background: color-mix(in srgb, var(--surface) 88%, #000);
+  border-color: var(--brass-deep);
+  box-shadow:
+    3px 3px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 22%, transparent);
+}
+
+html.dark .theme-switch__btn,
+html.dark .lang-switch__btn {
+  color: var(--ink-muted);
+}
+
+html.dark .theme-switch__btn:hover,
+html.dark .lang-switch__btn:hover {
+  background: color-mix(in srgb, var(--brass) 12%, transparent);
+  color: var(--porcelain);
+}
+
+html.dark .theme-switch__btn[aria-pressed="true"],
+html.dark .lang-switch__btn[aria-current="page"] {
+  background: var(--porcelain);
+  color: #4a0f16;
+}
+
+html.dark .theme-switch__btn[aria-pressed="true"]:hover,
+html.dark .lang-switch__btn[aria-current="page"]:hover {
+  background: var(--porcelain);
+  color: #4a0f16;
+}
+
+html.dark .next-section {
+  background: linear-gradient(180deg, #9c1c26, #641019);
+  color: var(--porcelain);
+  border: 1px solid var(--brass);
+  box-shadow:
+    5px 5px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--porcelain) 22%, transparent);
+  transform: rotate(-1deg);
+}
+
+html.dark .next-section:hover {
+  background: linear-gradient(180deg, #b32734, #70121c);
+  box-shadow:
+    8px 8px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--porcelain) 30%, transparent);
+}
+
+html.dark .next-section:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 3px;
+}
+
+html.dark .paw-trail {
+  background-color: var(--brass-deep);
+  opacity: 0.34;
+}
+
+html.dark ::selection {
+  background: var(--blood);
+  color: var(--porcelain);
+}
+
+/* ---------------------------------------------------------------------------
+   3. The cover
+--------------------------------------------------------------------------- */
+html.dark .page-hero .hero-banner {
+  background-color: #060a0c;
+  background-image:
+    radial-gradient(
+      68% 54% at 71% 34%,
+      color-mix(in srgb, #d9cfb6 13%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      100% 70% at 12% 16%,
+      color-mix(in srgb, #123236 46%, transparent),
+      transparent 68%
+    ),
+    linear-gradient(180deg, #060a0c 0%, #081012 54%, #0a1114 100%);
+}
+
+/* A hairline proscenium, like the edge of a theatre programme. */
+html.dark .hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 1.15rem;
+  z-index: 2;
+  border: 1px solid color-mix(in srgb, var(--brass) 34%, transparent);
+  box-shadow:
+    inset 0 0 0 4px color-mix(in srgb, #060a0c 60%, transparent),
+    inset 0 0 0 5px color-mix(in srgb, var(--brass) 16%, transparent);
+  pointer-events: none;
+}
+
+html.dark .hero-banner::after {
+  content: "❦";
+  position: absolute;
+  bottom: 1.05rem;
+  left: 50%;
+  z-index: 3;
+  color: color-mix(in srgb, var(--brass) 60%, transparent);
+  font-family: var(--font-night-text);
+  font-size: 1.1rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  html.dark .hero-banner::before {
+    inset: 0.6rem;
+  }
+}
+
+/* --- The woods at night --------------------------------------------------- */
+html.dark .hero-woods {
+  --woods-ink: #cfc4a8;
+  --woods-bark: #2c2419;
+  --woods-sage: #1c3a34;
+  --woods-blue: #24414a;
+  --woods-lilac: #3c2e50;
+  --woods-coral: #6d1f27;
+  --woods-ochre: #8d6f39;
+  --woods-paper: #0a1113;
+  --woods-stem: #6f6046;
+  --woods-spot: #d3c7a8;
+}
+
+html.dark .hero-woods__wash {
+  background:
+    radial-gradient(
+      52% 44% at 71% 30%,
+      color-mix(in srgb, #e9dfc6 16%, transparent),
+      transparent 66%
+    ),
+    radial-gradient(
+      115% 78% at 0% 10%,
+      color-mix(in srgb, #14322f 54%, transparent),
+      transparent 64%
+    ),
+    radial-gradient(
+      105% 75% at 100% 18%,
+      color-mix(in srgb, #1a2c38 52%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      130% 65% at 50% 112%,
+      color-mix(in srgb, #4a151c 34%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 52%,
+      color-mix(in srgb, #060a0c 62%, transparent)
+    );
+}
+
+html.dark .hero-woods__tree {
+  opacity: 0.55;
+  filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.5));
+}
+
+html.dark .hero-woods__ground {
+  opacity: 0.5;
+}
+
+/* The moon is the one warm thing in the woods. */
+.hero-woods__moon,
+.hero-woods__watch,
+.hero-woods__card {
+  display: none;
+}
+
+html.dark .hero-woods__moon {
+  position: absolute;
+  top: 5%;
+  right: 9%;
+  z-index: 0;
+  display: block;
+  width: clamp(150px, 24vw, 340px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-image:
+    radial-gradient(
+      circle at 64% 38%,
+      color-mix(in srgb, #6d6553 26%, transparent) 0 6%,
+      transparent 7%
+    ),
+    radial-gradient(
+      circle at 42% 62%,
+      color-mix(in srgb, #6d6553 20%, transparent) 0 9%,
+      transparent 10%
+    ),
+    radial-gradient(
+      circle at 58% 74%,
+      color-mix(in srgb, #6d6553 16%, transparent) 0 4%,
+      transparent 5%
+    ),
+    radial-gradient(
+      circle at 36% 26%,
+      #fbf4e2 0 24%,
+      #e4d9bd 48%,
+      #b9ad90 72%,
+      #8e8470 88%,
+      transparent 89%
+    );
+  box-shadow:
+    0 0 60px 18px color-mix(in srgb, #efe4c8 13%, transparent),
+    0 0 160px 60px color-mix(in srgb, #efe4c8 7%, transparent);
+  opacity: 0.68;
+  filter: blur(0.2px);
+  pointer-events: none;
+}
+
+html.dark .hero-woods__watch {
+  position: absolute;
+  top: 2%;
+  right: 31%;
+  z-index: 1;
+  display: block;
+  width: clamp(58px, 7.5vw, 104px);
+  height: auto;
+  opacity: 0.62;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.55));
+  animation: amr-watch-sway 13s ease-in-out infinite;
+  transform-origin: 50% 0;
+}
+
+.hero-woods__watch .watch-chain,
+.hero-woods__watch .watch-ticks path,
+.hero-woods__watch .watch-hand {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.hero-woods__watch .watch-chain--thin {
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.hero-woods__watch .watch-case {
+  fill: #080d0f;
+  stroke: var(--brass);
+  stroke-width: 2.6;
+}
+
+.hero-woods__watch .watch-bezel {
+  fill: none;
+  stroke: var(--brass-deep);
+  stroke-width: 1.4;
+}
+
+.hero-woods__watch .watch-crown {
+  fill: var(--brass-deep);
+  stroke: #050809;
+  stroke-width: 1;
+}
+
+.hero-woods__watch .watch-ticks path,
+.hero-woods__watch .watch-hand {
+  stroke: var(--porcelain);
+  opacity: 0.85;
+}
+
+.hero-woods__watch .watch-hand--short {
+  stroke: var(--blood-bright);
+}
+
+.hero-woods__watch .watch-pin {
+  fill: var(--porcelain);
+}
+
+.hero-woods__watch .watch-glint {
+  fill: none;
+  stroke: var(--porcelain);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+/* Three cards drift out of the pack, never quite landing. */
+html.dark .hero-woods__card {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 3.4vw, 44px);
+  aspect-ratio: 5 / 7;
+  border: 1px solid color-mix(in srgb, var(--brass) 68%, transparent);
+  background: color-mix(in srgb, var(--porcelain) 8%, #0a1113);
+  color: color-mix(in srgb, var(--blood-bright) 82%, var(--porcelain));
+  font-family: var(--font-night-display);
+  font-size: clamp(14px, 1.7vw, 22px);
+  line-height: 1;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+html.dark .hero-woods__card--heart {
+  top: 66%;
+  left: 41%;
+  transform: rotate(-14deg);
+  animation: amr-card-drift 9s ease-in-out infinite;
+}
+
+html.dark .hero-woods__card--spade {
+  top: 78%;
+  left: 47%;
+  color: var(--porcelain);
+  transform: rotate(9deg) scale(0.86);
+  animation: amr-card-drift 11s ease-in-out -3s infinite;
+}
+
+html.dark .hero-woods__card--diamond {
+  top: 60%;
+  right: 15%;
+  color: color-mix(in srgb, var(--blood-bright) 80%, var(--porcelain));
+  transform: rotate(16deg) scale(0.92);
+  animation: amr-card-drift 12s ease-in-out -6s infinite;
+}
+
+@media (max-width: 767px) {
+  html.dark .hero-woods__watch {
+    display: none;
+  }
+
+  html.dark .hero-woods__moon {
+    right: 6%;
+    top: 5%;
+    width: 44vw;
+    opacity: 0.55;
+  }
+
+  html.dark .hero-woods__card {
+    display: none;
+  }
+}
+
+/* --- Cover furniture ------------------------------------------------------ */
+html.dark .hero-dateline,
+html.dark .hero-contents__title {
+  color: var(--ink-muted);
+  font-family: var(--font-night-text);
+  letter-spacing: 0.16em;
+}
+
+html.dark .hero-dateline {
+  display: none;
+}
+
+html.dark .hero-contents__list li::before {
+  content: counter(heroContents, upper-roman) ".";
+  color: var(--brass);
+  font-family: var(--font-night-text);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+html.dark .hero-contents__list a {
+  border-bottom: 1px solid var(--rule-faint);
+  color: var(--ink);
+  font-family: var(--font-night-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+html.dark .hero-contents__list a::after {
+  content: "❧";
+  color: var(--brass);
+}
+
+html.dark .hero-contents__list a:hover {
+  color: var(--porcelain);
+  border-color: var(--brass);
+}
+
+/* Cracked porcelain nameplate. */
+html.dark .name-block span {
+  background-image: linear-gradient(
+    180deg,
+    #fdf8ea 0%,
+    #e6dcc4 52%,
+    #bfae8b 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 22px rgba(241, 233, 214, 0.12));
+}
+
+html.dark .role-bar {
+  --role-bar-fill: #e8dfc9;
+  --role-bar-ink: #160f0c;
+  --role-bar-pop: #7c121c;
+  --role-bar-edge: rgba(22, 15, 12, 0.5);
+  --role-bar-dot: rgba(22, 15, 12, 0.13);
+}
+
+html.dark .role-bar::before {
+  box-shadow:
+    inset 0 0 0 1.5px var(--role-bar-edge),
+    inset 0 0 22px rgba(80, 52, 30, 0.16);
+}
+
+html.dark .role-bar__sep {
+  color: var(--blood);
+}
+
+html.dark .role-bar__role,
+html.dark .role-bar__stack {
+  letter-spacing: 0.06em;
+}
+
+/* The notice on the corkboard, sealed in wax. */
+html.dark .hire-cta {
+  background: linear-gradient(180deg, #a3202b, #651018);
+  color: var(--porcelain);
+  border-color: var(--brass);
+  box-shadow:
+    3px 3px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--porcelain) 22%, transparent);
+}
+
+html.dark .hire-cta:hover {
+  background: linear-gradient(180deg, #b32734, #73121c);
+}
+
+html.dark .hire-stamp {
+  background: linear-gradient(180deg, #a3202b, #651018);
+  border-color: var(--brass);
+  color: var(--porcelain);
+  box-shadow:
+    inset 2px 2px 4px rgba(0, 0, 0, 0.4),
+    2px 2px 0 var(--shadow-ink);
+}
+
+html.dark .paw-icon {
+  filter: invert(1) sepia(0.25);
+}
+
+html.dark .hero-dog.print-photo {
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.5));
+}
+
+html.dark .hero-soil {
+  --soil-1: #0a1516;
+  --soil-2: #102023;
+  --soil-3: #192a2b;
+  --soil-4: #2a1a22;
+  --soil-end: color-mix(in srgb, #161a2a 58%, var(--surface));
+  --soil-stone: rgba(200, 166, 99, 0.16);
+  --soil-detail: #c8a663;
+}
+
+/* ---------------------------------------------------------------------------
+   4. Chapter headings
+--------------------------------------------------------------------------- */
+html.dark .section-heading {
+  border-bottom: 1px solid var(--rule-soft);
+  padding-bottom: 1rem;
+}
+
+html.dark .section-heading::after {
+  content: "❦";
+  position: absolute;
+  right: 0;
+  bottom: -0.72rem;
+  padding-left: 0.6rem;
+  background: color-mix(in srgb, var(--page-bg) 72%, transparent);
+  color: var(--blood-bright);
+  font-family: var(--font-night-text);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+html.dark .section-heading__sticker {
+  padding: 3px 15px;
+  background: linear-gradient(180deg, #9c1c26, #641019);
+  color: var(--porcelain);
+  border: 1px solid var(--brass);
+  clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+  font-family: var(--font-night-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  transform: rotate(-3deg);
+}
+
+html.dark .section-heading__title {
+  font-size: clamp(1.9rem, 3.1vw, 2.8rem);
+  line-height: 1.02;
+  color: var(--porcelain);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+html.dark .section-heading__amp {
+  color: var(--blood-bright);
+}
+
+html.dark .section-heading__highlight {
+  background-image: linear-gradient(
+    transparent 68%,
+    color-mix(in srgb, var(--blood) 46%, transparent) 68%,
+    color-mix(in srgb, var(--blood) 46%, transparent) 95%,
+    transparent 95%
+  );
+}
+
+html.dark .section-heading__squiggle {
+  color: var(--brass);
+  opacity: 0.8;
+}
+
+html.dark .section-heading__hint,
+html.dark .contact-column__ps-note,
+html.dark .pet-dog__hint {
+  color: var(--ink-muted);
+  font-family: var(--font-night-text);
+  font-style: italic;
+  letter-spacing: 0.015em;
+}
+
+html.dark .section-heading__arrow {
+  color: var(--brass);
+}
+
+/* ---------------------------------------------------------------------------
+   5. The four scenes
+--------------------------------------------------------------------------- */
+html.dark .scene > .scene-art {
+  background-color: transparent;
+}
+
+html.dark .scene-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--amr-damask);
+  background-size: 140px 160px;
+  opacity: 0.055;
+  pointer-events: none;
+}
+
+html.dark .scene-art .scene-ink {
+  stroke: color-mix(in srgb, var(--ink) 82%, var(--brass));
+}
+
+/* The room with the key: a violet parlour gone to seed. */
+html.dark .scene-art--room {
+  --wash-top: #2a1d3d;
+  --wash-side: #102b2c;
+  --wash-low: #2a1018;
+  background:
+    radial-gradient(
+      120% 80% at 50% -10%,
+      color-mix(in srgb, #2a1d3d 72%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      90% 80% at 100% 30%,
+      color-mix(in srgb, #123236 56%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      100% 70% at 0% 94%,
+      color-mix(in srgb, #3a1019 52%, transparent),
+      transparent 74%
+    );
+}
+
+html.dark .scene-room__light {
+  background: linear-gradient(
+    118deg,
+    transparent 22%,
+    color-mix(in srgb, #d8c9a3 20%, transparent) 48%,
+    transparent 72%
+  );
+}
+
+/* The sea: a drowned navy with a blood horizon. */
+html.dark .scene-art--sea {
+  --wash-top: #102a30;
+  --wash-side: #0d1f28;
+  --wash-low: #2b1216;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #0f2c33 78%, transparent) 0%,
+      color-mix(in srgb, #0b2029 64%, transparent) 46%,
+      color-mix(in srgb, #2a1116 50%, transparent) 100%
+    ),
+    radial-gradient(
+      90% 65% at 82% 16%,
+      color-mix(in srgb, #d8c9a3 24%, transparent),
+      transparent 70%
+    );
+}
+
+html.dark .scene-fill--sea-deep {
+  fill: color-mix(in srgb, #12343c 70%, transparent);
+}
+
+html.dark .scene-fill--sea-mid {
+  fill: color-mix(in srgb, #17434b 56%, transparent);
+}
+
+html.dark .scene-sea__sun {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, #e9d9b4 42%, transparent),
+    transparent 70%
+  );
+  opacity: 0.48;
+}
+
+/* The woods: black trunks, a gold grin. */
+html.dark .scene-art--night {
+  --wash-top: #191426;
+  --wash-side: #0d2328;
+  --wash-low: #2a1018;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #191426 82%, transparent) 0%,
+      color-mix(in srgb, #0d2328 62%, transparent) 48%,
+      color-mix(in srgb, #2a1018 56%, transparent) 100%
+    ),
+    radial-gradient(
+      55% 48% at 64% 30%,
+      color-mix(in srgb, #d8c9a3 16%, transparent),
+      transparent 74%
+    );
+}
+
+html.dark .scene-fill--night-tree {
+  fill: color-mix(in srgb, #020506 76%, transparent);
+}
+
+html.dark .scene-cat {
+  opacity: 0.42;
+  filter: drop-shadow(0 0 18px rgba(232, 192, 106, 0.22));
+}
+
+html.dark .scene-cat__grin,
+html.dark .scene-cat__teeth,
+html.dark .scene-cat__eye {
+  stroke: #e8c06a;
+}
+
+html.dark .scene-cat__pupil {
+  fill: #e8c06a;
+}
+
+/* The Queen's court: crimson velvet and tarnished brass. */
+html.dark .scene-art--castle {
+  --wash-top: #3a1119;
+  --wash-side: #14272b;
+  --wash-low: #241328;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #3a1119 70%, transparent) 0%,
+      color-mix(in srgb, #14272b 52%, transparent) 55%,
+      color-mix(in srgb, #241328 58%, transparent) 100%
+    ),
+    radial-gradient(
+      70% 55% at 50% 0%,
+      color-mix(in srgb, #d8c9a3 18%, transparent),
+      transparent 72%
+    );
+}
+
+html.dark .scene-fill--castle {
+  fill: color-mix(in srgb, #3d161d 66%, transparent);
+}
+
+html.dark .scene-crown__jewel {
+  fill: var(--blood-bright);
+}
+
+html.dark .scene-rose .scene-ink {
+  stroke: color-mix(in srgb, var(--blood-bright) 76%, var(--porcelain));
+}
+
+html.dark .scene-heart .scene-ink {
+  stroke: color-mix(in srgb, var(--blood-bright) 70%, var(--porcelain));
+}
+
+/* ---------------------------------------------------------------------------
+   6. The chapter bridges
+--------------------------------------------------------------------------- */
+html.dark .scene-bridge {
+  --bridge-card: #f1e7d1;
+  --bridge-card-ink: #14100b;
+  --bridge-line-light: #f1e9d6;
+  --bridge-ink: #cfc4a8;
+  --bridge-blue: #1f4a52;
+  --bridge-blue-deep: #123236;
+  --bridge-rose: #8f1b26;
+  --bridge-sage: #1d3a34;
+  --bridge-gold: #b29155;
+  --bridge-night: #161122;
+  --bridge-night-hill: #1b2030;
+  --bridge-dot: rgba(200, 166, 99, 0.16);
+}
+
+html.dark .scene-bridge--fall {
+  --bridge-edge-top: color-mix(in srgb, #0a1114 92%, transparent);
+  --bridge-edge-bottom: color-mix(in srgb, #2a1d3d 92%, transparent);
+}
+
+html.dark .scene-bridge--fall .scene-bridge__wash {
+  background:
+    radial-gradient(
+      78% 120% at 6% 0%,
+      color-mix(in srgb, #1c3a34 55%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 120% at 94% 100%,
+      color-mix(in srgb, #2a1d3d 58%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      #0a1114 0%,
+      #0d1a1c 24%,
+      #132326 48%,
+      #1b2030 76%,
+      #2a1d3d 100%
+    );
+}
+
+html.dark .scene-bridge--dusk {
+  --bridge-edge-top: color-mix(in srgb, #2a1d3d 92%, transparent);
+  --bridge-edge-bottom: color-mix(in srgb, #191426 92%, transparent);
+}
+
+html.dark .scene-bridge--dusk .scene-bridge__wash {
+  background:
+    radial-gradient(
+      78% 120% at 8% 0%,
+      color-mix(in srgb, #2a1d3d 62%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 120% at 92% 100%,
+      color-mix(in srgb, #0d2328 62%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      #2a1d3d 0%,
+      #221a30 24%,
+      #17202c 52%,
+      #121b24 76%,
+      #191426 100%
+    );
+}
+
+html.dark .scene-bridge--garden {
+  --bridge-edge-top: color-mix(in srgb, #191426 92%, transparent);
+  --bridge-edge-bottom: color-mix(in srgb, #3a1119 92%, transparent);
+}
+
+html.dark .scene-bridge--garden .scene-bridge__wash {
+  background:
+    radial-gradient(
+      78% 120% at 8% 0%,
+      color-mix(in srgb, #161122 62%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 120% at 94% 100%,
+      color-mix(in srgb, #3a1119 62%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      #191426 0%,
+      #1b1724 24%,
+      #241724 52%,
+      #2b131a 78%,
+      #3a1119 100%
+    );
+}
+
+html.dark .bridge-fill--blue-soft {
+  fill: color-mix(in srgb, var(--bridge-blue) 44%, transparent);
+}
+
+html.dark .bridge-fill--blue {
+  fill: color-mix(in srgb, var(--bridge-blue) 68%, transparent);
+}
+
+html.dark .bridge-fill--blue-deep {
+  fill: color-mix(in srgb, var(--bridge-blue-deep) 78%, transparent);
+}
+
+html.dark .bridge-fill--sea {
+  fill: color-mix(in srgb, var(--bridge-blue) 48%, transparent);
+}
+
+html.dark .bridge-fill--hedge {
+  fill: color-mix(in srgb, var(--bridge-sage) 58%, #05090a);
+}
+
+html.dark .bridge-checker-base {
+  fill: #d8cdb4;
+}
+
+html.dark .bridge-checker-tile {
+  fill: color-mix(in srgb, #14100b 68%, transparent);
+}
+
+html.dark .scene-bridge__grain {
+  mix-blend-mode: screen;
+}
+
+/* ---------------------------------------------------------------------------
+   7. About, the signpost and the ledger
+--------------------------------------------------------------------------- */
+html.dark .newspaper-card:not(.newspaper-card--career) {
+  background: var(--surface);
+  border-color: var(--rule-soft);
+  box-shadow:
+    6px 6px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 38%, transparent),
+    inset 0 0 0 6px #0a1012,
+    inset 0 0 0 7px color-mix(in srgb, var(--brass) 16%, transparent),
+    inset 0 0 70px color-mix(in srgb, #041011 70%, transparent);
+}
+
+html.dark .newspaper-card::before {
+  background: linear-gradient(180deg, #9c1c26, #641019);
+  border-color: var(--brass);
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+
+html.dark .newspaper-card::after {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--brass) 70%, transparent) 1.1px,
+    transparent 1.3px
+  );
+  opacity: 0.12;
+}
+
+html.dark .about-panel {
+  --about-paper: #0b171a;
+  background-color: var(--about-paper);
+  background-image:
+    var(--amr-crackle),
+    radial-gradient(
+      120% 85% at 24% 0%,
+      color-mix(in srgb, var(--porcelain) 7%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      100% 100% at 82% 100%,
+      color-mix(in srgb, var(--blood) 18%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(var(--texture-dot) 0.8px, transparent 0.9px);
+  background-size:
+    340px 340px,
+    auto,
+    auto,
+    13px 13px;
+  box-shadow:
+    6px 6px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 55%, transparent),
+    inset 0 0 0 7px #081113,
+    inset 0 0 0 8px color-mix(in srgb, var(--brass) 22%, transparent),
+    inset 0 0 90px color-mix(in srgb, #051012 76%, transparent);
+}
+
+html.dark .about-panel__body {
+  max-width: 52ch;
+}
+
+html.dark .about-lock {
+  --lock-brass: #c8a663;
+  --lock-hi: #f1dfae;
+  --lock-shadow: #6f5325;
+  --lock-ink: #0b0705;
+  filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 18px rgba(200, 166, 99, 0.16));
+}
+
+/* The signpost is now cut from black thornwood. */
+html.dark .skills-signpost {
+  --bark: #1a2422;
+  --bark-light: #2a3733;
+  --bark-dark: #0a1110;
+  --bark-knot: #020404;
+}
+
+html.dark .skills-signpost__post {
+  border-color: var(--brass-deep);
+  box-shadow:
+    inset 1px 0 0 rgba(200, 166, 99, 0.28),
+    4px 4px 0 #010304,
+    0 0 22px rgba(200, 166, 99, 0.1);
+}
+
+html.dark .skills-signpost__post::before {
+  border-color: var(--brass-deep);
+}
+
+html.dark .skill-sign {
+  filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.75))
+    drop-shadow(0 0 10px rgba(200, 166, 99, 0.12));
+}
+
+html.dark .skill-sign:hover {
+  filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, 0.8))
+    drop-shadow(0 0 16px rgba(200, 166, 99, 0.22));
+}
+
+html.dark .skill-sign__edge {
+  stroke: color-mix(in srgb, var(--brass) 70%, transparent);
+  stroke-width: 1.6;
+}
+
+html.dark .skill-sign__label {
+  font-family: var(--font-night-display);
+  font-weight: 400;
+  color: var(--porcelain);
+  font-size: clamp(
+    10px,
+    calc((100cqi - var(--label-gutter, 28px)) / var(--label-em, 4) * 1.12),
+    20px
+  );
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+html.dark .skill-sign__nail {
+  background:
+    radial-gradient(
+      circle at 34% 28%,
+      #fdf6e4 0 14%,
+      rgba(255, 255, 255, 0.35) 20% 30%,
+      transparent 34%
+    ),
+    radial-gradient(circle at 50% 55%, #d8b97a 0 38%, #8a6a35 55%, #3b2a12 100%);
+}
+
+/* Career ledger --------------------------------------------------------- */
+html.dark .newspaper-card--career {
+  padding-inline: clamp(1rem, 2.4vw, 2rem);
+  background-color: #0a1113;
+  background-image:
+    var(--amr-crackle-soft),
+    radial-gradient(
+      120% 80% at 18% 0%,
+      color-mix(in srgb, var(--brass) 8%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(180deg, #0b1416 0%, #081012 100%);
+  background-size:
+    420px 420px,
+    auto,
+    auto;
+  border: 1px solid color-mix(in srgb, var(--brass) 30%, transparent);
+  box-shadow:
+    6px 6px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 14%, transparent),
+    inset 0 0 80px color-mix(in srgb, #03090a 70%, transparent);
+}
+
+html.dark .career-entry:nth-child(6n + 1) {
+  --role-accent: #b32734;
+}
+
+html.dark .career-entry:nth-child(6n + 2) {
+  --role-accent: #2d6f6a;
+}
+
+html.dark .career-entry:nth-child(6n + 3) {
+  --role-accent: #b29155;
+}
+
+html.dark .career-entry:nth-child(6n + 4) {
+  --role-accent: #6f4f92;
+}
+
+html.dark .career-entry:nth-child(6n + 5) {
+  --role-accent: #9b5a3c;
+}
+
+html.dark .career-entry:nth-child(6n + 6) {
+  --role-accent: #3f7a58;
+}
+
+html.dark .career-entry__period {
+  background: color-mix(in srgb, var(--role-accent) 22%, #0b1113);
+  border-color: color-mix(in srgb, var(--role-accent) 62%, var(--brass));
+  color: var(--porcelain);
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+
+html.dark .career-ledger__foot {
+  border-top: 1px solid var(--rule-soft);
+  color: var(--ink);
+}
+
+html.dark .career-mascot__figure {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.62))
+    drop-shadow(0 0 26px rgba(200, 166, 99, 0.12));
+}
+
+html.dark .career-mascot__photo {
+  filter: saturate(0.96) contrast(1.04);
+}
+
+html.dark .career-entry h3 {
+  color: color-mix(in srgb, var(--role-accent) 40%, var(--porcelain));
+}
+
+/* Tech tags on the ledger become enamel pins. The project cards keep their
+   printed parchment chips, so this is scoped to the ledger and case file. */
+html.dark .career-entry .project-tag,
+html.dark .case-panel .project-tag {
+  background: color-mix(in srgb, var(--tag-bg, #111111) 17%, #081012);
+  color: var(--porcelain);
+  border-color: color-mix(in srgb, var(--tag-bg, #111111) 48%, var(--brass));
+  box-shadow: 1.5px 1.5px 0 var(--shadow-ink);
+}
+
+/* ---------------------------------------------------------------------------
+   8. The project wall: an aged tarot deck
+--------------------------------------------------------------------------- */
+html.dark .project-card {
+  --card-ink: #191510;
+  --card-ink-soft: #3a3228;
+  --card-paper: #efe4cb;
+  --card-paper-deep: #e4d5b4;
+  --card-accent-ink: #f7f0df;
+  --card-focus: var(--brass-bright);
+  color: var(--card-ink);
+  background: var(--card-paper);
+  border-color: #0a1012;
+  box-shadow:
+    6px 6px 0 #010304,
+    0 0 0 1px color-mix(in srgb, var(--brass) 46%, transparent);
+}
+
+html.dark .project-card--spade {
+  --card-accent: #26353c;
+  --card-band: #e3ddcd;
+}
+
+html.dark .project-card--heart {
+  --card-accent: #8f1b26;
+  --card-band: #ecd7d3;
+}
+
+html.dark .project-card--club {
+  --card-accent: #285550;
+  --card-band: #dce8e0;
+}
+
+html.dark .project-card--diamond {
+  --card-accent: #7d5c1f;
+  --card-band: #eee0bf;
+}
+
+/* A faint crackle over the ivory stock. */
+html.dark .project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--amr-crackle);
+  background-size: 300px 300px;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+html.dark .project-card:hover,
+html.dark .project-card:focus-visible {
+  box-shadow:
+    9px 9px 0 #010304,
+    0 0 0 1px color-mix(in srgb, var(--brass) 72%, transparent),
+    0 0 30px rgba(200, 166, 99, 0.14);
+}
+
+html.dark .project-card:focus-visible {
+  outline: 3px solid var(--card-focus);
+  outline-offset: 4px;
+}
+
+html.dark .project-card__frame {
+  border-color: color-mix(in srgb, var(--brass) 62%, transparent);
+}
+
+html.dark .project-card__frame::after {
+  border-color: color-mix(in srgb, var(--brass) 28%, transparent);
+}
+
+html.dark .project-card__frame::before {
+  color: color-mix(in srgb, var(--card-accent) 74%, var(--brass));
+  opacity: 0.55;
+}
+
+html.dark .project-card__corner {
+  background: var(--card-paper);
+  border-color: color-mix(in srgb, var(--card-accent) 72%, var(--card-ink));
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--card-accent) 30%, transparent);
+}
+
+html.dark .project-card__title {
+  color: var(--card-ink);
+  font-family: var(--font-night-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: 0.015em;
+  text-transform: none;
+}
+
+html.dark .project-card__head {
+  border-top-color: var(--card-accent);
+}
+
+html.dark .project-card__rule {
+  border-top-color: var(--card-accent);
+}
+
+html.dark .project-card__desc {
+  color: var(--card-ink-soft);
+}
+
+html.dark .project-card__footer {
+  border-top-color: color-mix(in srgb, var(--card-ink) 20%, transparent);
+}
+
+html.dark .project-cta {
+  color: var(--card-accent-ink);
+  background: var(--card-accent);
+  border: 2px solid #0a1012;
+  box-shadow:
+    3px 3px 0 #0a1012,
+    inset 0 0 0 1px color-mix(in srgb, var(--porcelain) 22%, transparent);
+}
+
+html.dark .project-card:hover .project-cta,
+html.dark .project-cta:hover {
+  color: var(--card-paper);
+  background: #0a1012;
+  box-shadow: 5px 5px 0 var(--card-accent);
+}
+
+html.dark .project-cta__arrow {
+  color: inherit;
+}
+
+html.dark .project-tag {
+  color: var(--card-ink);
+  background: color-mix(in srgb, var(--card-accent) 9%, var(--card-paper));
+  border-color: color-mix(in srgb, var(--card-accent) 42%, var(--card-ink));
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--card-ink) 22%, transparent);
+}
+
+/* The Joker at the bottom of the deck. */
+html.dark .project-end {
+  --card-paper: #080d0f;
+  --card-ink: #d8cdb4;
+  --card-accent: #b29155;
+  --card-accent-ink: #f7f0df;
+  color: var(--porcelain);
+  background-color: #080d0f;
+  background-image:
+    linear-gradient(to top, #080d0f 40%, rgba(8, 13, 15, 0) 100%),
+    var(--amr-damask),
+    radial-gradient(
+      color-mix(in srgb, var(--brass) 22%, transparent) 1.1px,
+      transparent 1.3px
+    );
+  background-size:
+    100% 100%,
+    140px 160px,
+    8px 8px;
+  border: 2px solid var(--brass);
+  box-shadow:
+    6px 6px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 26%, transparent),
+    inset 0 0 80px color-mix(in srgb, #000 66%, transparent);
+}
+
+html.dark .project-end::before {
+  background: linear-gradient(180deg, #9c1c26, #641019);
+  border-color: var(--brass);
+}
+
+html.dark .project-end:hover,
+html.dark .project-end:focus-visible {
+  border-color: var(--blood-bright);
+  box-shadow:
+    9px 9px 0 var(--shadow-ink),
+    inset 0 0 80px color-mix(in srgb, #000 56%, transparent);
+}
+
+html.dark .project-end__title {
+  color: var(--porcelain);
+}
+
+html.dark .project-end__body {
+  color: color-mix(in srgb, var(--porcelain) 74%, transparent);
+}
+
+html.dark .project-end__kicker {
+  color: var(--blood-bright);
+  font-family: var(--font-night-text);
+}
+
+/* The case file is a velvet dossier tied with gold. */
+html.dark .case-modal__backdrop {
+  background: rgba(2, 5, 6, 0.8);
+}
+
+html.dark .case-modal__panel {
+  background: #0a1113;
+  border: 2px solid var(--brass);
+  box-shadow:
+    12px 12px 0 #010304,
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 22%, transparent),
+    inset 0 0 80px color-mix(in srgb, #000 62%, transparent);
+}
+
+html.dark .case-modal__panel::before {
+  background: linear-gradient(180deg, #9c1c26, #641019);
+  border-color: var(--brass);
+}
+
+html.dark .case-modal__topbar {
+  background: #070b0d;
+  color: var(--porcelain);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+html.dark .case-modal__stamp,
+html.dark .case-modal__close {
+  font-family: var(--font-night-display);
+  letter-spacing: 0.14em;
+}
+
+html.dark .case-modal__close {
+  color: var(--porcelain);
+  background: transparent;
+  border-color: var(--brass-deep);
+}
+
+html.dark .case-modal__close:hover,
+html.dark .case-modal__close:focus-visible {
+  background: var(--porcelain);
+  color: #4a0f16;
+}
+
+html.dark .case-panel__eyebrow {
+  background: linear-gradient(180deg, #9c1c26, #641019);
+  color: var(--porcelain);
+  font-family: var(--font-night-text);
+  letter-spacing: 0.12em;
+}
+
+html.dark .case-panel__title {
+  color: var(--porcelain);
+}
+
+html.dark .case-panel__tagline,
+html.dark .case-panel__status {
+  font-family: var(--font-night-text);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+html.dark .case-panel__stat {
+  background: color-mix(in srgb, var(--brass) 8%, #081012);
+  border: 1px solid var(--rule-soft);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+
+html.dark .case-section h3 {
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--brass-bright);
+  font-family: var(--font-night-display);
+  letter-spacing: 0.14em;
+}
+
+html.dark .case-list li::before {
+  background: var(--blood-bright);
+  transform: rotate(45deg);
+}
+
+html.dark .case-panel__media {
+  border: 1px solid var(--brass);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
+}
+
+html.dark .case-panel__link {
+  background: linear-gradient(180deg, #9c1c26, #641019);
+  color: var(--porcelain);
+  border-color: var(--brass);
+}
+
+html.dark .case-panel__back {
+  background: transparent;
+  color: var(--porcelain);
+  border-color: var(--rule-soft);
+}
+
+/* ---------------------------------------------------------------------------
+   9. The tea party at the bottom of the page
+--------------------------------------------------------------------------- */
+html.dark .footer-card {
+  background:
+    var(--amr-crackle),
+    radial-gradient(
+      110% 70% at 18% 0%,
+      color-mix(in srgb, #14272b 70%, transparent),
+      transparent 66%
+    ),
+    linear-gradient(180deg, #0a1214, #080d0f);
+  background-size:
+    340px 340px,
+    auto,
+    auto;
+  border: 1px solid var(--brass);
+  box-shadow:
+    6px 6px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 26%, transparent),
+    inset 0 0 0 6px #081012,
+    inset 0 0 0 7px color-mix(in srgb, var(--brass) 16%, transparent),
+    inset 0 0 90px color-mix(in srgb, #000 60%, transparent);
+}
+
+html.dark .footer-card::before {
+  background: linear-gradient(180deg, #9c1c26, #641019);
+  border-color: var(--brass);
+}
+
+html.dark .footer-card::after {
+  border-bottom-color: var(--rule-faint);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--brass) 26%, transparent) 0 1px,
+      transparent 1px 10px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--brass) 26%, transparent) 0 1px,
+      transparent 1px 10px
+    );
+}
+
+html.dark .contact-column {
+  background-color: var(--paper-tint-cyan);
+  border-color: var(--rule-faint);
+}
+
+html.dark .laugh-panel {
+  background-color: var(--paper-tint-yellow);
+  border-color: var(--rule-faint);
+}
+
+html.dark .contact-column::before,
+html.dark .laugh-panel::before,
+html.dark .coupon-panel::before {
+  background: linear-gradient(180deg, #9c1c26, #641019);
+  border-color: var(--brass);
+}
+
+html.dark .laugh-panel::before {
+  background: linear-gradient(180deg, #8a6a35, #4c3918);
+}
+
+html.dark .contact-column__title {
+  color: var(--blood-bright);
+  text-shadow: 0 0 18px rgba(192, 57, 65, 0.2);
+}
+
+html.dark .contact-column__ps-note {
+  color: var(--brass);
+}
+
+html.dark .contact-kettle__cup {
+  color: var(--porcelain);
+  filter: drop-shadow(0 0 12px rgba(200, 166, 99, 0.14));
+}
+
+html.dark .contact-kettle::before {
+  border-color: color-mix(in srgb, var(--blood) 46%, transparent);
+  opacity: 0.5;
+}
+
+html.dark .newspaper-link {
+  color: var(--ink);
+  border-bottom-color: color-mix(in srgb, var(--brass) 50%, transparent);
+}
+
+html.dark .newspaper-link:hover {
+  color: var(--brass-bright);
+  border-bottom-color: var(--brass-bright);
+}
+
+html.dark .speech-bubble {
+  background: #0b1113;
+  color: var(--porcelain);
+  border-color: var(--brass-deep);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  font-family: var(--font-night-text);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+html.dark .speech-bubble::after {
+  border-color: var(--brass-deep);
+}
+
+html.dark .laugh-panel__joke {
+  border-left-color: var(--blood);
+  color: var(--porcelain);
+  font-family: var(--font-literary);
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+html.dark .laugh-panel__cup {
+  color: var(--brass);
+  opacity: 0.08;
+}
+
+/* The puzzle is a page torn from a Victorian puzzle book. */
+html.dark .word-search {
+  background-color: #081012;
+  border: 1px solid var(--rule-soft);
+  box-shadow:
+    3px 3px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 12%, transparent);
+}
+
+html.dark .word-search__title {
+  color: var(--brass-bright);
+  font-family: var(--font-night-display);
+  letter-spacing: 0.12em;
+}
+
+html.dark .word-search__cell {
+  border-color: color-mix(in srgb, var(--brass) 16%, transparent);
+  color: var(--porcelain);
+  font-family: var(--font-night-text);
+}
+
+html.dark .word-search__cell.is-picked {
+  border-color: var(--blood-bright);
+  background: color-mix(in srgb, var(--blood) 32%, transparent);
+  color: var(--porcelain);
+}
+
+html.dark .word-search__words li {
+  border-color: color-mix(in srgb, var(--brass) 30%, transparent);
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
+  color: var(--ink);
+}
+
+/* The coupon is a blood-red ticket with a wax seal. */
+html.dark .coupon-panel .border-dashed {
+  border-color: color-mix(in srgb, var(--brass) 38%, transparent);
+}
+
+html.dark .coupon-panel .bg-\[var\(--accent\)\] {
+  background: linear-gradient(180deg, #9c1c26, #641019) !important;
+  border-color: var(--brass) !important;
+  box-shadow:
+    4px 4px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--porcelain) 20%, transparent) !important;
+}
+
+html.dark .contact-strip {
+  --contact-field-bg: #081012;
+  background-color: #0a1113;
+  background-image:
+    var(--amr-damask),
+    radial-gradient(var(--texture-dot) 0.8px, transparent 0.9px);
+  background-size:
+    140px 160px,
+    14px 14px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+html.dark .contact-strip__title {
+  color: var(--porcelain);
+}
+
+html.dark .contact-strip__title::before {
+  background: linear-gradient(180deg, #9c1c26, #641019);
+}
+
+html.dark .contact-strip__hint,
+html.dark .contact-label {
+  color: var(--ink-muted);
+}
+
+html.dark .contact-input {
+  border: 1px solid var(--rule-soft);
+  background: #0a1416;
+  color: var(--porcelain);
+  box-shadow:
+    3px 3px 0 var(--shadow-ink),
+    inset 0 1px 0 color-mix(in srgb, var(--brass) 12%, transparent);
+}
+
+html.dark .contact-input:focus-visible {
+  outline: 1px solid var(--brass-bright);
+  box-shadow:
+    1px 1px 0 var(--shadow-ink),
+    0 0 18px rgba(200, 166, 99, 0.16);
+}
+
+html.dark .contact-submit {
+  background: linear-gradient(180deg, #a3202b, #641019);
+  color: var(--porcelain);
+  border: 1px solid var(--brass);
+  box-shadow:
+    4px 4px 0 var(--shadow-ink),
+    inset 0 0 0 1px color-mix(in srgb, var(--porcelain) 18%, transparent);
+}
+
+html.dark .contact-submit:hover:not(:disabled) {
+  background: linear-gradient(180deg, #b32734, #73121c);
+}
+
+html.dark .contact-status:not(:empty) {
+  background: #0b1113;
+  border-color: var(--brass-deep);
+}
+
+html.dark .contact-status[data-tone="ok"] {
+  color: var(--brass-bright);
+}
+
+html.dark .contact-status[data-tone="error"] {
+  color: #f0a0a0;
+}
+
+html.dark .contact-fallback {
+  border-color: color-mix(in srgb, var(--brass) 32%, transparent);
+  background: #0a1113;
+}
+
+html.dark .contact-fallback__mail {
+  color: var(--brass-bright);
+  border-bottom-color: var(--brass-deep);
+}
+
+html.dark .footer-card .border-t-4,
+html.dark .footer-card [class*="border-t-4"] {
+  border-color: var(--rule-soft);
+}
+
+/* The garden at the foot of the invitation, gone to thorns and blood roses. */
+html.dark .contact-strip__garden {
+  --garden-ink: #cfc4a8;
+  --garden-rose: #a31f2a;
+  --garden-sage: #1d3a34;
+  --garden-sage-deep: #0f2622;
+  --garden-coral: #8f4b41;
+  --garden-beak: #d8c4ae;
+  --garden-cream: #e8dec8;
+  --garden-paper: #101a1c;
+  --garden-ochre: #8a6a35;
+  --garden-glow: #b29155;
+  --garden-tile-cyan: #b32734;
+  background:
+    radial-gradient(
+      90% 90% at 12% 4%,
+      color-mix(in srgb, #1d3a34 62%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      80% 80% at 88% 2%,
+      color-mix(in srgb, #8f1b26 26%, transparent),
+      transparent 64%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, #102523 72%, #0a1113),
+      color-mix(in srgb, #2a1216 62%, #081012)
+    );
+  border-top: 1px solid var(--rule-soft);
+}
+
+html.dark .contact-strip__garden .garden-rose--red .garden-rose__petal {
+  fill: #a31f2a;
+}
+
+html.dark .contact-strip__garden .garden-rose--white .garden-rose__petal {
+  fill: #d8cdb4;
+}
+
+/* ---------------------------------------------------------------------------
+   10. A little daylight polish
+--------------------------------------------------------------------------- */
+.about-panel__body {
+  font-family: var(--font-literary);
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.laugh-panel__joke {
+  font-family: var(--font-literary);
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.section-heading__hint,
+.contact-column__ps-note,
+.pet-dog__hint {
+  font-family: var(--font-literary);
+  font-style: italic;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+}
+
+.speech-bubble {
+  font-family: var(--font-literary);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ---------------------------------------------------------------------------
+   11. Motion
+--------------------------------------------------------------------------- */
+@keyframes amr-card-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.dark .hero-woods__watch,
+  html.dark .hero-woods__card {
+    animation: none !important;
+  }
+}

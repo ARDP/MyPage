@@ -47,17 +47,24 @@
     --garden-coral: #e08a6b;
     --garden-beak: #f2cfbd;
     --garden-cream: #fffdf5;
+    --garden-paper: #fffdf5;
     --garden-ochre: #cfa25f;
+    --garden-glow: #ffe6b1;
     --garden-tile-cyan: #9beeff;
     /* One checker tile for the path, matching the story-scene floors. */
     --floor-tile: 30px;
     grid-column: 1 / -1;
     position: relative;
-    height: clamp(140px, 17vw, 205px);
+    height: clamp(210px, 25vw, 330px);
     margin: 2px calc(-1 * var(--contact-pad-x)) calc(-1 * var(--contact-pad-y));
     overflow: hidden;
     border-top: 2px solid var(--rule);
     background:
+      radial-gradient(
+        54% 58% at 50% 4%,
+        color-mix(in srgb, var(--garden-glow) 54%, transparent),
+        transparent 72%
+      ),
       radial-gradient(
         90% 90% at 12% 4%,
         color-mix(in srgb, var(--garden-sage) 32%, transparent),
@@ -74,6 +81,19 @@
         color-mix(in srgb, var(--garden-ochre) 16%, var(--paper-warm))
       );
     pointer-events: none;
+  }
+
+  /* The castle's warm glow, kept behind the paper cut-outs. */
+  .contact-garden__glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+      42% 48% at 50% 2%,
+      color-mix(in srgb, var(--garden-glow) 62%, transparent),
+      transparent 74%
+    );
+    opacity: 0.8;
   }
 
   /* A whisper of halftone so the garden reads as printed paper, not a photo. */
@@ -129,6 +149,130 @@
     z-index: 2;
     width: 100%;
     height: 48%;
+  }
+
+  /* The Queen's castle sits behind the hedge and the iron gate. Its warm
+     silhouette answers the castle wash already behind the footer card. */
+  .contact-garden__castle {
+    position: absolute;
+    bottom: 27%;
+    left: 50%;
+    z-index: 2;
+    width: clamp(240px, 30vw, 400px);
+    height: auto;
+    transform: translateX(-50%);
+    opacity: 0.94;
+  }
+
+  .contact-garden__tree {
+    position: absolute;
+    bottom: 24%;
+    z-index: 2;
+    height: clamp(140px, 20vw, 260px);
+    width: auto;
+    opacity: 0.92;
+  }
+
+  .contact-garden__tree--left {
+    left: -2%;
+  }
+
+  .contact-garden__tree--right {
+    right: -2%;
+    transform: scaleX(-1);
+  }
+
+  .contact-garden__card {
+    position: absolute;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    width: clamp(20px, 2.4vw, 30px);
+    aspect-ratio: 2 / 3;
+    border: 1.5px solid var(--garden-ink);
+    border-radius: 2px;
+    background: var(--garden-paper);
+    color: var(--garden-rose);
+    font-size: clamp(0.55rem, 1vw, 0.8rem);
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 2px 2px 0 color-mix(in srgb, var(--garden-ink) 22%, transparent);
+  }
+
+  .contact-garden__card--heart {
+    bottom: 28%;
+    left: 20%;
+    transform: rotate(-14deg);
+  }
+
+  .contact-garden__card--spade {
+    bottom: 37%;
+    left: 31%;
+    transform: rotate(8deg);
+  }
+
+  .contact-garden__card--diamond {
+    right: 20%;
+    bottom: 29%;
+    transform: rotate(12deg);
+  }
+
+  .contact-garden__mote {
+    position: absolute;
+    z-index: 6;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--garden-ochre);
+    opacity: 0.55;
+  }
+
+  .contact-garden__mote--a {
+    top: 24%;
+    left: 14%;
+  }
+
+  .contact-garden__mote--b {
+    top: 40%;
+    right: 16%;
+  }
+
+  .contact-garden__mote--c {
+    bottom: 38%;
+    left: 29%;
+  }
+
+  .contact-garden__mote--d {
+    top: 32%;
+    right: 31%;
+  }
+
+  .contact-strip__garden .garden-daisy ellipse {
+    fill: var(--garden-cream);
+    stroke: var(--garden-ink);
+    stroke-width: 0.8;
+  }
+
+  .contact-strip__garden .garden-daisy circle {
+    fill: var(--garden-ochre);
+    stroke: var(--garden-ink);
+    stroke-width: 0.8;
+  }
+
+  .contact-strip__garden .garden-mushroom .garden-fill--coral,
+  .contact-strip__garden .garden-mushroom .garden-fill--cream {
+    stroke-width: 1;
+  }
+
+  @media (max-width: 640px) {
+    .contact-garden__castle {
+      width: 68%;
+    }
+
+    .contact-garden__tree,
+    .contact-garden__card {
+      display: none;
+    }
   }
 
   .contact-garden__topiary {
@@ -304,7 +448,9 @@
     --garden-coral: #c47c63;
     --garden-beak: #e3b9a8;
     --garden-cream: rgba(247, 242, 230, 0.14);
+    --garden-paper: #2a211c;
     --garden-ochre: #7a5a33;
+    --garden-glow: #c98a6a;
     --garden-tile-cyan: #8fe4f5;
   }
 

@@ -3,7 +3,6 @@ import Contact from "./Contact.astro"
 import ContactForm from "./ContactForm.astro"
 import DailyLaugh from "./DailyLaugh.astro"
 import Coupon from "./Coupon.astro"
-import FooterBar from "./FooterBar.astro"
 import StoryScene from "../StoryScene/StoryScene.astro"
 import { useI18n } from "../../i18n"
 import "./FooterSection.css"
@@ -13,7 +12,7 @@ const { t } = useI18n(Astro)
 
 <footer
   id="footer"
-  class="scene scene--castle mt-8 pb-16 md:pb-10"
+  class="scene scene--castle"
   data-nav-section
   data-nav-label={t("nav.contact")}
 >
@@ -26,5 +25,4 @@ const { t } = useI18n(Astro)
     </div>
     <ContactForm />
   </div>
-  <FooterBar />
 </footer>

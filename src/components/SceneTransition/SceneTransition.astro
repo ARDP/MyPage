@@ -1,0 +1,94 @@
+---
+import "./SceneTransition.css"
+
+type Variant = "fall" | "dusk" | "garden"
+
+interface Props {
+  variant: Variant
+}
+
+const { variant } = Astro.props
+---
+
+<!--
+  A storybook bridge between chapters. Each one is a full-bleed watercolour
+  strip of landscape that carries the eye down the page, so the scenes melt
+  into one another instead of meeting on a hard colour band.
+-->
+<div
+  class:list={["scene-bridge", `scene-bridge--${variant}`]}
+  aria-hidden="true"
+>
+  <div class="scene-bridge__wash"></div>
+
+  {variant === "fall" && (
+    <svg
+      class="scene-bridge__art"
+      viewBox="0 0 1440 280"
+      preserveAspectRatio="xMidYMid slice"
+      focusable="false"
+    >
+      <!-- The water below the bank. -->
+      <path
+        class="bridge-fill--sea"
+        d="M0 254 C 120 238 226 262 348 250 C 470 238 560 260 684 250 C 808 240 902 260 1026 250 C 1150 240 1260 260 1380 250 L 1440 254 V 280 H 0 Z"
+      />
+      <path
+        class="bridge-sea-line"
+        d="M0 260 C 132 246 218 268 350 258 C 482 248 566 268 698 258 C 830 248 918 268 1050 258 C 1182 248 1268 266 1400 256"
+      />
+      <path
+        class="bridge-sea-line bridge-sea-line--faint"
+        d="M0 272 C 142 260 230 278 372 268 C 514 258 598 276 740 266 C 882 256 966 274 1108 264 C 1240 256 1322 270 1440 262"
+      />
+    </svg>
+  )}
+
+  {variant === "dusk" && (
+    <svg
+      class="scene-bridge__art"
+      viewBox="0 0 1440 280"
+      preserveAspectRatio="xMidYMid slice"
+      focusable="false"
+    >
+      <!-- Night settles into the hills that open the project wall. -->
+      <path
+        class="bridge-fill--night-hill"
+        d="M0 248 C 142 220 252 252 394 238 C 536 224 622 254 764 244 C 906 234 1002 256 1144 244 C 1266 234 1354 246 1440 238 V 280 H 0 Z"
+      />
+      <g class="bridge-pines">
+        <path d="M92 254 L112 206 L132 254 Z" />
+        <path d="M144 254 L170 190 L196 254 Z" />
+        <path d="M212 254 L230 214 L248 254 Z" />
+        <path d="M1206 254 L1228 198 L1250 254 Z" />
+        <path d="M1272 254 L1298 184 L1324 254 Z" />
+        <path d="M1336 254 L1354 214 L1372 254 Z" />
+      </g>
+      <path
+        class="bridge-line bridge-line--light bridge-line--faint"
+        d="M0 248 C 142 220 252 252 394 238 C 536 224 622 254 764 244 C 906 234 1002 256 1144 244 C 1266 234 1354 246 1440 238"
+      />
+    </svg>
+  )}
+
+  {variant === "garden" && (
+    <svg
+      class="scene-bridge__art"
+      viewBox="0 0 1440 280"
+      preserveAspectRatio="xMidYMid slice"
+      focusable="false"
+    >
+      <!-- A clipped hedge along the bottom, opening into the footer. -->
+      <path
+        class="bridge-fill--hedge"
+        d="M0 264 C 86 244 162 258 244 250 C 326 242 404 262 488 254 C 572 246 650 264 734 256 C 818 248 900 264 984 256 C 1068 248 1150 266 1234 258 C 1318 250 1390 260 1440 254 V 280 H 0 Z"
+      />
+      <path
+        class="bridge-line bridge-line--faint"
+        d="M0 264 C 86 244 162 258 244 250 C 326 242 404 262 488 254 C 572 246 650 264 734 256 C 818 248 900 264 984 256 C 1068 248 1150 266 1234 258 C 1318 250 1390 260 1440 254"
+      />
+    </svg>
+  )}
+
+  <span class="scene-bridge__grain"></span>
+</div>

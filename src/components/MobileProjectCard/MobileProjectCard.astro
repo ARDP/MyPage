@@ -1,10 +1,7 @@
 ---
 import type { Project } from "../../data/projects"
-import { getTagColor } from "../../data/tagColors"
-import { panelClip, panelColor, panelShape } from "../../data/panelShapes"
+import { cardIndex, cardSuit } from "../../data/cardDeck"
 import { useI18n } from "../../i18n"
-import ProjectDoodle from "../ProjectSection/ProjectDoodle.astro"
-import ProjectScribble from "../ProjectSection/ProjectScribble.astro"
 
 interface Props extends Project {
   index?: number
@@ -21,15 +18,13 @@ const {
   tags = [],
   slug,
   caseStudy,
-  accent,
   index = 0,
 } = Astro.props
 
 const hasCase = Boolean(slug && caseStudy)
 const Tag = hasCase ? "button" : "a"
-const shape = panelShape(index)
-const clip = panelClip(shape)
-const panel = panelColor(index)
+const suit = cardSuit(index)
+const number = cardIndex(index)
 const ctaLabel = hasCase
   ? variant === "compact" || variant === "tall"
     ? t("projects.readCase")
@@ -58,45 +53,41 @@ const attrs = hasCase
 ---
 
 <div
-  style={`--accent:${accent};--panel-bg:${panel};--panel-clip:${clip}`}
   class:list={[
-    "project-card mobile-project-card relative p-5 flex flex-col justify-between gap-4",
+    "project-card mobile-project-card relative flex flex-col",
+    `project-card--${suit.key}`,
     `project-card--${variant}`,
   ]}
 >
-  <svg
-    class="project-panel"
-    viewBox="0 0 100 100"
-    preserveAspectRatio="none"
+  <span
+    class="project-card__frame"
+    data-suit={suit.symbol}
     aria-hidden="true"
-    focusable="false"
-  >
-    <polygon points={shape}></polygon>
-  </svg>
-  <span class="project-panel-dots" aria-hidden="true"></span>
-  <span class="project-panel-rays" aria-hidden="true"></span>
-  <ProjectDoodle index={index} />
+  ></span>
 
-  <div>
-    <h3 class="project-card__title text-2xl font-newspaper-title mb-1 accent-text">
-      {title}
-    </h3>
-    <ProjectScribble />
-    <p class="font-newspaper-text text-sm leading-snug mt-2">{description}</p>
+  <span class="project-card__corner" aria-hidden="true">
+    <span class="project-card__suit">{suit.symbol}</span>
+    <span class="project-card__index">{number}</span>
+  </span>
+
+  <div class="project-card__head">
+    <h3 class="project-card__title">{title}</h3>
+    <span class="project-card__rule" aria-hidden="true"></span>
+  </div>
+
+  <div class="project-card__body">
+    <p class="project-card__desc">{description}</p>
     <ul class="project-tags">
-      {tags.map((tag) => {
-        const { bg, fg } = getTagColor(tag)
-        return (
-          <li class="project-tag" style={`--tag-bg:${bg};--tag-fg:${fg}`}>
-            <span>{tag}</span>
-          </li>
-        )
-      })}
+      {tags.map((tag) => (
+        <li class="project-tag">
+          <span>{tag}</span>
+        </li>
+      ))}
     </ul>
   </div>
 
-  <div class="pt-4 border-t border-black border-dotted">
-    <Tag {...attrs} class="project-cta block w-full py-3 px-4 text-[0.75rem]">
+  <div class="project-card__footer">
+    <Tag {...attrs} class="project-cta mobile-project-card__cta">
       <span>{ctaLabel}</span>
       <svg
         class="project-cta__arrow"

@@ -1,8 +1,6 @@
 ---
 import SectionHeading from "../SectionHeading/SectionHeading.astro"
 import LockAndKey from "./LockAndKey.astro"
-import SpeechBubble from "../SpeechBubble/SpeechBubble.astro"
-import dogPaw from "../../assets/dog-paw.svg"
 import { useI18n } from "../../i18n"
 
 const { t } = useI18n(Astro)
@@ -21,32 +19,5 @@ const { t } = useI18n(Astro)
     <p class="about-panel__body font-newspaper-text text-xl leading-relaxed">
       {t("about.body")}
     </p>
-
-    <div class="about-panel__foot">
-      <SpeechBubble tail="bottom-right" rotate={2} class="about-panel__bubble">
-        {t("about.bubble")}
-      </SpeechBubble>
-    </div>
-
-    <img
-      src={dogPaw.src}
-      alt=""
-      width="28"
-      height="28"
-      class="about-panel__paw about-panel__paw--big"
-      loading="lazy"
-      decoding="async"
-      aria-hidden="true"
-    />
-    <img
-      src={dogPaw.src}
-      alt=""
-      width="18"
-      height="18"
-      class="about-panel__paw about-panel__paw--small"
-      loading="lazy"
-      decoding="async"
-      aria-hidden="true"
-    />
   </div>
 </div>

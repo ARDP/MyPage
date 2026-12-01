@@ -3,7 +3,7 @@
      starts below the fold. The offsets cover the page padding, utility bar,
      and paper padding above the section. */
   .hero-banner {
-    --hero-soil-height: clamp(110px, 16vh, 220px);
+    --hero-soil-height: clamp(96px, 13vh, 180px);
     min-height: calc(100vh - 86px);
     min-height: calc(100svh - 86px);
     /* The scroll cue clears the soil band so it stays on the printed floor. */
@@ -117,11 +117,11 @@
        paper stock of the next section. */
     --soil-1: #4a5f40;
     --soil-2: #5b734c;
-    --soil-3: #7b9365;
-    --soil-4: #a6b88f;
-    --soil-end: color-mix(in srgb, #a4bd9b 10%, var(--surface));
-    --soil-stone: rgba(236, 243, 224, 0.2);
-    --soil-detail: #dbe4cc;
+    --soil-3: #7e8b76;
+    --soil-4: #b0a5c8;
+    --soil-end: #cdb6ee;
+    --soil-stone: rgba(242, 236, 250, 0.2);
+    --soil-detail: #e8e2ef;
     position: absolute;
     right: 0;
     bottom: 0;
@@ -187,10 +187,10 @@
     -webkit-mask-image: linear-gradient(
       180deg,
       transparent 0%,
-      #000 18%,
+      #000 30%,
       #000 100%
     );
-    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 100%);
   }
 
   /* Roots and pebbles cut into the soil. */
@@ -552,26 +552,6 @@
     }
   }
 
-  .hero-scroll {
-    display: flex;
-    align-self: center;
-    align-items: center;
-    gap: 6px;
-    color: var(--ink-muted);
-    font-size: 0.65rem;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-
-  .hero-scroll__arrow {
-    width: 12px;
-    height: 15px;
-    animation: heroCueBob 1.8s ease-in-out infinite;
-  }
-
   @media (min-width: 640px) {
     .hero-banner {
       min-height: calc(100vh - 102px);
@@ -587,10 +567,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-scroll__arrow {
-      animation: none;
-    }
-
     .hero-dog {
       transition: none;
     }
@@ -888,11 +864,11 @@ html.dark .hero-woods__ground {
 html.dark .hero-soil {
   --soil-1: #1c2a1a;
   --soil-2: #263721;
-  --soil-3: #32462b;
-  --soil-4: #405738;
-  --soil-end: color-mix(in srgb, #2c3a33 42%, var(--surface));
+  --soil-3: #35452f;
+  --soil-4: #4a3f63;
+  --soil-end: #322a44;
   --soil-stone: rgba(233, 227, 213, 0.13);
-  --soil-detail: #b9c4a8;
+  --soil-detail: #c9bda6;
 }
 
 @keyframes heroDogPuff {
@@ -911,17 +887,6 @@ html.dark .hero-soil {
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) rotate(-8deg) scale(1.08);
-  }
-}
-
-@keyframes heroCueBob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(4px);
   }
 }
 

@@ -29,7 +29,6 @@ const en = {
   "chrome.night": "Night theme",
 
   "hero.role": "Full Stack Developer",
-  "hero.scroll": "Keep scrolling",
   "hero.contents": "In this issue",
   "hero.stack": "React · Node · .NET",
   "hero.dogFart": "Poke the dachshund — it might surprise you",
@@ -58,8 +57,6 @@ const en = {
   "about.hintB": "the résumé",
   "about.body":
     "Information Engineer with 11 years of experience designing, building, and maintaining scalable full-stack web applications. Specialized in React.js, TypeScript, Node.js, and .NET/C# with advanced hands-on experience in AWS cloud environments. Proven track record leading front-end architecture, mentoring developers, and collaborating with international remote teams in English and Spanish.",
-
-  "about.bubble": "Who are you?",
 
   "skills.sticker": "The Stack ✦",
   "skills.heading": "Skills",
@@ -174,7 +171,6 @@ const es: Dictionary = {
   "chrome.night": "Tema de noche",
 
   "hero.role": "Desarrollador Full Stack",
-  "hero.scroll": "Sigue bajando",
   "hero.contents": "En esta edición",
   "hero.stack": "React · Node · .NET",
   "hero.dogFart": "Toca al perro salchicha — puede sorprenderte",
@@ -203,8 +199,6 @@ const es: Dictionary = {
   "about.hintB": "del currículum",
   "about.body":
     "Ingeniero en Informática con 11 años de experiencia diseñando, construyendo y manteniendo aplicaciones web full stack escalables. Especializado en React.js, TypeScript, Node.js y .NET/C#, con experiencia práctica avanzada en entornos cloud de AWS. Trayectoria comprobada liderando arquitectura front-end, mentorizando desarrolladores y colaborando con equipos remotos internacionales en inglés y español.",
-
-  "about.bubble": "¿Quién eres tú?",
 
   "skills.sticker": "El Stack ✦",
   "skills.heading": "Habilidades",

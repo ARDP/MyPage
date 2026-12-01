@@ -1,0 +1,531 @@
+/* ---------------------------------------------------------------------------
+   Chapter bridges
+   A full-bleed illustrated strip that joins two scenes. The strip carries the
+   outgoing chapter's colour on its top edge, darkens or warms through the
+   middle, and opens onto the next chapter's wash, so the page reads as one
+   continuous watercolour rather than a stack of coloured bands.
+--------------------------------------------------------------------------- */
+
+.scene-bridge {
+  /* Paper-cutout colours stay light so the props read in both editions. */
+  --bridge-card: #fff7e3;
+  --bridge-card-ink: #2c241c;
+  --bridge-line-light: #fff1d2;
+  --bridge-ink: #2c241c;
+  --bridge-blue: #8fb6cf;
+  --bridge-blue-deep: #5e8ea6;
+  --bridge-rose: #d98a7a;
+  --bridge-sage: #8fb184;
+  --bridge-gold: #cfa25f;
+  --bridge-night: #3b3158;
+  --bridge-night-hill: #4a3f6b;
+  --bridge-dot: rgba(44, 36, 28, 0.14);
+
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 300;
+  min-height: 158px;
+  max-height: 340px;
+  /* Tuck under the 1.25rem scene-art bleed on both sides, so the strip meets
+     the neighbouring washes instead of leaving a paper seam. */
+  margin-block: -1.25rem;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.scene-bridge__wash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.scene-bridge__art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.scene-bridge__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: radial-gradient(var(--bridge-dot) 0.8px, transparent 0.9px);
+  background-size: 12px 12px;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Feather the strip into the colours on either side. The edge colours are the
+   printed stock of the neighbouring scenes, so there is no straight seam where
+   the illustration begins or ends. */
+.scene-bridge::before,
+.scene-bridge::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.scene-bridge::before {
+  top: 0;
+  height: 15%;
+  background: linear-gradient(
+    180deg,
+    var(--bridge-edge-top) 0%,
+    transparent 100%
+  );
+}
+
+.scene-bridge::after {
+  bottom: 0;
+  height: 20%;
+  background: linear-gradient(
+    0deg,
+    var(--bridge-edge-bottom) 0%,
+    transparent 100%
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   The room opens onto the sea
+--------------------------------------------------------------------------- */
+.scene-bridge--fall {
+  --bridge-edge-top: color-mix(in srgb, #f0e2c8 90%, transparent);
+  --bridge-edge-bottom: color-mix(in srgb, #c3dbe4 90%, transparent);
+}
+
+.scene-bridge--fall .scene-bridge__wash {
+  background:
+    radial-gradient(
+      78% 120% at 6% 0%,
+      color-mix(in srgb, #f7d9a8 55%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 120% at 94% 100%,
+      color-mix(in srgb, #a9cfe0 55%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      #f2e5cb 0%,
+      #f0dfca 24%,
+      #d9d7d0 48%,
+      #c9dde3 76%,
+      #c3dbe4 100%
+    );
+}
+
+/* ---------------------------------------------------------------------------
+   The sea opens onto the night
+   The middle deliberately goes dark violet so the career ledger's blue reads
+   as dusk turning into the project wall's night paper.
+--------------------------------------------------------------------------- */
+.scene-bridge--dusk {
+  --bridge-edge-top: color-mix(in srgb, #c3dbe4 90%, transparent);
+  --bridge-edge-bottom: color-mix(in srgb, #c4b7e0 92%, transparent);
+}
+
+.scene-bridge--dusk .scene-bridge__wash {
+  background:
+    radial-gradient(
+      78% 120% at 8% 0%,
+      color-mix(in srgb, #a9cfe0 58%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 120% at 92% 100%,
+      color-mix(in srgb, #c4b7e0 66%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      #c3dbe4 0%,
+      #a6bfd2 14%,
+      #756a9e 32%,
+      #4a3d6a 50%,
+      #3a3057 62%,
+      #5b5079 76%,
+      #9b8fc2 90%,
+      #c4b7e0 100%
+    );
+}
+
+/* ---------------------------------------------------------------------------
+   The woods open onto the Queen's garden
+--------------------------------------------------------------------------- */
+.scene-bridge--garden {
+  --bridge-edge-top: color-mix(in srgb, #d9bdd4 90%, transparent);
+  --bridge-edge-bottom: color-mix(in srgb, #f6ecd9 90%, transparent);
+}
+
+.scene-bridge--garden .scene-bridge__wash {
+  background:
+    radial-gradient(
+      78% 120% at 8% 0%,
+      color-mix(in srgb, #dcb2cd 55%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 120% at 94% 100%,
+      color-mix(in srgb, #f0c89b 62%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      #d9bdd4 0%,
+      #d9c3d1 24%,
+      #e4cbb7 52%,
+      #eed0a8 78%,
+      #f0c89b 100%
+    );
+}
+
+/* ---------------------------------------------------------------------------
+   Shared ink and paper vocabulary
+--------------------------------------------------------------------------- */
+.bridge-line {
+  fill: none;
+  stroke: var(--bridge-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bridge-line--thin {
+  stroke-width: 1.2;
+}
+
+.bridge-line--faint {
+  opacity: 0.32;
+}
+
+.bridge-line--paper {
+  stroke: var(--bridge-card);
+  opacity: 0.75;
+}
+
+.bridge-line--light {
+  stroke: var(--bridge-line-light);
+}
+
+.bridge-card {
+  fill: var(--bridge-card);
+  stroke: var(--bridge-card-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bridge-fill--paper {
+  fill: var(--bridge-card);
+}
+
+.bridge-fill--blue-soft {
+  fill: color-mix(in srgb, var(--bridge-blue) 34%, var(--bridge-card));
+}
+
+.bridge-fill--blue {
+  fill: color-mix(in srgb, var(--bridge-blue) 58%, var(--bridge-card));
+}
+
+.bridge-fill--blue-deep {
+  fill: color-mix(in srgb, var(--bridge-blue-deep) 62%, var(--bridge-card));
+}
+
+.bridge-fill--rose {
+  fill: var(--bridge-rose);
+}
+
+.bridge-fill--sage {
+  fill: var(--bridge-sage);
+}
+
+.bridge-fill--gold {
+  fill: var(--bridge-gold);
+}
+
+.bridge-fill--ink {
+  fill: var(--bridge-ink);
+}
+
+.bridge-fill--hair {
+  fill: var(--bridge-card-ink);
+}
+
+.bridge-fill--night {
+  fill: var(--bridge-night);
+}
+
+.bridge-fill--night-hill {
+  fill: var(--bridge-night-hill);
+}
+
+.bridge-fill--hedge {
+  fill: color-mix(in srgb, var(--bridge-sage) 52%, var(--bridge-night-hill));
+}
+
+.bridge-fill--sea {
+  fill: color-mix(in srgb, var(--bridge-blue) 40%, transparent);
+}
+
+/* The river / current that leads from one scene into the next. */
+.bridge-ribbon {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bridge-ribbon--fall {
+  stroke: color-mix(in srgb, var(--bridge-blue) 46%, transparent);
+  stroke-width: 56;
+}
+
+.bridge-ribbon--dusk {
+  stroke: color-mix(in srgb, var(--bridge-line-light) 18%, transparent);
+  stroke-width: 60;
+}
+
+.bridge-ribbon-line {
+  fill: none;
+  stroke: var(--bridge-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+  opacity: 0.36;
+}
+
+.scene-bridge--dusk .bridge-ribbon-line {
+  stroke: var(--bridge-line-light);
+  opacity: 0.34;
+}
+
+/* The rabbit hole / evening swirl. */
+.bridge-swirl .bridge-line {
+  stroke-width: 2.2;
+}
+
+.bridge-swirl .bridge-line--faint {
+  stroke-dasharray: 3 8;
+}
+
+.bridge-swirl--dusk .bridge-line {
+  opacity: 0.8;
+}
+
+.bridge-sea-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--bridge-blue-deep) 58%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bridge-sea-line--faint {
+  opacity: 0.5;
+  stroke-width: 1.2;
+}
+
+.bridge-moon {
+  fill: var(--bridge-card);
+  stroke: var(--bridge-card-ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.bridge-spark {
+  fill: var(--bridge-gold);
+  opacity: 0.85;
+}
+
+.bridge-spark--light {
+  fill: var(--bridge-line-light);
+}
+
+.bridge-spark--rose {
+  fill: var(--bridge-rose);
+}
+
+.bridge-pines path {
+  fill: color-mix(in srgb, var(--bridge-night-hill) 86%, #000000);
+}
+
+/* The clipped garden path borrows the checkerboard floors from the scenes. */
+.bridge-path-edge {
+  fill: none;
+  stroke: var(--bridge-card-ink);
+  stroke-width: 52;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+.bridge-path-fill {
+  fill: none;
+  stroke: url(#garden-checker);
+  stroke-width: 44;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bridge-checker-base {
+  fill: #fbf3e2;
+}
+
+.bridge-checker-tile {
+  fill: color-mix(in srgb, #2c241c 16%, transparent);
+}
+
+/* ---------------------------------------------------------------------------
+   Night edition
+--------------------------------------------------------------------------- */
+html.dark .scene-bridge {
+  --bridge-card: #f7f2e6;
+  --bridge-card-ink: #1b1611;
+  --bridge-line-light: #f2e8cf;
+  --bridge-ink: #e9e3d5;
+  --bridge-blue: #476478;
+  --bridge-blue-deep: #2f4b5b;
+  --bridge-rose: #a45a4c;
+  --bridge-sage: #4d6a4e;
+  --bridge-gold: #a77f45;
+  --bridge-night: #1a1727;
+  --bridge-night-hill: #262138;
+  --bridge-dot: rgba(233, 227, 213, 0.1);
+}
+
+html.dark .scene-bridge--fall {
+  --bridge-edge-top: color-mix(in srgb, #211e18 90%, transparent);
+  --bridge-edge-bottom: color-mix(in srgb, #1f3540 90%, transparent);
+}
+
+html.dark .scene-bridge--fall .scene-bridge__wash {
+  background:
+    radial-gradient(
+      78% 120% at 6% 0%,
+      color-mix(in srgb, #6b5631 40%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 120% at 94% 100%,
+      color-mix(in srgb, #476478 55%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      #211e18 0%,
+      #24201a 24%,
+      #27313a 48%,
+      #23343b 76%,
+      #1f3540 100%
+    );
+}
+
+html.dark .scene-bridge--dusk {
+  --bridge-edge-top: color-mix(in srgb, #1f3540 90%, transparent);
+  --bridge-edge-bottom: color-mix(in srgb, #2c2a3f 92%, transparent);
+}
+
+html.dark .scene-bridge--dusk .scene-bridge__wash {
+  background:
+    radial-gradient(
+      78% 120% at 8% 0%,
+      color-mix(in srgb, #476478 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 120% at 92% 100%,
+      color-mix(in srgb, #655480 62%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      #1f3540 0%,
+      #263a4d 14%,
+      #302a49 32%,
+      #211c33 50%,
+      #191527 62%,
+      #2b2442 76%,
+      #4b3f66 90%,
+      #655480 100%
+    );
+}
+
+html.dark .scene-bridge--garden {
+  --bridge-edge-top: color-mix(in srgb, #2c2a3f 90%, transparent);
+  --bridge-edge-bottom: color-mix(in srgb, #33291f 90%, transparent);
+}
+
+html.dark .scene-bridge--garden .scene-bridge__wash {
+  background:
+    radial-gradient(
+      78% 120% at 8% 0%,
+      color-mix(in srgb, #655480 52%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 120% at 94% 100%,
+      color-mix(in srgb, #6b5631 55%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      #2c2a3f 0%,
+      #382636 24%,
+      #3a2530 52%,
+      #3b2c21 78%,
+      #3b2c21 100%
+    );
+}
+
+html.dark .bridge-fill--blue-soft {
+  fill: color-mix(in srgb, var(--bridge-blue) 44%, transparent);
+}
+
+html.dark .bridge-fill--blue {
+  fill: color-mix(in srgb, var(--bridge-blue) 68%, transparent);
+}
+
+html.dark .bridge-fill--blue-deep {
+  fill: color-mix(in srgb, var(--bridge-blue-deep) 78%, transparent);
+}
+
+html.dark .bridge-fill--sea {
+  fill: color-mix(in srgb, var(--bridge-blue) 48%, transparent);
+}
+
+html.dark .scene-bridge__grain {
+  mix-blend-mode: screen;
+}
+
+@media (max-width: 640px) {
+  .scene-bridge {
+    aspect-ratio: 1440 / 360;
+    min-height: 150px;
+    max-height: 220px;
+  }
+
+  .bridge-line,
+  .bridge-card {
+    stroke-width: 2.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The bridges are static drawings, but keep the sweep free of any future
+     decorative animation when motion is reduced. */
+  .scene-bridge * {
+    animation: none !important;
+  }
+}

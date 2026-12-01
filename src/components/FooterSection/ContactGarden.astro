@@ -1,8 +1,10 @@
 ---
+import GardenCastle from "./GardenCastle.astro"
 import GardenFlamingo from "./GardenFlamingo.astro"
 import GardenGate from "./GardenGate.astro"
 import GardenRose from "./GardenRose.astro"
 import GardenTopiary from "./GardenTopiary.astro"
+import GardenTree from "./GardenTree.astro"
 
 // A clipped hedge line that wobbles across the strip. Alternate scallop
 // heights keep it hand-drawn instead of machine-stamped.
@@ -14,6 +16,36 @@ const hedgeScallops = Array.from({ length: 20 }, (_, index) => {
 ---
 
 <div class="contact-strip__garden" aria-hidden="true">
+  <span class="contact-garden__glow"></span>
+
+  <!-- The Queen's castle rises behind the gate, framed by the two trees. -->
+  <svg
+    class="contact-garden__castle"
+    viewBox="0 0 440 280"
+    preserveAspectRatio="xMidYMax meet"
+    focusable="false"
+  >
+    <GardenCastle />
+  </svg>
+
+  <svg
+    class="contact-garden__tree contact-garden__tree--left"
+    viewBox="0 0 320 520"
+    preserveAspectRatio="xMinYMax meet"
+    focusable="false"
+  >
+    <GardenTree />
+  </svg>
+
+  <svg
+    class="contact-garden__tree contact-garden__tree--right"
+    viewBox="0 0 320 520"
+    preserveAspectRatio="xMaxYMax meet"
+    focusable="false"
+  >
+    <GardenTree />
+  </svg>
+
   <svg
     class="contact-garden__hedge"
     viewBox="0 0 1200 140"
@@ -37,6 +69,69 @@ const hedgeScallops = Array.from({ length: 20 }, (_, index) => {
       <path d="M812 140 C 814 128 818 122 824 118 M820 140 C 822 132 826 128 832 126"></path>
       <path d="M930 140 C 932 130 936 124 942 120 M938 140 C 940 133 944 129 950 127"></path>
       <path d="M1064 140 C 1066 128 1070 122 1076 118 M1072 140 C 1074 132 1078 128 1084 126"></path>
+    </g>
+
+    <!-- Daisies and toadstools, borrowed from the hero's moss bank. -->
+    <g class="garden-daisy" transform="translate(268 122)">
+      <path class="garden-line garden-line--thin" d="M 0 18 C 1 11 1 5 0 0" />
+      <ellipse cx="-5" cy="-4" rx="3" ry="6" transform="rotate(-30 -5 -4)" />
+      <ellipse cx="5" cy="-4" rx="3" ry="6" transform="rotate(30 5 -4)" />
+      <ellipse cx="-5" cy="4" rx="3" ry="6" transform="rotate(30 -5 4)" />
+      <ellipse cx="5" cy="4" rx="3" ry="6" transform="rotate(-30 5 4)" />
+      <circle cx="0" cy="0" r="2.4" />
+    </g>
+    <g class="garden-daisy" transform="translate(612 124) scale(0.82)">
+      <path class="garden-line garden-line--thin" d="M 0 18 C 1 11 1 5 0 0" />
+      <ellipse cx="-5" cy="-4" rx="3" ry="6" transform="rotate(-30 -5 -4)" />
+      <ellipse cx="5" cy="-4" rx="3" ry="6" transform="rotate(30 5 -4)" />
+      <ellipse cx="-5" cy="4" rx="3" ry="6" transform="rotate(30 -5 4)" />
+      <ellipse cx="5" cy="4" rx="3" ry="6" transform="rotate(-30 5 4)" />
+      <circle cx="0" cy="0" r="2.4" />
+    </g>
+    <g class="garden-daisy" transform="translate(914 120) scale(0.92)">
+      <path class="garden-line garden-line--thin" d="M 0 18 C 1 11 1 5 0 0" />
+      <ellipse cx="-5" cy="-4" rx="3" ry="6" transform="rotate(-30 -5 -4)" />
+      <ellipse cx="5" cy="-4" rx="3" ry="6" transform="rotate(30 5 -4)" />
+      <ellipse cx="-5" cy="4" rx="3" ry="6" transform="rotate(30 -5 4)" />
+      <ellipse cx="5" cy="4" rx="3" ry="6" transform="rotate(-30 5 4)" />
+      <circle cx="0" cy="0" r="2.4" />
+    </g>
+
+    <g class="garden-mushroom" transform="translate(232 116)">
+      <path class="garden-line" d="M 0 24 V 9" />
+      <path
+        class="garden-fill--coral garden-line"
+        d="M -13 9 C -13 1 -7 -4 0 -4 C 7 -4 13 1 13 9 Z"
+      />
+      <circle class="garden-fill--cream" cx="-5" cy="3" r="1.8" />
+      <circle class="garden-fill--cream" cx="4" cy="5" r="1.5" />
+    </g>
+    <g class="garden-mushroom" transform="translate(252 124) scale(0.64)">
+      <path class="garden-line" d="M 0 24 V 9" />
+      <path
+        class="garden-fill--cream garden-line"
+        d="M -13 9 C -13 1 -7 -4 0 -4 C 7 -4 13 1 13 9 Z"
+      />
+      <circle class="garden-fill--coral" cx="-4" cy="3" r="1.6" />
+      <circle class="garden-fill--coral" cx="5" cy="4" r="1.2" />
+    </g>
+    <g class="garden-mushroom" transform="translate(842 118) scale(0.88)">
+      <path class="garden-line" d="M 0 24 V 9" />
+      <path
+        class="garden-fill--coral garden-line"
+        d="M -13 9 C -13 1 -7 -4 0 -4 C 7 -4 13 1 13 9 Z"
+      />
+      <circle class="garden-fill--cream" cx="-4" cy="4" r="1.7" />
+      <circle class="garden-fill--cream" cx="5" cy="2" r="1.4" />
+    </g>
+    <g class="garden-mushroom" transform="translate(1092 122) scale(0.7)">
+      <path class="garden-line" d="M 0 24 V 9" />
+      <path
+        class="garden-fill--cream garden-line"
+        d="M -13 9 C -13 1 -7 -4 0 -4 C 7 -4 13 1 13 9 Z"
+      />
+      <circle class="garden-fill--coral" cx="-4" cy="4" r="1.6" />
+      <circle class="garden-fill--coral" cx="5" cy="3" r="1.2" />
     </g>
     <g transform="translate(150 120) scale(0.54)">
       <GardenRose tone="red" />
@@ -93,6 +188,17 @@ const hedgeScallops = Array.from({ length: 20 }, (_, index) => {
   >
     <GardenFlamingo />
   </svg>
+
+  <!-- Loose playing cards and a few drifting spores, the hero's props carried
+       down into the garden. -->
+  <span class="contact-garden__card contact-garden__card--heart">♥</span>
+  <span class="contact-garden__card contact-garden__card--spade">♠</span>
+  <span class="contact-garden__card contact-garden__card--diamond">♦</span>
+
+  <span class="contact-garden__mote contact-garden__mote--a"></span>
+  <span class="contact-garden__mote contact-garden__mote--b"></span>
+  <span class="contact-garden__mote contact-garden__mote--c"></span>
+  <span class="contact-garden__mote contact-garden__mote--d"></span>
 
   <div class="contact-garden__floor"></div>
 </div>

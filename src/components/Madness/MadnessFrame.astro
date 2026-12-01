@@ -1,0 +1,82 @@
+---
+import "./MadnessFrame.css"
+---
+
+<!--
+  Fixed atmosphere for the night edition. It sits behind the page shell so the
+  velvet ground, damask and thorns frame every chapter without ever touching
+  the content or the accessibility tree. Hidden completely in daylight.
+-->
+<div class="madness-frame" aria-hidden="true">
+  <div class="madness-frame__damask"></div>
+  <div class="madness-frame__vignette"></div>
+
+  <svg
+    class="madness-frame__thorn madness-frame__thorn--left"
+    viewBox="0 0 150 1200"
+    preserveAspectRatio="none"
+    focusable="false"
+  >
+    <path
+      class="thorn-stem"
+      d="M34 0C70 90 8 150 48 235S18 380 52 470 20 620 58 715 26 870 60 965 24 1120 46 1200"
+    />
+    <path
+      class="thorn-branch"
+      d="M52 120c38 20 50 56 44 92M40 300c-32 30-42 62-36 98M56 520c34 18 46 54 40 88M50 745c-34 28-44 60-38 96M58 948c36 20 48 56 42 90M44 1080c-30 26-38 54-34 84"
+    />
+    <g class="thorn-spikes">
+      <path d="M44 60l16-6-6 18zM36 148l-16 4 8 16zM50 250l16-4-6 18zM42 360l-16 6 8 16zM54 470l16-4-6 18zM38 580l-16 6 8 16zM56 690l16-4-6 18zM44 800l-16 6 8 16zM54 910l16-4-6 18zM40 1010l-16 6 8 16zM50 1120l16-4-6 18z" />
+    </g>
+    <g class="thorn-leaves">
+      <path d="M84 180c22-12 38-6 46 12-20 10-36 6-46-12z" />
+      <path d="M18 380c-22-10-38-2-44 16 20 8 36 2 44-16z" />
+      <path d="M86 610c24-10 40-2 46 18-22 8-38 0-46-18z" />
+      <path d="M14 820c-22-12-38-4-44 14 20 10 36 4 44-14z" />
+      <path d="M88 1040c24-10 40-2 46 18-22 8-38 0-46-18z" />
+    </g>
+  </svg>
+
+  <svg
+    class="madness-frame__thorn madness-frame__thorn--right"
+    viewBox="0 0 150 1200"
+    preserveAspectRatio="none"
+    focusable="false"
+  >
+    <path
+      class="thorn-stem"
+      d="M116 0C80 90 142 150 102 235S132 380 98 470s38 150 0 245-32 155 2 250-34 155 0 250 36 155 8 235"
+    />
+    <path
+      class="thorn-branch"
+      d="M98 120 54 212M110 300l36 98M94 520 54 608M100 745l36 96M92 948 50 1038M106 1080l34 84"
+    />
+    <g class="thorn-spikes">
+      <path d="M106 60l-16-6 6 18zM114 148l16 4-8 16zM100 250l-16-4 6 18zM108 360l16 6-8 16zM96 470l-16-4 6 18zM112 580l16 6-8 16zM94 690l-16-4 6 18zM106 800l16 6-8 16zM96 910l-16-4 6 18zM110 1010l16 6-8 16zM100 1120l-16-4 6 18z" />
+    </g>
+    <g class="thorn-leaves">
+      <path d="M66 180C44 168 28 174 20 192c20 10 36 6 46-12z" />
+      <path d="M132 380c22-10 38-2 44 16-20 8-36 2-44-16z" />
+      <path d="M64 610c-24-10-40-2-46 18 22 8 38 0 46-18z" />
+      <path d="M136 820c22-12 38-4 44 14-20 10-36 4-44-14z" />
+      <path d="M62 1040c-24-10-40-2-46 18 22 8 38 0 46-18z" />
+    </g>
+  </svg>
+
+  <svg class="madness-frame__watch" viewBox="0 0 150 330" focusable="false">
+    <path class="watch-chain" d="M75 0c-18 34 18 52 2 84s16 46 0 78" />
+    <path class="watch-chain watch-chain--thin" d="M75 0v22M75 50v18" />
+    <circle class="watch-crown" cx="75" cy="176" r="7" />
+    <path class="watch-crown" d="M70 162h10v8h-10z" />
+    <circle class="watch-case" cx="75" cy="238" r="58" />
+    <circle class="watch-bezel" cx="75" cy="238" r="49" />
+    <g class="watch-ticks">
+      <path d="M75 196v8M75 272v8M37 238h8M105 238h8" />
+      <path d="M52 215l6 6M92 255l6 6M98 215l-6 6M58 255l-6 6" />
+    </g>
+    <path class="watch-hand" d="M75 238V208" />
+    <path class="watch-hand watch-hand--short" d="M75 238h20" />
+    <circle class="watch-pin" cx="75" cy="238" r="4" />
+    <path class="watch-glint" d="M45 210c8-12 18-18 28-20" />
+  </svg>
+</div>

@@ -54,10 +54,23 @@ const collectContrastFailures = (): ContrastFailure[] => {
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
   }
 
+  // Modern CSS can serialize a mixed color as oklab(), which the simple
+  // parser above does not understand. Folding the value through an sRGB
+  // color-mix makes the browser return a color(srgb …) string we can read.
+  const parseCssColor = (value: string): [number, number, number, number] => {
+    const probe = document.createElement("span")
+    probe.style.color = `color-mix(in srgb, ${value} 100%, ${value})`
+    probe.style.display = "none"
+    document.body.append(probe)
+    const computed = getComputedStyle(probe).color
+    probe.remove()
+    return parse(computed)
+  }
+
   const backgroundOf = (element: Element): [number, number, number, number] => {
     let current: Element | null = element
     while (current) {
-      const color = parse(getComputedStyle(current).backgroundColor)
+      const color = parseCssColor(getComputedStyle(current).backgroundColor)
       if (color[3] > 0) return color
       current = current.parentElement
     }
@@ -89,18 +102,6 @@ const collectContrastFailures = (): ContrastFailure[] => {
         background: getComputedStyle(element).backgroundColor,
       })
     }
-  }
-
-  // The signpost paints its fills with CSS custom properties, so the shape
-  // background is not the computed background-color the loop above reads.
-  const parseCssColor = (value: string): [number, number, number, number] => {
-    const probe = document.createElement("span")
-    probe.style.color = value
-    probe.style.display = "none"
-    document.body.append(probe)
-    const computed = getComputedStyle(probe).color
-    probe.remove()
-    return parse(computed)
   }
 
   for (const sign of document.querySelectorAll(".skill-sign")) {

@@ -40,19 +40,51 @@
         color-mix(in srgb, var(--wash-low) 38%, transparent),
         transparent 72%
       );
+    /* The bottom stays opaque: the next chapter's wash fades in over it, so
+       the page never drops back to a pale strip between scenes. */
     -webkit-mask-image: linear-gradient(
       180deg,
       transparent 0%,
-      #000 11%,
-      #000 89%,
-      transparent 100%
+      #000 14%,
+      #000 100%
     );
-    mask-image: linear-gradient(
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
+  }
+
+  /* The bottom of each scene hands its colour to the illustrated bridge that
+     follows. The faint wash keeps the printed paper continuous while the
+     next chapter's scene fades in over it. */
+  .scene-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .scene-art--room::after {
+    background: linear-gradient(
       180deg,
-      transparent 0%,
-      #000 11%,
-      #000 89%,
-      transparent 100%
+      transparent 68%,
+      color-mix(in srgb, #f2e5cb 45%, transparent) 82%,
+      #f2e5cb 94%,
+      #f2e5cb 100%
+    );
+  }
+
+  .scene-art--sea::after {
+    background: linear-gradient(
+      180deg,
+      transparent 82%,
+      color-mix(in srgb, #c3dbe4 72%, transparent) 100%
+    );
+  }
+
+  .scene-art--night::after {
+    background: linear-gradient(
+      180deg,
+      transparent 82%,
+      color-mix(in srgb, #d9bdd4 72%, transparent) 100%
     );
   }
 
@@ -73,29 +105,26 @@
     opacity: 0.3;
   }
 
-  .scene-art .scene-ink--wave {
-    opacity: 0.34;
-  }
-
   /* --- The room with the key & bottle ----------------------------------- */
   .scene-art--room {
-    --wash-top: #f7d9a8;
-    --wash-side: #e8b4c4;
-    --wash-low: #d9b98a;
+    --wash-top: #d8c6f0;
+    --wash-side: #c3aee6;
+    --wash-low: #a98fd6;
     background:
+      linear-gradient(180deg, #cdb6ee 0%, transparent 58%),
       radial-gradient(
         120% 80% at 50% -10%,
-        color-mix(in srgb, #f7d9a8 66%, transparent),
+        color-mix(in srgb, #d8c6f0 66%, transparent),
         transparent 72%
       ),
       radial-gradient(
         90% 80% at 100% 30%,
-        color-mix(in srgb, #e8b4c4 48%, transparent),
+        color-mix(in srgb, #c3aee6 48%, transparent),
         transparent 72%
       ),
       radial-gradient(
         100% 70% at 0% 94%,
-        color-mix(in srgb, #d9b98a 44%, transparent),
+        color-mix(in srgb, #a98fd6 44%, transparent),
         transparent 74%
       );
   }
@@ -132,8 +161,22 @@
         transparent 0 50%
       )
       0 0 / 34px 34px;
-    -webkit-mask-image: linear-gradient(to top, #000, transparent);
-    mask-image: linear-gradient(to top, #000, transparent);
+    /* Let the floor dissolve before the illustrated bridge, so its checker
+       tiles do not stop on a straight cut. */
+    -webkit-mask-image: linear-gradient(
+      to top,
+      transparent 0%,
+      #000 18%,
+      #000 68%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to top,
+      transparent 0%,
+      #000 18%,
+      #000 68%,
+      transparent 100%
+    );
     opacity: 0.6;
   }
 
@@ -155,6 +198,17 @@
     height: auto;
     transform: rotate(6deg);
     opacity: 0.3;
+  }
+
+  /* On phones the room stretches far taller than the art was drawn for: the
+     arch lines pull into long vertical rails and the floor squares inflate
+     into big alternating tiles that read as artefacts behind the skills
+     post. Keep the wash, drop the props that only hold up at spread width. */
+  @media (max-width: 767px) {
+    .scene-art--room .scene-room__arches,
+    .scene-art--room .scene-room__floor {
+      display: none;
+    }
   }
 
   /* --- The sea ----------------------------------------------------------- */
@@ -198,6 +252,8 @@
     height: 100%;
   }
 
+  /* Soft watercolour swells behind the ledger. Fill only: the stroked wave
+     lines were pulled because they cut straight through the body copy. */
   .scene-fill--sea-deep {
     fill: color-mix(in srgb, #6fa8bd 26%, transparent);
   }
@@ -206,23 +262,9 @@
     fill: color-mix(in srgb, #8fc0d0 24%, transparent);
   }
 
-  .scene-sea__horizon {
-    position: absolute;
-    right: 0;
-    left: 0;
-    top: 54%;
-    height: 2px;
-    background: color-mix(in srgb, var(--ink) 16%, transparent);
-    opacity: 0.7;
-  }
-
-  .scene-sea__boat {
-    opacity: 0.34;
-  }
-
   /* --- The woods & Cheshire cat ----------------------------------------- */
   .project-section.scene {
-    padding: 0.4rem var(--spread-gutter) 1.5rem;
+    padding: 0.4rem var(--spread-gutter) 2rem;
   }
 
   .scene-art--night {
@@ -466,38 +508,23 @@
   }
 
   /* The room's props live in the heading band, so the top fade is shorter. */
+  /* The room wash hangs back at the top so the hero's moss bank can dissolve
+     into plain paper before this chapter picks up its own colour. */
+  /* The room opens on the same violet the moss bank lands on, so the seam
+     between chapters disappears entirely. */
   .scene--room > .scene-art {
-    -webkit-mask-image: linear-gradient(
-      180deg,
-      transparent 0%,
-      #000 5%,
-      #000 92%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      180deg,
-      transparent 0%,
-      #000 5%,
-      #000 92%,
-      transparent 100%
-    );
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 100%);
   }
 
   .scene--night > .scene-art {
     -webkit-mask-image: linear-gradient(
       180deg,
       transparent 0%,
-      #000 5%,
-      #000 93%,
-      transparent 100%
+      #000 18%,
+      #000 100%
     );
-    mask-image: linear-gradient(
-      180deg,
-      transparent 0%,
-      #000 5%,
-      #000 93%,
-      transparent 100%
-    );
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%);
   }
 
   /* The footer opens with a little breathing room so the crown and skyline
@@ -511,14 +538,14 @@
     -webkit-mask-image: linear-gradient(
       180deg,
       transparent 0%,
-      #000 3%,
+      #000 16%,
       #000 94%,
       transparent 100%
     );
     mask-image: linear-gradient(
       180deg,
       transparent 0%,
-      #000 3%,
+      #000 16%,
       #000 94%,
       transparent 100%
     );
@@ -530,7 +557,7 @@
     }
 
     .project-section.scene {
-      padding: 0.35rem var(--spread-gutter) 0.75rem;
+      padding: 0.35rem var(--spread-gutter) 1.5rem;
     }
 
     .scene-key,
@@ -568,6 +595,33 @@
   }
 }
 
+/* Night edition: the bridges' dark paper ends. */
+html.dark .scene-art--room::after {
+  background: linear-gradient(
+    180deg,
+    transparent 68%,
+    color-mix(in srgb, #211e18 45%, transparent) 82%,
+    #211e18 94%,
+    #211e18 100%
+  );
+}
+
+html.dark .scene-art--sea::after {
+  background: linear-gradient(
+    180deg,
+    transparent 82%,
+    color-mix(in srgb, #1f3540 72%, transparent) 100%
+  );
+}
+
+html.dark .scene-art--night::after {
+  background: linear-gradient(
+    180deg,
+    transparent 82%,
+    color-mix(in srgb, #2c2a3f 72%, transparent) 100%
+  );
+}
+
 /* Night edition: deeper watercolor stock and chalk linework. */
 html.dark .scene-art {
   --wash-top: #2c3a33;
@@ -580,16 +634,33 @@ html.dark .scene-art .scene-ink {
 }
 
 html.dark .scene-art--room {
-  --wash-top: #3b2c21;
-  --wash-side: #3a2530;
-  --wash-low: #33291f;
+  --wash-top: #2e2743;
+  --wash-side: #35294c;
+  --wash-low: #241d33;
+  background:
+    linear-gradient(180deg, #322a44 0%, transparent 58%),
+    radial-gradient(
+      120% 80% at 50% -10%,
+      color-mix(in srgb, #4a3f63 60%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      90% 80% at 100% 30%,
+      color-mix(in srgb, #3d3055 44%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      100% 70% at 0% 94%,
+      color-mix(in srgb, #2a2140 44%, transparent),
+      transparent 74%
+    );
 }
 
 html.dark .scene-room__light {
   background: linear-gradient(
     118deg,
     transparent 22%,
-    color-mix(in srgb, #6b5433 34%, transparent) 48%,
+    color-mix(in srgb, #5a4a7a 34%, transparent) 48%,
     transparent 72%
   );
 }
